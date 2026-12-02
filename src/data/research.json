@@ -30,6 +30,12 @@
     "survey-development",
     "marketing-decisions-and-measurement"
    ]
+  },
+  {
+   "title": "Pricing",
+   "pages": [
+    "pricing-strategy"
+   ]
   }
  ],
  "pages": {
@@ -2941,6 +2947,338 @@
      {
       "t": "p",
       "html": "Ai disclosure: AI was used to assist on the graphs on google sheets and branding them ar0und colors"
+     }
+    ]
+   ]
+  },
+  "pricing-strategy": {
+   "title": "Pricing Strategy",
+   "unit": "Pricing",
+   "sections": [
+    [
+     {
+      "t": "h2",
+      "text": "Price and size"
+     },
+     {
+      "t": "p",
+      "html": "Every can is 250 ml (8.45 fl oz)."
+     },
+     {
+      "t": "table",
+      "head": [
+       "Product",
+       "Price"
+      ],
+      "rows": [
+       [
+        "4-pack",
+        "$15.99"
+       ],
+       [
+        "World Tour pack (2 of each drink, 6 cans)",
+        "$21.99"
+       ],
+       [
+        "8-pack",
+        "$31.99"
+       ],
+       [
+        "12-pack",
+        "$47.99"
+       ],
+       [
+        "Bar case of 12",
+        "$36.00"
+       ]
+      ]
+     }
+    ],
+    [
+     {
+      "t": "h2",
+      "text": "Pricing objective"
+     },
+     {
+      "t": "p",
+      "html": "Profitability, while building market share in bars. Bars are expected to take 47% of the cans sold in Year 1."
+     }
+    ],
+    [
+     {
+      "t": "h2",
+      "text": "Strategy"
+     },
+     {
+      "t": "p",
+      "html": "Competitive pricing: we match the market. We check that price with margin pricing."
+     },
+     {
+      "t": "p",
+      "html": "Price = cost ÷ (1 − 65% margin) = $1.40 ÷ 0.35 = $4.01 per can, which rounds to $15.99 for a 4-pack."
+     }
+    ],
+    [
+     {
+      "t": "h2",
+      "text": "Tactics"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "<strong>Psychological pricing:</strong> prices end in .99.",
+       "<strong>Free shipping at $40,</strong> to grow the size of each order.",
+       "<strong>World Tour pack:</strong> a lower-risk way to try all three drinks.",
+       "<strong>Volume discount:</strong> 5% off orders of 10 or more bar cases.",
+       "<strong>Rewards:</strong> 1 point per $1 and $5 off per 100 points, which is 5% back."
+      ]
+     }
+    ],
+    [
+     {
+      "t": "h2",
+      "text": "Cost structure"
+     },
+     {
+      "t": "p",
+      "html": "Cost per can."
+     },
+     {
+      "t": "table",
+      "head": [
+       "Item",
+       "Cost per can"
+      ],
+      "rows": [
+       [
+        "Liquid",
+        "$0.40–$0.60"
+       ],
+       [
+        "Can",
+        "$0.14"
+       ],
+       [
+        "Label",
+        "$0.05"
+       ],
+       [
+        "Co-packing",
+        "$0.30"
+       ],
+       [
+        "Carrier and tray",
+        "$0.08"
+       ],
+       [
+        "Freight",
+        "$0.35"
+       ],
+       [
+        "Total, Mexico",
+        "$1.32"
+       ],
+       [
+        "Total, Italy",
+        "$1.37"
+       ],
+       [
+        "Total, Japan",
+        "$1.52"
+       ],
+       [
+        "Average",
+        "$1.40"
+       ]
+      ]
+     }
+    ],
+    [
+     {
+      "t": "h2",
+      "text": "Price ladder"
+     },
+     {
+      "t": "table",
+      "head": [
+       "SKU",
+       "Price",
+       "Contribution per unit",
+       "Contribution per can",
+       "Gross margin",
+       "Markup"
+      ],
+      "rows": [
+       [
+        "4-pack, online",
+        "$15.99",
+        "$8.66",
+        "$2.16",
+        "61.8%",
+        "162%"
+       ],
+       [
+        "World Tour pack",
+        "$21.99",
+        "$3.20",
+        "$0.53",
+        "58.4%",
+        "140%"
+       ],
+       [
+        "8-pack",
+        "$31.99",
+        "$17.32",
+        "$2.17",
+        "61.9%",
+        "162%"
+       ],
+       [
+        "12-pack",
+        "$47.99",
+        "$17.99",
+        "$1.50",
+        "61.9%",
+        "162%"
+       ],
+       [
+        "Grocery single",
+        "$4.99",
+        "$1.11",
+        "$1.11",
+        "45.9%",
+        "85%"
+       ],
+       [
+        "Grocery 4-pack",
+        "$15.99",
+        "$2.45",
+        "$0.61",
+        "32.5%",
+        "48%"
+       ],
+       [
+        "Bar case",
+        "$36.00",
+        "$18.08",
+        "$1.51",
+        "53.2%",
+        "114%"
+       ]
+      ]
+     }
+    ],
+    [
+     {
+      "t": "h2",
+      "text": "Break-even"
+     },
+     {
+      "t": "table",
+      "keyed": true,
+      "head": null,
+      "rows": [
+       [
+        "Fixed costs",
+        "$88,500, including a $50,000 launch promotion"
+       ],
+       [
+        "Average contribution",
+        "$1.25 per can"
+       ],
+       [
+        "Break-even",
+        "70,895 cans (5,908 cases)"
+       ],
+       [
+        "Year 1 forecast",
+        "76,200 cans"
+       ],
+       [
+        "Year 1 profit",
+        "$6,623"
+       ],
+       [
+        "Margin of safety",
+        "7%"
+       ]
+      ]
+     }
+    ],
+    [
+     {
+      "t": "h2",
+      "text": "Competitive pricing"
+     },
+     {
+      "t": "table",
+      "head": [
+       "Brand",
+       "4-pack price",
+       "Can size"
+      ],
+      "rows": [
+       [
+        "Ghia Le Spritz",
+        "$16.99",
+        "8.4 fl oz"
+       ],
+       [
+        "Lyre's Amalfi Spritz",
+        "$15.99",
+        "8.45 fl oz (250 ml)"
+       ],
+       [
+        "Mingle",
+        "$13.99",
+        "12 fl oz"
+       ],
+       [
+        "Ar0und",
+        "$15.99",
+        "8.45 fl oz (250 ml)"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "html": "Ar0und matches Lyre's and is below Ghia."
+     }
+    ],
+    [
+     {
+      "t": "h2",
+      "text": "Perceived value"
+     },
+     {
+      "t": "p",
+      "html": "Each recipe is authentic and credited to a bartender from its country. That supports a premium but fair price."
+     }
+    ],
+    [
+     {
+      "t": "h2",
+      "text": "Strategic consideration"
+     },
+     {
+      "t": "p",
+      "html": "The price matches the brand we compete with most closely, stays under the premium leader, and still leaves a healthy margin on every channel. Customers pay a fair price for an authentic drink, we stay competitive, and the business covers its costs in Year 1."
+     }
+    ],
+    [
+     {
+      "t": "h2",
+      "text": "Sources"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "Ar0und prices: the Shop and For bars pages on this site.",
+       "Costs, price ladder, break-even and forecast: the group's own estimates.",
+       "Ghia Le Spritz 4-pack, $16.99: <a href=\"https://www.target.com/p/ghia-le-spritz-ghia-soda-4pk-8-4-fl-oz/-/A-93443244\">Target</a>",
+       "Lyre's Amalfi Spritz 4-pack, $15.99: <a href=\"https://www.totalwine.com/beer/nonalcoholic/na-cocktails/lyres-na-amalfi-spritz/p/34734986\">Total Wine</a>",
+       "Mingle Mocktails 4-pack, $13.99: <a href=\"https://www.target.com/p/mingle-mocktails-non-alcoholic-cosmo-4pk-12-fl-oz-cans/-/A-90469220\">Target</a>"
+      ]
      }
     ]
    ]

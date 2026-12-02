@@ -10,6 +10,7 @@ const about = {
   'Unit 1': 'The brand, its competitors and how it shows up online.',
   'Unit 2': 'Who buys Ar0und, and how people and businesses decide.',
   'Unit 3': 'The target market, the research question and what the survey found.',
+  Pricing: 'The price, the costs behind it and the break-even point.',
 };
 const team = research.home.team;
 const names = team.length > 1 ? `${team.slice(0, -1).join(', ')} and ${team[team.length - 1]}` : team.join('');
@@ -27,13 +28,13 @@ const framed = research.home.mockups.map((m) => {
   return { ...m, style: `object-position:${x.toFixed(2)}% 50%;transform:scale(${(canHeight / m.can.h).toFixed(4)});transform-origin:50% ${(m.can.cy * 100).toFixed(1)}%` };
 });
 ---
-<Base title="The research behind Ar0und." description="The MGMT 210 class research behind Ar0und: brand, customers, buyers and a survey, in sixteen pages.">
+<Base title="The research behind Ar0und." description="The MGMT 210 class research behind Ar0und: brand, customers, buyers and a survey, and pricing.">
   <main id="main" class="page rs">
     <div class="sc-wrap rs__article">
       <header class="rs__intro sc-stack">
         <p class="sc-label">MGMT 210 class project</p>
         <h1 class="sc-display rs__title">The research behind Ar0und.</h1>
-        <p class="sc-lede">Ar0und began as a marketing class project. These sixteen pages are the group's work on the brand, its customers and its market, copied over from the original class site.</p>
+        <p class="sc-lede">Ar0und began as a marketing class project. These pages are the group's work on the brand, its customers, its market and its pricing. Units 1 to 3 are copied over from the original class site.</p>
         <p class="rs__team">By the Shiblettes: {names}.</p>
       </header>
 

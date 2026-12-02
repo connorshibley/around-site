@@ -197,8 +197,13 @@ body { min-height: 100vh; }
    push them off the edge, and "Shop" in the menu goes to the same place. */
 @media (max-width: 860px) {
   .bar .cta { display: none; }
-  .bar__links { display: none; }
-  .bar__menu { display: block; }
   .bar__nav { gap: var(--sc-4); }
   .site-foot { flex-direction: column; align-items: flex-start; }
+}
+
+/* Six links stop fitting beside the wordmark a little above phone width, so
+   they fold into the menu earlier than the button does. */
+@media (max-width: 960px) {
+  .bar__links { display: none; }
+  .bar__menu { display: block; }
 }
