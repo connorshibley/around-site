@@ -442,7 +442,7 @@
 .stamp__state { font-size: var(--sc-t-xs); letter-spacing: var(--sc-track-wide); text-transform: uppercase; color: var(--sc-ink-soft); }
 .stamp.is-stamped .stamp__state { color: var(--sc-ink); }
 
-.club__steps { margin: var(--sc-5) 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sc-6); }
+.club__steps { margin: var(--sc-5) 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sc-6); }
 .club__steps li { padding-top: var(--sc-4); border-top: 1px solid var(--sc-hairline); }
 
 /* Rewards rows in the checkout and on the confirmation page. */
@@ -484,3 +484,4 @@
   .club__steps { grid-template-columns: 1fr; gap: var(--sc-4); }
   .club__card { padding: var(--sc-6) var(--sc-5); }
 }
+.map__stores { max-width: 46rem; margin-inline: auto; padding-top: 0; }
