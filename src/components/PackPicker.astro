@@ -15,6 +15,8 @@ const money = (cents) => '$' + (cents / 100).toFixed(2);
           <input type="radio" name={`pack-${drink.key}`} value={`${drink.key}-${p.size}`} checked={i === 0} />
           <span class="packs__size">{p.size} cans</span>
           <span class="packs__price">{money(p.cents)}</span>
+          <span class="packs__each">{money(Math.round(p.cents / p.size))}/can</span>
+          {p.shipsFree && <span class="badge">Ships free</span>}
         </label>
       ))}
     </div>

@@ -4,16 +4,16 @@ const MAX_PER_LINE = 24;
 
 const validQty = (n) => Number.isInteger(n) && n >= 1 && n <= MAX_PER_LINE;
 
-export function setQty(cart, sku, qty) {
+export function setQty(cart, sku, qty, max = MAX_PER_LINE) {
   const next = { ...cart };
-  const n = Math.min(Math.floor(qty), MAX_PER_LINE);
+  const n = Math.min(Math.floor(qty), max, MAX_PER_LINE);
   if (n >= 1) next[sku] = n;
   else delete next[sku];
   return next;
 }
 
-export function addItem(cart, sku, qty = 1) {
-  return setQty(cart, sku, (cart[sku] || 0) + qty);
+export function addItem(cart, sku, qty = 1, max = MAX_PER_LINE) {
+  return setQty(cart, sku, (cart[sku] || 0) + qty, max);
 }
 
 export function cartLines(cart, catalog) {
@@ -37,6 +37,13 @@ export function totals(cart, catalog) {
       }),
       { packs: 0, cans: 0, subtotalCents: 0 }
     );
+}
+
+// Free shipping: the subtotal reaches the threshold, or the order holds a pack
+// that always ships free.
+export function shipsFree(cart, catalog, fromCents) {
+  const t = totals(cart, catalog);
+  return t.packs > 0 && (t.subtotalCents >= fromCents || Object.keys(cart).some((sku) => catalog[sku] && catalog[sku].shipsFree));
 }
 
 // Whatever is in the browser's storage is untrusted: keep only well-formed lines.

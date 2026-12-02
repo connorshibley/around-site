@@ -1,7 +1,7 @@
 // Runs on every page: the cart (kept in this browser only), the cart count in
 // the bar, "Add to cart" buttons, and the motion switch in the footer.
-import { addItem, setQty, parseCart, totals, cartLines, formatMoney } from '../lib/cart.js';
-import { buildCatalog } from '../data/drinks.js';
+import { addItem, setQty, parseCart, totals, cartLines, formatMoney, shipsFree } from '../lib/cart.js';
+import { buildCatalog, freeShippingFrom } from '../data/drinks.js';
 
 const html = document.documentElement;
 const KEY = 'around-cart';
@@ -25,13 +25,21 @@ function writeCart(cart) {
   paintCount();
   document.dispatchEvent(new CustomEvent('around:cart', { detail: cart }));
 }
+const limitOf = (sku) => (catalog[sku] && catalog[sku].limit) || undefined;
 export const cart = {
   get: readCart,
-  add: (sku, qty = 1) => writeCart(addItem(readCart(), sku, qty)),
-  set: (sku, qty) => writeCart(setQty(readCart(), sku, qty)),
+  add: (sku, qty = 1) => writeCart(addItem(readCart(), sku, qty, limitOf(sku))),
+  set: (sku, qty) => writeCart(setQty(readCart(), sku, qty, limitOf(sku))),
   clear: () => writeCart({}),
   lines: () => cartLines(readCart(), catalog),
   totals: () => totals(readCart(), catalog),
+  // What the order summary says on the shipping line. Under the threshold no
+  // shipping price was set, so nothing is added; it says how far to go instead.
+  shipping: () => {
+    const c = readCart();
+    if (shipsFree(c, catalog, freeShippingFrom)) return 'Free';
+    return `Free from $${freeShippingFrom / 100}. Add ${formatMoney(freeShippingFrom - totals(c, catalog).subtotalCents)} more.`;
+  },
 };
 export { formatMoney };
 
@@ -65,11 +73,12 @@ document.addEventListener('click', (e) => {
     sku = picked ? picked.value : null;
   }
   if (!sku || !catalog[sku]) return;
-  cart.add(sku);
   const item = catalog[sku];
-  announce(`Added to cart: ${item.name}, ${item.detail}.`);
+  const full = item.limit && (readCart()[sku] || 0) >= item.limit;
+  if (!full) cart.add(sku);
+  announce(full ? `${item.name} is one per customer, and it is already in your cart.` : `Added to cart: ${item.name}, ${item.detail}.`);
   if (!btn.dataset.label) btn.dataset.label = btn.textContent;
-  btn.textContent = 'Added';
+  btn.textContent = full ? 'Already in cart' : 'Added';
   btn.classList.add('is-added');
   clearTimeout(btn._t);
   btn._t = setTimeout(() => {

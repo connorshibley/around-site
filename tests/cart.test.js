@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { addItem, setQty, cartLines, totals, parseCart, formatMoney } from '../src/lib/cart.js';
+import { addItem, setQty, cartLines, totals, parseCart, formatMoney, shipsFree } from '../src/lib/cart.js';
 import { recommend } from '../src/lib/quiz.js';
 
 const catalog = {
@@ -88,5 +88,35 @@ describe('quiz recommend', () => {
   });
   it('has no recommendation until something is answered', () => {
     expect(recommend([])).toBe(null);
+  });
+});
+
+describe('one per customer', () => {
+  it('setQty never goes past the limit given', () => {
+    expect(setQty({}, 'starter', 3, 1)).toEqual({ starter: 1 });
+  });
+  it('adding a limited pack twice still leaves one', () => {
+    expect(addItem(addItem({}, 'starter', 1, 1), 'starter', 1, 1)).toEqual({ starter: 1 });
+  });
+});
+
+describe('shipsFree', () => {
+  const shop = {
+    'mexico-4': { cents: 1599 },
+    'mexico-8': { cents: 3199 },
+    'mexico-12': { cents: 4799, shipsFree: true },
+    starter: { cents: 2199, shipsFree: true },
+  };
+  it('is free from $40 up', () => {
+    expect(shipsFree({ 'mexico-4': 1, 'mexico-8': 1 }, shop, 4000)).toBe(true);
+  });
+  it('is not free just under $40', () => {
+    expect(shipsFree({ 'mexico-8': 1 }, shop, 4000)).toBe(false);
+  });
+  it('is free when the order holds a pack that ships free, whatever the total', () => {
+    expect(shipsFree({ starter: 1 }, shop, 4000)).toBe(true);
+  });
+  it('is not free for an empty cart', () => {
+    expect(shipsFree({}, shop, 4000)).toBe(false);
   });
 });

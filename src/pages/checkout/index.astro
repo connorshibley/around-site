@@ -44,7 +44,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <h2 class="order__summary-title">Your order</h2>
           <ul class="order__mini" data-checkout-lines></ul>
           <dl>
-            <div><dt>Shipping</dt><dd>Not charged in this demo</dd></div>
+            <div><dt>Shipping</dt><dd data-checkout-shipping></dd></div>
             <div data-checkout-discount hidden><dt>Rewards</dt><dd data-checkout-discount-amount></dd></div>
             <div class="order__total"><dt>Total</dt><dd data-checkout-total></dd></div>
           </dl>
@@ -88,6 +88,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     }
     // Rewards: a member can trade points for money off, and sees what this
     // order will earn. Everyone else gets a pointer to the club.
+    document.querySelector('[data-checkout-shipping]').textContent = cart.shipping();
     const member = club.get();
     const order = { subtotalCents: totals.subtotalCents, keys: stampsFor(lines.map((l) => l.sku), catalog, drinkKeys) };
     const box = document.querySelector('[data-reward-box]');

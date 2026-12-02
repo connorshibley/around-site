@@ -34,6 +34,22 @@
 .packs__option:has(input:focus-visible) { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
 .packs__size { font-weight: 650; font-size: var(--sc-t-sm); }
 .packs__price { color: var(--sc-ink-soft); font-size: var(--sc-t-sm); font-variant-numeric: tabular-nums; }
+.packs__each { color: var(--sc-ink-soft); font-size: var(--sc-t-xs); font-variant-numeric: tabular-nums; }
+/* A small label on an offer. Tinted ink, not the accent: the accent is for buttons. */
+.badge {
+  justify-self: start;
+  margin: 0;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--sc-r-pill);
+  border: 1px solid var(--sc-hairline-strong);
+  background: color-mix(in oklab, var(--sc-ink) 10%, transparent);
+  font-size: var(--sc-t-xs);
+  font-weight: 650;
+  white-space: nowrap;
+}
+.badge--lg { display: block; width: fit-content; font-size: var(--sc-t-sm); padding: 0.3rem 0.8rem; }
+.shop__facts { color: var(--sc-ink-soft); }
+.order__qty button:disabled { opacity: 0.35; cursor: not-allowed; }
 .packs--compact { margin-top: var(--sc-4); }
 .packs--compact .packs__option { min-width: 0; padding: var(--sc-2) var(--sc-3); }
 .cta.is-added { background: var(--sc-ink); color: var(--sc-canvas); }

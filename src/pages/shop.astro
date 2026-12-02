@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PackPicker from '../components/PackPicker.astro';
-import { drinks, starter } from '../data/drinks.js';
+import { drinks, starter, freeShippingFrom } from '../data/drinks.js';
 import '../styles/inner.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -26,6 +26,7 @@ const questions = [
   <main id="main" class="page">
     <section class="sc-wrap sc-stack shop__head">
       <h1 class="sc-display">Shop the cans.</h1>
+      <p class="shop__facts">Every can is 250 ml (8.45 fl oz). Free shipping on orders of ${freeShippingFrom / 100} or more.</p>
       <p class="sc-lede">Three drinks, three places. Take four, eight or twelve of one, or start with two of each.</p>
     </section>
 
@@ -51,6 +52,7 @@ const questions = [
         <h2 class="sc-display sc-display--lg" id="starter-title">{starter.name}</h2>
         <p class="sc-lede">Can't pick a country? {starter.detail}.</p>
         <p class="starter__price">{money(starter.cents)}</p>
+        <p class="badge badge--lg">One per customer · Ships free</p>
         <button type="button" class="cta" data-add={starter.sku}>Add to cart</button>
       </div>
     </section>

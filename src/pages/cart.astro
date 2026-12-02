@@ -18,7 +18,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <aside class="order__summary" aria-label="Order summary">
           <dl>
             <div><dt>Cans</dt><dd data-cart-cans></dd></div>
-            <div><dt>Shipping</dt><dd>Not charged in this demo</dd></div>
+            <div><dt>Shipping</dt><dd data-cart-shipping></dd></div>
             <div class="order__total"><dt>Subtotal</dt><dd data-cart-subtotal></dd></div>
           </dl>
           <a class="cta" href={`${base}/checkout`}>Checkout</a>
@@ -77,6 +77,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           more.type = 'button';
           more.setAttribute('aria-label', `One more ${line.name} ${line.detail}`);
           more.addEventListener('click', () => cart.set(line.sku, line.qty + 1));
+          // One-per-customer packs cannot go up.
+          if (catalog[line.sku].limit && line.qty >= catalog[line.sku].limit) more.disabled = true;
           qty.append(less, count, more);
           const remove = el('button', 'order__remove', 'Remove');
           remove.type = 'button';
@@ -90,6 +92,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       );
       document.querySelector('[data-cart-cans]').textContent = String(t.cans);
       document.querySelector('[data-cart-subtotal]').textContent = formatMoney(t.subtotalCents);
+      document.querySelector('[data-cart-shipping]').textContent = cart.shipping();
     }
     document.addEventListener('around:cart', render);
     render();

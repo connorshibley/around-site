@@ -2,8 +2,10 @@
 //
 // WHERE THIS CAME FROM
 //   From Connor's campaign posters: country, name, line.
+//   From Connor: every price, the can size, free shipping from $40, and the
+//     starter pack being one per customer and shipping free.
 //   Drafted by Claude at Connor's request ("invent this"), and his to change:
-//     taste, origin, profile, tryNext, every price, and the starter pack.
+//     taste, origin, profile, tryNext.
 //   Nothing here is a nutrition or ingredient claim.
 //
 // `label` gives the colours each can is printed in. The decoration itself
@@ -62,11 +64,11 @@ export const drinks = [
 
 export const drinkByKey = Object.fromEntries(drinks.map((d) => [d.key, d]));
 
-// Sample prices for the demo shop, in cents.
+// Prices for the demo shop, in cents.
 export const packs = [
-  { size: 4, cents: 1400 },
-  { size: 8, cents: 2600 },
-  { size: 12, cents: 3600 },
+  { size: 4, cents: 1599 },
+  { size: 8, cents: 3199 },
+  { size: 12, cents: 4799, shipsFree: true },
 ];
 
 export const starter = {
@@ -74,8 +76,12 @@ export const starter = {
   name: 'World Tour starter pack',
   detail: 'Two of each drink, six cans',
   cans: 6,
-  cents: 2100,
+  cents: 2199,
+  limit: 1, // one per customer
+  shipsFree: true,
 };
+
+export const freeShippingFrom = 4000;
 
 // Everything the cart can hold, keyed by SKU (for example "mexico-8").
 export function buildCatalog() {
@@ -87,6 +93,7 @@ export function buildCatalog() {
         detail: `${p.size}-pack`,
         cans: p.size,
         cents: p.cents,
+        shipsFree: !!p.shipsFree,
         key: d.key,
       };
     }
