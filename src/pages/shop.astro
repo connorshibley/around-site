@@ -51,7 +51,7 @@ const questions = [
       <div class="sc-stack">
         <h2 class="sc-display sc-display--lg" id="starter-title">{starter.name}</h2>
         <p class="sc-lede">Can't pick a country? {starter.detail}.</p>
-        <p class="starter__price">{money(starter.cents)}</p>
+        <p class="starter__price" data-price="starter">{money(starter.cents)}</p>
         <p class="badge badge--lg">One per customer · Ships free</p>
         <button type="button" class="cta" data-add={starter.sku}>Add to cart</button>
       </div>

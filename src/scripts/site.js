@@ -2,10 +2,32 @@
 // the bar, "Add to cart" buttons, and the motion switch in the footer.
 import { addItem, setQty, parseCart, totals, cartLines, formatMoney, shipsFree } from '../lib/cart.js';
 import { buildCatalog, freeShippingFrom } from '../data/drinks.js';
+import pricing from '../data/pricing.json';
+import { priceCents, withOverrides, parseOverrides } from '../lib/pricing.js';
 
 const html = document.documentElement;
 const KEY = 'around-cart';
-export const catalog = buildCatalog();
+
+// ---- prices -------------------------------------------------------------------
+// pricing.json, with any demo prices set on /admin/pricing in this browser.
+export const PRICES_KEY = 'around-prices';
+export function readOverrides() {
+  try {
+    return parseOverrides(localStorage.getItem(PRICES_KEY), pricing.skus);
+  } catch (e) {
+    return {};
+  }
+}
+export const skus = withOverrides(pricing.skus, readOverrides());
+export const catalog = buildCatalog(skus);
+
+// Any printed price marked data-price="<sku>" (with data-per="can" or
+// data-off="<percent>") is redrawn from the prices in use, so demo prices show
+// across the site.
+document.querySelectorAll('[data-price]').forEach((el) => {
+  if (!skus[el.dataset.price]) return;
+  el.textContent = formatMoney(priceCents(skus, el.dataset.price, { per: el.dataset.per, off: Number(el.dataset.off) || 0 }));
+});
 
 // ---- cart store ---------------------------------------------------------------
 // localStorage can be missing or blocked (private windows), so every access is

@@ -1,0 +1,19 @@
+{
+  "_about": "Every price and pricing rule on the site, in cents. Edit here and rebuild; the Shop, Cart, For bars, Map, Rewards and Pricing Strategy pages all read from this file. Unit cost is the average cost per can from the Pricing Strategy page.",
+  "unitCostCents": 140,
+  "targetMarginPercent": 65,
+  "skus": {
+    "4pack": { "name": "4-pack", "channel": "Online", "cents": 1599, "cans": 4 },
+    "starter": { "name": "World Tour starter pack", "channel": "Online", "cents": 2199, "cans": 6, "limit": 1, "shipsFree": true },
+    "8pack": { "name": "8-pack", "channel": "Online", "cents": 3199, "cans": 8 },
+    "12pack": { "name": "12-pack", "channel": "Online", "cents": 4799, "cans": 12, "shipsFree": true },
+    "barCase": { "name": "Bar case of 12", "channel": "Bars", "cents": 3600, "cans": 12 },
+    "grocerySingle": { "name": "Single can", "channel": "Grocery, suggested shelf price", "cents": 499, "cans": 1 },
+    "grocery4pack": { "name": "4-pack", "channel": "Grocery, suggested shelf price", "cents": 1599, "cans": 4 }
+  },
+  "freeShippingFromCents": 4000,
+  "barVolumeDiscount": { "minCases": 10, "percentOff": 5 },
+  "barMenuPrice": { "lowCents": 1000, "highCents": 1400, "exampleCents": 1200 },
+  "rewards": { "pointsPerDollar": 1, "welcomePoints": 50, "rewardPoints": 100, "rewardCents": 500 },
+  "bartenderRoyaltyPercent": 3
+}

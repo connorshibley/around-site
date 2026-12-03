@@ -2973,23 +2973,23 @@
       "rows": [
        [
         "4-pack",
-        "$15.99"
+        "{{4pack}}"
        ],
        [
         "World Tour pack (2 of each drink, 6 cans)",
-        "$21.99"
+        "{{starter}}"
        ],
        [
         "8-pack",
-        "$31.99"
+        "{{8pack}}"
        ],
        [
         "12-pack",
-        "$47.99"
+        "{{12pack}}"
        ],
        [
         "Bar case of 12",
-        "$36.00"
+        "{{barCase}}"
        ]
       ]
      }
@@ -3015,7 +3015,7 @@
      },
      {
       "t": "p",
-      "html": "Price = cost ÷ (1 − 65% margin) = $1.40 ÷ 0.35 = $4.01 per can, which rounds to $15.99 for a 4-pack."
+      "html": "Price = cost ÷ (1 − {{targetMargin}} margin) = {{unitCost}} ÷ {{marginDivisor}} = {{marginPrice}} per can, which rounds to {{4pack}} for a 4-pack."
      }
     ],
     [
@@ -3027,10 +3027,10 @@
       "t": "ul",
       "items": [
        "<strong>Psychological pricing:</strong> prices end in .99.",
-       "<strong>Free shipping at $40,</strong> to grow the size of each order.",
+       "<strong>Free shipping at {{freeShipping}},</strong> to grow the size of each order.",
        "<strong>World Tour pack:</strong> a lower-risk way to try all three drinks.",
-       "<strong>Volume discount:</strong> 5% off orders of 10 or more bar cases.",
-       "<strong>Rewards:</strong> 1 point per $1 and $5 off per 100 points, which is 5% back."
+       "<strong>Volume discount:</strong> {{barDiscountPercent}} off orders of {{barDiscountMinCases}} or more bar cases.",
+       "<strong>Rewards:</strong> {{pointsPerDollar}} per $1 and {{rewardOff}} off per {{rewardPoints}} points, which is {{rewardsBack}} back."
       ]
      }
     ],
@@ -3088,7 +3088,7 @@
        ],
        [
         "Average",
-        "$1.40"
+        "{{unitCost}}"
        ]
       ]
      }
@@ -3111,7 +3111,7 @@
       "rows": [
        [
         "4-pack, online",
-        "$15.99",
+        "{{4pack}}",
         "$8.66",
         "$2.16",
         "61.8%",
@@ -3119,7 +3119,7 @@
        ],
        [
         "World Tour pack",
-        "$21.99",
+        "{{starter}}",
         "$3.20",
         "$0.53",
         "58.4%",
@@ -3127,7 +3127,7 @@
        ],
        [
         "8-pack",
-        "$31.99",
+        "{{8pack}}",
         "$17.32",
         "$2.17",
         "61.9%",
@@ -3135,7 +3135,7 @@
        ],
        [
         "12-pack",
-        "$47.99",
+        "{{12pack}}",
         "$17.99",
         "$1.50",
         "61.9%",
@@ -3143,7 +3143,7 @@
        ],
        [
         "Grocery single",
-        "$4.99",
+        "{{grocerySingle}}",
         "$1.11",
         "$1.11",
         "45.9%",
@@ -3151,7 +3151,7 @@
        ],
        [
         "Grocery 4-pack",
-        "$15.99",
+        "{{grocery4pack}}",
         "$2.45",
         "$0.61",
         "32.5%",
@@ -3159,7 +3159,7 @@
        ],
        [
         "Bar case",
-        "$36.00",
+        "{{barCase}}",
         "$18.08",
         "$1.51",
         "53.2%",
@@ -3235,7 +3235,7 @@
        ],
        [
         "Ar0und",
-        "$15.99",
+        "{{4pack}}",
         "8.45 fl oz (250 ml)"
        ]
       ]

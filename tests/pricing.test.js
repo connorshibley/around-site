@@ -1,0 +1,73 @@
+import { describe, it, expect } from 'vitest';
+import pricing from '../src/data/pricing.json';
+import { money, priceCents, withOverrides, parseOverrides, ladderRows, fill, ruleRows } from '../src/lib/pricing.js';
+
+describe('money', () => {
+  it('shows cents as dollars', () => {
+    expect(money(1599)).toBe('$15.99');
+  });
+  it('drops the cents when asked and there are none', () => {
+    expect(money(4000, { whole: true })).toBe('$40');
+  });
+});
+
+describe('priceCents', () => {
+  const skus = pricing.skus;
+  it('is the price of the pack', () => {
+    expect(priceCents(skus, 'barCase')).toBe(3600);
+  });
+  it('can be per can', () => {
+    expect(priceCents(skus, 'barCase', { per: 'can' })).toBe(300);
+  });
+  it('can take a discount', () => {
+    expect(priceCents(skus, 'barCase', { off: 5 })).toBe(3420);
+  });
+});
+
+describe('parseOverrides', () => {
+  it('keeps whole-cent prices for known SKUs', () => {
+    expect(parseOverrides('{"4pack":1799}', pricing.skus)).toEqual({ '4pack': 1799 });
+  });
+  it('drops unknown SKUs, non-numbers and silly prices', () => {
+    expect(parseOverrides('{"atlantis":100,"8pack":"cheap","12pack":0,"starter":-5,"barCase":99999999,"grocerySingle":12.5}', pricing.skus)).toEqual({});
+  });
+  it('treats broken or missing storage as no changes', () => {
+    expect(parseOverrides('{oops', pricing.skus)).toEqual({});
+    expect(parseOverrides(null, pricing.skus)).toEqual({});
+  });
+});
+
+describe('withOverrides', () => {
+  it('changes only the prices given', () => {
+    const out = withOverrides(pricing.skus, { '8pack': 2999 });
+    expect(out['8pack'].cents).toBe(2999);
+    expect(out['4pack'].cents).toBe(pricing.skus['4pack'].cents);
+    expect(pricing.skus['8pack'].cents).toBe(3199); // the defaults are untouched
+  });
+});
+
+describe('ladderRows', () => {
+  it('works out price per can, contribution and margin against the unit cost', () => {
+    const row = ladderRows(pricing.skus, 140).find((r) => r.sku === 'barCase');
+    expect(row).toMatchObject({ perCanCents: 300, contributionCents: 160, marginPercent: 53.3 });
+  });
+});
+
+describe('fill', () => {
+  it('puts prices and rules into text', () => {
+    expect(fill('A case is {{barCase}}, {{barCase/can}} a can. Free from {{freeShipping}}.', pricing)).toBe(
+      'A case is $36.00, $3.00 a can. Free from $40.'
+    );
+  });
+  it('leaves unknown tokens visible so they get noticed', () => {
+    expect(fill('{{nope}}', pricing)).toBe('{{nope}}');
+  });
+});
+
+describe('ruleRows', () => {
+  it('fills every rule, and follows a demo price', () => {
+    const rows = ruleRows(pricing, withOverrides(pricing.skus, { barCase: 4000 }));
+    expect(rows.flat().join(' ')).not.toContain('{{');
+    expect(rows.find(([rule]) => rule === 'Bar volume discount')[1]).toContain('$38.00 per case');
+  });
+});

@@ -1,0 +1,156 @@
+---
+// Pricing back end (demo). Two tables built from src/data/pricing.json, and a
+// demo mode that swaps in trial prices for this browser only.
+import Base from '../../layouts/Base.astro';
+import pricing from '../../data/pricing.json';
+import { money, ladderRows, ruleRows } from '../../lib/pricing.js';
+import '../../styles/inner.css';
+import '../../styles/research.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const head = ['SKU', 'Channel', 'Price', 'Price per can', 'Unit cost', 'Contribution per can', 'Gross margin'];
+const rows = ladderRows(pricing.skus, pricing.unitCostCents);
+---
+<Base title="Pricing back end (demo). Ar0und." description="Every Ar0und price and pricing rule in one place, with a demo mode to try new prices.">
+  <main id="main" class="page rs">
+    <div class="sc-wrap rs__article">
+      <header class="sc-stack">
+        <p class="sc-label">Pricing back end</p>
+        <h1 class="sc-display rs__title">Prices and rules.</h1>
+        <p class="sc-body">Built from one data file, <code>src/data/pricing.json</code>. Unit cost is {money(pricing.unitCostCents)} per can, the average from the <a class="text-link" href={`${base}/research/pricing-strategy`}>pricing strategy</a>.</p>
+      </header>
+
+      <section class="rs__section">
+        <h2 class="rs-h2">Price ladder</h2>
+        <table class="rs-table rs-table--stack">
+          <thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody data-ladder>
+            {rows.map((r) => (
+              <tr>
+                <td data-label="SKU">{r.name}</td>
+                <td data-label="Channel">{r.channel}</td>
+                <td data-label="Price">{money(r.cents)}</td>
+                <td data-label="Price per can">{money(r.perCanCents)}</td>
+                <td data-label="Unit cost">{money(pricing.unitCostCents)}</td>
+                <td data-label="Contribution per can">{money(r.contributionCents)}</td>
+                <td data-label="Gross margin">{r.marginPercent.toFixed(1)}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="rs-p admin__note">Grocery prices are suggested shelf prices, so their margin here is before the store's cut.</p>
+      </section>
+
+      <section class="rs__section">
+        <h2 class="rs-h2">Pricing rules</h2>
+        <table class="rs-table rs-table--keyed">
+          <tbody data-rules>
+            {ruleRows(pricing).map(([rule, text]) => <tr><th scope="row">{rule}</th><td>{text}</td></tr>)}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="rs__section admin__demo">
+        <h2 class="rs-h2">Demo mode</h2>
+        <p class="order__banner"><strong>Demo only. Changes stay in this browser.</strong> Type a new price and the Shop and Cart use it straight away. Nothing is saved anywhere else.</p>
+        <form class="checkout admin__form" data-demo novalidate>
+          {Object.entries(pricing.skus).map(([key, s]) => (
+            <label>
+              {s.name} <span class="admin__channel">{s.channel}, default {money(s.cents)}</span>
+              <input type="number" inputmode="decimal" min="0.01" max="1000" step="0.01" data-sku={key} value={(s.cents / 100).toFixed(2)} />
+            </label>
+          ))}
+          <p class="checkout__error" data-demo-error role="alert" hidden></p>
+          <div class="admin__actions">
+            <button type="button" class="cta" data-demo-reset>Reset to default prices</button>
+            <a class="text-link" href={`${base}/shop`}>Open the Shop</a>
+            <a class="text-link" href={`${base}/cart`}>Open the Cart</a>
+          </div>
+          <p class="admin__status" data-demo-status role="status"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    import pricing from '../../data/pricing.json';
+    import { money, ladderRows, ruleRows, withOverrides } from '../../lib/pricing.js';
+    import { PRICES_KEY, readOverrides } from '../../scripts/site.js';
+
+    const form = document.querySelector('[data-demo]');
+    const error = form.querySelector('[data-demo-error]');
+    const status = form.querySelector('[data-demo-status]');
+    const cell = (text, label) => {
+      const td = document.createElement('td');
+      td.textContent = text;
+      td.dataset.label = label;
+      return td;
+    };
+
+    function paint() {
+      const overrides = readOverrides();
+      const skus = withOverrides(pricing.skus, overrides);
+      document.querySelector('[data-ladder]').replaceChildren(
+        ...ladderRows(skus, pricing.unitCostCents).map((r) => {
+          const tr = document.createElement('tr');
+          tr.append(
+            cell(r.name, 'SKU'), cell(r.channel, 'Channel'), cell(money(r.cents), 'Price'),
+            cell(money(r.perCanCents), 'Price per can'), cell(money(pricing.unitCostCents), 'Unit cost'),
+            cell(money(r.contributionCents), 'Contribution per can'), cell(`${r.marginPercent.toFixed(1)}%`, 'Gross margin')
+          );
+          return tr;
+        })
+      );
+      document.querySelector('[data-rules]').replaceChildren(
+        ...ruleRows(pricing, skus).map(([rule, text]) => {
+          const tr = document.createElement('tr');
+          const th = document.createElement('th');
+          th.scope = 'row';
+          th.textContent = rule;
+          tr.append(th, cell(text));
+          return tr;
+        })
+      );
+      form.querySelectorAll('[data-sku]').forEach((input) => {
+        if (document.activeElement !== input) input.value = (skus[input.dataset.sku].cents / 100).toFixed(2);
+      });
+      const changed = Object.keys(overrides).length;
+      status.textContent = changed ? `${changed} demo ${changed === 1 ? 'price is' : 'prices are'} in use in this browser.` : 'Using the default prices.';
+    }
+
+    function save(overrides) {
+      try {
+        if (Object.keys(overrides).length) localStorage.setItem(PRICES_KEY, JSON.stringify(overrides));
+        else localStorage.removeItem(PRICES_KEY);
+      } catch (e) {
+        error.textContent = 'This browser is not letting the page store demo prices.';
+        error.hidden = false;
+      }
+      paint();
+    }
+
+    form.addEventListener('change', (e) => {
+      const input = e.target.closest('[data-sku]');
+      if (!input) return;
+      const cents = Math.round(Number(input.value) * 100);
+      const ok = input.value.trim() !== '' && Number.isFinite(cents) && cents >= 1 && cents <= 100000;
+      input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      error.hidden = ok;
+      if (!ok) {
+        error.textContent = 'Enter a price between $0.01 and $1,000.';
+        return;
+      }
+      const overrides = readOverrides();
+      if (cents === pricing.skus[input.dataset.sku].cents) delete overrides[input.dataset.sku];
+      else overrides[input.dataset.sku] = cents;
+      save(overrides);
+    });
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.querySelector('[data-demo-reset]').addEventListener('click', () => {
+      error.hidden = true;
+      form.querySelectorAll('[data-sku]').forEach((i) => i.setAttribute('aria-invalid', 'false'));
+      save({});
+    });
+    paint();
+  </script>
+</Base>

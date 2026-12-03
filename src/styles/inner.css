@@ -485,3 +485,25 @@
   .club__card { padding: var(--sc-6) var(--sc-5); }
 }
 .map__stores { max-width: 46rem; margin-inline: auto; padding-top: 0; }
+
+/* ---- pricing back end, bars FAQ, cart offer ------------------------------- */
+.site-foot__admin { font-size: var(--sc-t-xs); color: var(--sc-ink-soft) !important; }
+.admin__note { color: var(--sc-ink-soft); font-size: var(--sc-t-sm); }
+.admin__form { margin-top: var(--sc-5); max-width: 46rem; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+.admin__channel { display: block; font-weight: 400; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+.admin__actions, .admin__status, .admin__form .checkout__error { grid-column: 1 / -1; }
+.admin__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sc-5); }
+.admin__status { margin: 0; color: var(--sc-ink-soft); font-size: var(--sc-t-sm); }
+.bars__faq-title { margin: var(--sc-7) 0 0; font-size: var(--sc-t-lg); font-weight: 650; }
+.bars__faq { margin-top: var(--sc-3); }
+.bars__cta { margin: var(--sc-6) 0 0; }
+.order__main { display: grid; gap: var(--sc-5); align-content: start; }
+.cart-offer { display: grid; gap: var(--sc-3); padding: var(--sc-4) var(--sc-5); border: 1px dashed var(--sc-hairline-strong); border-radius: var(--sc-r-md); }
+.cart-offer[hidden] { display: none; }
+.cart-offer__text { margin: 0; font-weight: 600; }
+.cart-offer__row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sc-4); }
+.cart-offer label { display: grid; gap: var(--sc-1); font-size: var(--sc-t-sm); }
+.cart-offer select { min-height: 2.75rem; padding: 0 var(--sc-3); border-radius: var(--sc-r-md); border: 1px solid var(--sc-hairline-strong); background: var(--sc-surface); }
+.admin__form { gap: var(--sc-5); justify-items: stretch; }
+.admin__form input { width: 100%; }
+.rs header + .rs__section { margin-top: var(--sc-7); }

@@ -2,8 +2,7 @@
 //
 // WHERE THIS CAME FROM
 //   From Connor's campaign posters: country, name, line.
-//   From Connor: every price, the can size, free shipping from $40, and the
-//     starter pack being one per customer and shipping free.
+//   Every price and pricing rule lives in pricing.json, not here.
 //   Drafted by Claude at Connor's request ("invent this"), and his to change:
 //     taste, origin, profile, tryNext.
 //   Nothing here is a nutrition or ingredient claim.
@@ -14,6 +13,8 @@
 // `map` is where the dotted country map sits in the window between the tiles:
 // width and height in label pixels, and how far down the label its centre is.
 // `lat`/`lon` is where the globe lands.
+import pricing from './pricing.json';
+
 export const drinks = [
   {
     key: 'mexico',
@@ -64,30 +65,25 @@ export const drinks = [
 
 export const drinkByKey = Object.fromEntries(drinks.map((d) => [d.key, d]));
 
-// Prices for the demo shop, in cents.
-export const packs = [
-  { size: 4, cents: 1599 },
-  { size: 8, cents: 3199 },
-  { size: 12, cents: 4799, shipsFree: true },
-];
+// The online packs, as the shop shows them. Prices come from pricing.json.
+const PACK_KEYS = ['4pack', '8pack', '12pack'];
+const packsFrom = (skus) => PACK_KEYS.map((key) => ({ key, size: skus[key].cans, cents: skus[key].cents, shipsFree: !!skus[key].shipsFree }));
+export const packs = packsFrom(pricing.skus);
 
 export const starter = {
+  ...pricing.skus.starter,
   sku: 'starter',
-  name: 'World Tour starter pack',
   detail: 'Two of each drink, six cans',
-  cans: 6,
-  cents: 2199,
-  limit: 1, // one per customer
-  shipsFree: true,
 };
 
-export const freeShippingFrom = 4000;
+export const freeShippingFrom = pricing.freeShippingFromCents;
 
 // Everything the cart can hold, keyed by SKU (for example "mexico-8").
-export function buildCatalog() {
-  const catalog = { [starter.sku]: { ...starter, key: 'starter' } };
+// `skus` is pricing.json's list, or the same with demo prices swapped in.
+export function buildCatalog(skus = pricing.skus) {
+  const catalog = { [starter.sku]: { ...starter, cents: skus.starter.cents, key: 'starter' } };
   for (const d of drinks) {
-    for (const p of packs) {
+    for (const p of packsFrom(skus)) {
       catalog[`${d.key}-${p.size}`] = {
         name: d.name,
         detail: `${p.size}-pack`,

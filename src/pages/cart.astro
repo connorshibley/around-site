@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { drinks } from '../data/drinks.js';
 import '../styles/inner.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -14,7 +15,21 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
 
       <div data-cart-full hidden class="order__grid">
-        <ul class="order__lines" data-cart-lines aria-label="Items in your cart"></ul>
+        <div class="order__main">
+          <ul class="order__lines" data-cart-lines aria-label="Items in your cart"></ul>
+          <!-- Shown only with the starter pack in the cart and no 12-pack yet. -->
+          <form class="cart-offer" data-offer hidden>
+            <p class="cart-offer__text">Found your favorite? A 12-pack of one country ships free (<span data-offer-price></span>).</p>
+            <div class="cart-offer__row">
+              <label>Country
+                <select data-offer-drink>
+                  {drinks.map((d) => <option value={d.key}>{d.country}</option>)}
+                </select>
+              </label>
+              <button type="submit" class="cta cta--small">Add a 12-pack</button>
+            </div>
+          </form>
+        </div>
         <aside class="order__summary" aria-label="Order summary">
           <dl>
             <div><dt>Cans</dt><dd data-cart-cans></dd></div>
@@ -94,6 +109,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       document.querySelector('[data-cart-subtotal]').textContent = formatMoney(t.subtotalCents);
       document.querySelector('[data-cart-shipping]').textContent = cart.shipping();
     }
+    const offer = document.querySelector('[data-offer]');
+    offer.addEventListener('submit', (e) => {
+      e.preventDefault();
+      cart.add(`${offer.querySelector('[data-offer-drink]').value}-12`);
+    });
+    function renderOffer() {
+      const c = cart.get();
+      offer.hidden = !c.starter || Object.keys(c).some((sku) => sku.endsWith('-12'));
+      const any12 = Object.keys(catalog).find((sku) => sku.endsWith('-12'));
+      offer.querySelector('[data-offer-price]').textContent = formatMoney(catalog[any12].cents);
+    }
+    document.addEventListener('around:cart', renderOffer);
+    renderOffer();
     document.addEventListener('around:cart', render);
     render();
   </script>
