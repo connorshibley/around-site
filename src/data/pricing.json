@@ -198,6 +198,14 @@
     "fmiEcommerce": {
       "label": "Food Dive, FMI report: e-commerce is 3% of US beverage sales (2026)",
       "url": "https://fooddive.com/news/fmi-beverage-nonalcoholic-drinks-report/827198"
+    },
+    "veylinx": {
+      "label": "Beverage Industry, Veylinx study: drinkers' demand for non-alcoholic canned cocktails 71% higher at $20 a four-pack (Dec 15, 2022)",
+      "url": "https://www.bevindustry.com/articles/95496-consumer-demand-for-non-alcohol-cocktails-on-the-rise-study-shows"
+    },
+    "newConsumer": {
+      "label": "FoodNavigator, The New Consumer and Coefficient Capital survey of 3,000+ US consumers: 45% say NA should cost less, 23% would pay the same (Aug 17, 2023)",
+      "url": "https://www.foodnavigator.com/Article/2023/08/17/understanding-the-consumers-driving-growth-in-alcohol-free-part-2/"
     }
   }
 }

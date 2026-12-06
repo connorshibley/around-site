@@ -161,6 +161,7 @@ const sourceList = Object.values(S);
             <tr><th scope="row">Year 1 forecast</th><td><a href="#assumptions">{pricing.projections.year1Cans.toLocaleString('en-US')} cans</a> (projection)</td></tr>
             <tr><th scope="row">Year 1 profit</th><td><a href="#assumptions">{pricing.projections.year1Cans.toLocaleString('en-US')}</a> × <a href="#contribution">{avgRounded}</a> − <a href="#assumptions">{money(pricing.projections.fixedCostsCents, { whole: true })}</a> = <strong>{money(Math.round(be.profitCents / 100) * 100, { whole: true })}</strong></td></tr>
             <tr><th scope="row">Margin of safety</th><td>({pricing.projections.year1Cans.toLocaleString('en-US')} − {be.units.toLocaleString('en-US')}) ÷ {pricing.projections.year1Cans.toLocaleString('en-US')} = <strong>{pct(be.safetyPercent, 0)}</strong>: sales can fall that far below forecast before Ar0und loses money</td></tr>
+            <tr><th scope="row">Cost–volume–profit</th><td>Past break-even, every extra can adds <a href="#contribution">{avgRounded}</a> to profit</td></tr>
           </tbody>
         </table>
       </section>
@@ -188,6 +189,7 @@ const sourceList = Object.values(S);
         <h2 class="rs-h2">Consumer demand</h2>
         <ul class="rs-list">
           <li><strong>Price elasticity:</strong> buyers have many substitutes (NA beer, seltzer, other canned mocktails), so demand is likely elastic. That is why we price at the market instead of above it.</li>
+          <li><strong>Price sensitivity:</strong> <a href={S.newConsumer.url}>45% of US consumers say a non-alcoholic drink should cost less</a> than an alcoholic one, and <a href={S.newConsumer.url}>23% would pay the same</a>. People who drink alcohol, our target, are less price-sensitive: their demand for non-alcoholic canned cocktails was <a href={S.veylinx.url}>71% higher than non-drinkers' at $20 a four-pack</a>, above our {money(skus['4pack'].cents)}.</li>
           <li><strong>The market is growing:</strong> non-alcoholic beer, wine and spirits <a href={S.niqBillion.url}>passed $1 billion in US store sales in 2025</a>, and ready-to-drink NA cocktails <a href={S.niqRtd.url}>grew 123% and are 64% of NA spirits sales</a>.</li>
           <li><strong>Survey of buyer intentions:</strong> in our target, likelihood to order averaged <a href={`${base}/research/marketing-decisions-and-measurement`}>2.47 out of 5 when a bartender recommends it, versus 1.67 on a store shelf</a>, and <a href={`${base}/research/marketing-decisions-and-measurement`}>61.9% go to a bar at least 1 to 3 times a month</a>.</li>
           <li><strong>Test market:</strong> the <a href={`${base}/bars`}>90-day bar trial</a> measures real orders at our price before a wider launch.</li>
