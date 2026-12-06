@@ -84,7 +84,7 @@ const perStoreWeek = Math.round(chanCans('grocery') / 52 / fc.exampleStores);
       <section class="rs__section">
         <h2 class="rs-h2">Pricing strategy</h2>
         <p class="rs-p"><strong>Competitive pricing strategy.</strong> We match <a href={S.lyres.url}>Lyre's at {money(1599)}</a> a 4-pack and differentiate on authenticity. We rule out skimming (pricing above <a href={S.ghia.url}>Ghia's {money(1699)}</a>) and penetration (pricing near <a href={S.mingle.url}>Mingle's {money(1399)}</a>).</p>
-        <p class="rs-p"><strong>Checked with the margin method.</strong> Price = cost ÷ (1 − target margin) = <a href="#costs">{money(unit)}</a> ÷ {(1 - margin / 100).toFixed(2)} = {money(floorPerCan)} a can, or {money(floorPerCan * 4)} a 4-pack. Our {money(skus['4pack'].cents)} is above that floor, a {pct(((perCan4 - unit) / perCan4) * 100)} margin.</p>
+        <p class="rs-p"><strong>Checked with the margin method.</strong> With a <a href="#assumptions">{margin}% target margin</a>, price = cost ÷ (1 − target margin) = <a href="#costs">{money(unit)}</a> ÷ {(1 - margin / 100).toFixed(2)} = {money(floorPerCan)} a can, or {money(floorPerCan * 4)} a 4-pack. Our {money(skus['4pack'].cents)} is above that floor, a {pct(((perCan4 - unit) / perCan4) * 100)} margin.</p>
       </section>
 
       <section class="rs__section">
@@ -229,6 +229,7 @@ const perStoreWeek = Math.round(chanCans('grocery') / 52 / fc.exampleStores);
       <section class="rs__section" id="assumptions">
         <h2 class="rs-h2">Projections and assumptions</h2>
         <ul class="rs-list">
+          <li><strong>Target margin (ours):</strong> {margin}%, the gross margin we set as our goal. It is used only to check the price floor in the margin method.</li>
           <li><strong>Projections (ours):</strong> {pricing.projections.year1Cans.toLocaleString('en-US')} cans in Year 1 and {pricing.channels.bars.sharePercent}% of them to bars. Leading with bars comes from our <a href={`${base}/research/target-market-decision`}>target market decision</a>. The {fc.exampleBars} bars and {fc.exampleStores} stores in the forecast check are illustrative.</li>
           <li><strong>Fixed costs:</strong> {money(pricing.projections.fixedCostsCents, { whole: true })} in Year 1. Lines with a source use published prices; the {money(pricing.projections.launchPromotionCents, { whole: true })} launch promotion, recipe fees, trial samples, website, storage and trademark are our estimates, and the contingency is what remains of the budget.</li>
           <li><strong>Channel split:</strong> the rest is split 50/50 online and grocery, as <a href={S.athleticSplit.url}>Athletic Brewing's revenue was at launch</a>. For comparison, bars are only <a href={S.athleticOnPremise.url}>about 10% of Athletic's sales</a> today, so 47% is ambitious.</li>
