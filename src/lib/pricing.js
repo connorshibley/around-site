@@ -3,8 +3,8 @@
 // page can override the defaults).
 
 export function money(cents, { whole = false } = {}) {
-  const text = '$' + (cents / 100).toFixed(2);
-  return whole && cents % 100 === 0 ? text.slice(0, -3) : text;
+  const digits = whole && cents % 100 === 0 ? 0 : 2;
+  return '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
 // A SKU's price, optionally per can and/or with a percentage off.
@@ -101,4 +101,50 @@ export function ruleRows(pricing, skus = pricing.skus) {
     ['Rewards', fill('{{pointsPerDollar}} per $1. {{rewardPoints}} points take {{rewardOff}} off, which is {{rewardsBack}} back. {{welcomePoints}} points for joining. One reward per order.', p)],
     ['Bartender royalty', fill('{{royalty}} of every can of their drink, in every channel, plus a recipe fee.', p)],
   ];
+}
+
+// Contribution per can for each sales channel, with each cost kept separate so
+// the page can show its working. Royalty is the bartender's share of what
+// Ar0und is paid; online orders also carry shipping, box, card fee and rewards.
+export function channelRows(pricing, skus = pricing.skus) {
+  const royalty = pricing.bartenderRoyaltyPercent / 100;
+  const rewardsBack = pricing.rewards.rewardCents / pricing.rewards.rewardPoints / (100 / pricing.rewards.pointsPerDollar);
+  return Object.entries(pricing.channels).map(([key, c]) => {
+    const sku = skus[c.sku];
+    const shelfCents = sku.cents;
+    const keep = c.retailerMarginPercent ? 1 - c.retailerMarginPercent / 100 : 1;
+    const revenueCents = (shelfCents * keep) / sku.cans;
+    let channelCostsCents = 0;
+    if (key === 'online') {
+      const perOrder = c.shippingCents + c.boxCents + (shelfCents * c.cardPercent) / 100 + c.cardFixedCents;
+      channelCostsCents = perOrder / sku.cans + revenueCents * rewardsBack;
+    }
+    const royaltyCents = revenueCents * royalty;
+    return {
+      key,
+      name: c.name,
+      sharePercent: c.sharePercent,
+      sku: c.sku,
+      revenueCents,
+      unitCostCents: pricing.unitCostCents,
+      channelCostsCents,
+      royaltyCents,
+      contributionCents: revenueCents - pricing.unitCostCents - channelCostsCents - royaltyCents,
+    };
+  });
+}
+
+// Break-even (Ch. 13): fixed costs divided by the average contribution per can,
+// weighted by each channel's share of Year 1 cans.
+export function breakEven(pricing, skus = pricing.skus) {
+  const { fixedCostsCents, year1Cans } = pricing.projections;
+  const avgContributionCents = channelRows(pricing, skus).reduce((s, r) => s + (r.sharePercent / 100) * r.contributionCents, 0);
+  const units = Math.ceil(fixedCostsCents / avgContributionCents);
+  return {
+    avgContributionCents,
+    units,
+    cases: Math.ceil(units / 12),
+    profitCents: year1Cans * avgContributionCents - fixedCostsCents,
+    safetyPercent: ((year1Cans - units) / year1Cans) * 100,
+  };
 }

@@ -9,7 +9,8 @@ import '../../styles/research.css';
 
 export function getStaticPaths() {
   const order = research.units.flatMap((u) => u.pages);
-  return order.map((slug, i) => ({
+  // Pages marked custom have their own .astro file (e.g. pricing-strategy).
+  return order.map((slug, i) => ({ slug, i })).filter(({ slug }) => !research.pages[slug].custom).map(({ slug, i }) => ({
     params: { slug },
     props: { page: research.pages[slug], prev: order[i - 1] || null, next: order[i + 1] || null, n: i + 1, total: order.length },
   }));

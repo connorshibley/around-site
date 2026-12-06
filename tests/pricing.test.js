@@ -9,6 +9,10 @@ describe('money', () => {
   it('drops the cents when asked and there are none', () => {
     expect(money(4000, { whole: true })).toBe('$40');
   });
+  it('puts commas in large amounts', () => {
+    expect(money(8850000, { whole: true })).toBe('$88,500');
+    expect(money(123456)).toBe('$1,234.56');
+  });
 });
 
 describe('priceCents', () => {
@@ -69,5 +73,35 @@ describe('ruleRows', () => {
     const rows = ruleRows(pricing, withOverrides(pricing.skus, { barCase: 4000 }));
     expect(rows.flat().join(' ')).not.toContain('{{');
     expect(rows.find(([rule]) => rule === 'Bar volume discount')[1]).toContain('$38.00 per case');
+  });
+});
+
+import { channelRows, breakEven } from '../src/lib/pricing.js';
+
+describe('the cost and break-even model', () => {
+  it('unit cost is the sum of the variable costs', () => {
+    expect(pricing.variableCosts.reduce((s, c) => s + c.cents, 0)).toBe(pricing.unitCostCents);
+  });
+  it('channel shares add up to 100%', () => {
+    expect(Object.values(pricing.channels).reduce((s, c) => s + c.sharePercent, 0)).toBe(100);
+  });
+  it('works out contribution per can for each channel', () => {
+    const rows = Object.fromEntries(channelRows(pricing).map((r) => [r.key, r]));
+    // Bars: $3.00 a can, less $1.34 cost and a 3% royalty.
+    expect(Math.round(rows.bars.contributionCents)).toBe(157);
+    // Online: a free-shipping 12-pack, less shipping, box, card fee, 5% rewards and royalty.
+    expect(Math.round(rows.online.channelCostsCents)).toBe(127);
+    expect(Math.round(rows.online.contributionCents)).toBe(127);
+    // Grocery: the store keeps 28.21% of the $15.99 shelf price.
+    expect(Math.round(rows.grocery.revenueCents)).toBe(287);
+    expect(Math.round(rows.grocery.contributionCents)).toBe(144);
+  });
+  it('finds the break-even point, profit and margin of safety', () => {
+    const be = breakEven(pricing);
+    expect(Math.round(be.avgContributionCents)).toBe(146);
+    expect(be.units).toBe(60750);
+    expect(be.cases).toBe(5063);
+    expect(Math.round(be.profitCents / 100)).toBe(22508);
+    expect(Math.round(be.safetyPercent)).toBe(20);
   });
 });

@@ -1,19 +1,203 @@
 {
-  "_about": "Every price and pricing rule on the site, in cents. Edit here and rebuild; the Shop, Cart, For bars, Map, Rewards and Pricing Strategy pages all read from this file. Unit cost is the average cost per can from the Pricing Strategy page.",
-  "unitCostCents": 140,
+  "_about": "Every price, pricing rule, cost and projection on the site, in cents. Edit here and rebuild; the Shop, Cart, For bars, Map, Rewards, Pricing Strategy and pricing back-end pages all read from this file. unitCostCents must equal the sum of variableCosts (a test checks it).",
+  "unitCostCents": 134,
   "targetMarginPercent": 65,
   "skus": {
-    "4pack": { "name": "4-pack", "channel": "Online", "cents": 1599, "cans": 4 },
-    "starter": { "name": "World Tour starter pack", "channel": "Online", "cents": 2199, "cans": 6, "limit": 1, "shipsFree": true },
-    "8pack": { "name": "8-pack", "channel": "Online", "cents": 3199, "cans": 8 },
-    "12pack": { "name": "12-pack", "channel": "Online", "cents": 4799, "cans": 12, "shipsFree": true },
-    "barCase": { "name": "Bar case of 12", "channel": "Bars", "cents": 3600, "cans": 12 },
-    "grocerySingle": { "name": "Single can", "channel": "Grocery, suggested shelf price", "cents": 499, "cans": 1 },
-    "grocery4pack": { "name": "4-pack", "channel": "Grocery, suggested shelf price", "cents": 1599, "cans": 4 }
+    "4pack": {
+      "name": "4-pack",
+      "channel": "Online",
+      "cents": 1599,
+      "cans": 4
+    },
+    "starter": {
+      "name": "World Tour starter pack",
+      "channel": "Online",
+      "cents": 2199,
+      "cans": 6,
+      "limit": 1,
+      "shipsFree": true
+    },
+    "8pack": {
+      "name": "8-pack",
+      "channel": "Online",
+      "cents": 3199,
+      "cans": 8
+    },
+    "12pack": {
+      "name": "12-pack",
+      "channel": "Online",
+      "cents": 4799,
+      "cans": 12,
+      "shipsFree": true
+    },
+    "barCase": {
+      "name": "Bar case of 12",
+      "channel": "Bars",
+      "cents": 3600,
+      "cans": 12
+    },
+    "grocerySingle": {
+      "name": "Single can",
+      "channel": "Grocery, suggested shelf price",
+      "cents": 499,
+      "cans": 1
+    },
+    "grocery4pack": {
+      "name": "4-pack",
+      "channel": "Grocery, suggested shelf price",
+      "cents": 1599,
+      "cans": 4
+    }
   },
   "freeShippingFromCents": 4000,
-  "barVolumeDiscount": { "minCases": 10, "percentOff": 5 },
-  "barMenuPrice": { "lowCents": 1000, "highCents": 1400, "exampleCents": 1200 },
-  "rewards": { "pointsPerDollar": 1, "welcomePoints": 50, "rewardPoints": 100, "rewardCents": 500 },
-  "bartenderRoyaltyPercent": 3
+  "barVolumeDiscount": {
+    "minCases": 10,
+    "percentOff": 5
+  },
+  "barMenuPrice": {
+    "lowCents": 1000,
+    "highCents": 1400,
+    "exampleCents": 1200
+  },
+  "rewards": {
+    "pointsPerDollar": 1,
+    "welcomePoints": 50,
+    "rewardPoints": 100,
+    "rewardCents": 500
+  },
+  "bartenderRoyaltyPercent": 3,
+  "variableCosts": [
+    {
+      "item": "Liquid",
+      "cents": 30,
+      "source": "eightxEconomics"
+    },
+    {
+      "item": "Can body (250 ml slim can)",
+      "cents": 28,
+      "source": "tricorbraunCan"
+    },
+    {
+      "item": "Can end (lid)",
+      "cents": 6,
+      "source": "tricorbraunEnd"
+    },
+    {
+      "item": "Label",
+      "cents": 5,
+      "source": null
+    },
+    {
+      "item": "Co-packing",
+      "cents": 25,
+      "source": "eightxEconomics"
+    },
+    {
+      "item": "4-pack carrier",
+      "cents": 5,
+      "source": "paktech"
+    },
+    {
+      "item": "Freight to warehouse",
+      "cents": 35,
+      "source": null
+    }
+  ],
+  "projections": {
+    "year1Cans": 76200,
+    "fixedCostsCents": 8850000,
+    "launchPromotionCents": 5000000
+  },
+  "channels": {
+    "bars": {
+      "name": "Bars",
+      "sharePercent": 47,
+      "sku": "barCase"
+    },
+    "online": {
+      "name": "Online",
+      "sharePercent": 26.5,
+      "sku": "12pack",
+      "shippingCents": 999,
+      "boxCents": 116,
+      "cardPercent": 2.9,
+      "cardFixedCents": 30
+    },
+    "grocery": {
+      "name": "Grocery",
+      "sharePercent": 26.5,
+      "sku": "grocery4pack",
+      "retailerMarginPercent": 28.21
+    }
+  },
+  "sources": {
+    "eightxEconomics": {
+      "label": "Eightx, beverage brand unit economics (2026, illustrative model)",
+      "url": "https://eightx.co/blog/beverage-brand-unit-economics"
+    },
+    "tricorbraunCan": {
+      "label": "TricorBraun, 8.4 oz slim can by Ball: $0.28 a can by the pallet",
+      "url": "https://www.tricorbraun.com/8-4-oz-silver-aluminum-slim-brite-can-200-diameter-ball.html"
+    },
+    "tricorbraunEnd": {
+      "label": "TricorBraun, 202 aluminum can end: $0.06 each (a 202 lid, used as a stand-in for the 200 lid)",
+      "url": "https://www.tricorbraun.com/202-diameter-silver-aluminum-can-end-6-864-case.html"
+    },
+    "paktech": {
+      "label": "WebstaurantStore, PakTech 4-pack can carrier: $0.19 each",
+      "url": "https://www.webstaurantstore.com/paktech-black-plastic-4-pack-can-carrier-case/500CH4PKBK.html"
+    },
+    "crownCan": {
+      "label": "Crown, 250 ml standard beverage can",
+      "url": "https://www.crowncork.com/beverage-packaging/products/beverage-cans/83oz-250ml-standard"
+    },
+    "boylanShipping": {
+      "label": "Boylan Bottling, $9.99 per case by FedEx Ground",
+      "url": "https://boylanbottling.com/policies/shipping-policy"
+    },
+    "ulineBox": {
+      "label": "Uline, 12 x 12 x 12 in. shipping box: $1.16",
+      "url": "https://www.uline.com/Product/Detail/S-4125/Corrugated-Boxes-200-Test/12-x-12-x-12-Corrugated-Boxes?model=S-4125"
+    },
+    "stripe": {
+      "label": "Stripe pricing: 2.9% + 30¢ per card payment",
+      "url": "https://stripe.com/pricing"
+    },
+    "villageMargin": {
+      "label": "Supermarket News: Village Super Market (ShopRite, Fairway, Gourmet Garage in New York City), gross margin 28.21% (Dec 4, 2026)",
+      "url": "https://www.supermarketnews.com/finance/village-super-markets-reports-q1-profit-squeeze"
+    },
+    "athleticSplit": {
+      "label": "Modern Retail: Athletic Brewing's revenue split 50-50 between its website and retailers at launch (Jan 17, 2023)",
+      "url": "https://www.modernretail.co/marketing/nonalcoholic-beer-startup-athletic-brewing-plots-further-growth-amid-momentum/"
+    },
+    "athleticOnPremise": {
+      "label": "Food Institute: on-premise is about 10% of Athletic Brewing's sales (Jan 26, 2024)",
+      "url": "https://foodinstitute.com/focus/focus-athletic-brewing-the-king-of-na-beer/"
+    },
+    "ghia": {
+      "label": "Target, Ghia Le Spritz 4-pack: $16.99",
+      "url": "https://www.target.com/p/ghia-le-spritz-ghia-soda-4pk-8-4-fl-oz/-/A-93443244"
+    },
+    "lyres": {
+      "label": "Total Wine, Lyre's Amalfi Spritz 4-pack: $15.99",
+      "url": "https://www.totalwine.com/beer/nonalcoholic/na-cocktails/lyres-na-amalfi-spritz/p/34734986"
+    },
+    "mingle": {
+      "label": "Target, Mingle Mocktails 4-pack: $13.99",
+      "url": "https://www.target.com/p/mingle-mocktails-non-alcoholic-cosmo-4pk-12-fl-oz-cans/-/A-90469220"
+    },
+    "niqRtd": {
+      "label": "NIQ, Non-Alcohol Beer, Wine and Spirits (Aug 2025)",
+      "url": "https://develop.nielseniq.com/global/en/wp-content/uploads/sites/4/2025/08/NIQ-BevAl-Non-Alcohol-Beer-Wine-and-Spirits-August-2025.pdf"
+    },
+    "niqBillion": {
+      "label": "NIQ, via BeverageDaily: NA beer, wine and spirits passed $1 billion in US store sales in 2025 (Apr 17, 2026)",
+      "url": "https://www.beveragedaily.com/Article/2026/04/17/non-alcohol-beer-wine-and-spirits-us-growth-potential/"
+    },
+    "fmiEcommerce": {
+      "label": "Food Dive, FMI report: e-commerce is 3% of US beverage sales (2026)",
+      "url": "https://fooddive.com/news/fmi-beverage-nonalcoholic-drinks-report/827198"
+    }
+  }
 }
