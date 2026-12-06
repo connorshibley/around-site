@@ -105,3 +105,11 @@ describe('the cost and break-even model', () => {
     expect(Math.round(be.safetyPercent)).toBe(20);
   });
 });
+
+describe('fixed costs', () => {
+  it('the line items add up to the Year 1 fixed costs', () => {
+    const items = pricing.projections.fixedCostItems;
+    expect(items.reduce((s, i) => s + i.cents, 0)).toBe(pricing.projections.fixedCostsCents);
+    expect(items.find((i) => i.item === 'Launch promotion').cents).toBe(pricing.projections.launchPromotionCents);
+  });
+});

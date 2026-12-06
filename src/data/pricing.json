@@ -106,7 +106,69 @@
   "projections": {
     "year1Cans": 76200,
     "fixedCostsCents": 8850000,
-    "launchPromotionCents": 5000000
+    "launchPromotionCents": 5000000,
+    "fixedCostItems": [
+      {
+        "item": "Launch promotion",
+        "cents": 5000000,
+        "source": null
+      },
+      {
+        "item": "Online store (Shopify Basic, $29 a month billed yearly)",
+        "cents": 34800,
+        "source": "shopify"
+      },
+      {
+        "item": "Barcodes (13 GS1 US GTINs at $30)",
+        "cents": 39000,
+        "source": "gs1"
+      },
+      {
+        "item": "Liability insurance",
+        "cents": 56300,
+        "source": "insureon"
+      },
+      {
+        "item": "Co-packer setup (3 drinks at about $2,000)",
+        "cents": 600000,
+        "source": "eightxSetup"
+      },
+      {
+        "item": "Trademark application",
+        "cents": 35000,
+        "source": null
+      },
+      {
+        "item": "Bartender recipe fees (3 at $2,500)",
+        "cents": 750000,
+        "source": null
+      },
+      {
+        "item": "90-day bar trial samples and tastings",
+        "cents": 900000,
+        "source": null
+      },
+      {
+        "item": "Website build and product photography",
+        "cents": 500000,
+        "source": null
+      },
+      {
+        "item": "Warehouse storage ($500 a month)",
+        "cents": 600000,
+        "source": null
+      },
+      {
+        "item": "Contingency (the rest of the budget)",
+        "cents": 334900,
+        "source": null
+      }
+    ],
+    "forecast": {
+      "method": "Jury of executive opinion",
+      "exampleBars": 25,
+      "exampleStores": 15
+    }
   },
   "channels": {
     "bars": {
@@ -206,6 +268,22 @@
     "newConsumer": {
       "label": "FoodNavigator, The New Consumer and Coefficient Capital survey of 3,000+ US consumers: 45% say NA should cost less, 23% would pay the same (Aug 17, 2023)",
       "url": "https://www.foodnavigator.com/Article/2023/08/17/understanding-the-consumers-driving-growth-in-alcohol-free-part-2/"
+    },
+    "shopify": {
+      "label": "Shopify pricing: Basic plan $29 a month billed yearly",
+      "url": "https://www.shopify.com/pricing"
+    },
+    "gs1": {
+      "label": "GS1 US: one GTIN for $30, no annual renewal",
+      "url": "https://www.gs1us.org/upcs-barcodes-prefixes/get-started-guide"
+    },
+    "insureon": {
+      "label": "Insureon: food and beverage businesses pay an average of $563 a year for general liability insurance",
+      "url": "https://www.insureon.com/food-business-insurance/cost"
+    },
+    "eightxSetup": {
+      "label": "Eightx: a simple shelf-stable co-packer setup fee is near $2,000 (Jun 9, 2026)",
+      "url": "https://eightx.co/blog/cpg-comanufacturing-cost-moq"
     }
   }
 }

@@ -36,6 +36,13 @@ const competitors = [
   { brand: 'Ar0und', cents: skus['4pack'].cents, oz: 8.45, src: { url: `${base}/shop` } },
 ];
 const sourceList = Object.values(S);
+// What the Year 1 forecast means each week, per channel (a reality check, not the method).
+const fc = pricing.projections.forecast;
+const yearCans = pricing.projections.year1Cans;
+const chanCans = (key) => (yearCans * pricing.channels[key].sharePercent) / 100;
+const perBarWeek = Math.round(chanCans('bars') / 52 / fc.exampleBars);
+const ordersWeek = Math.round(chanCans('online') / skus[online.sku].cans / 52);
+const perStoreWeek = Math.round(chanCans('grocery') / 52 / fc.exampleStores);
 ---
 <Base title="Pricing Strategy. Ar0und research." description="Ar0und's pricing strategy: price and size, objectives, strategy, tactics, costs, margins, break-even, competition, demand and perceived value.">
   <main id="main" class="page rs">
@@ -107,8 +114,20 @@ const sourceList = Object.values(S);
             <tr><th scope="row">Unit cost</th><td data-label="Cost per can"><strong>{money(unit)}</strong></td><td data-label="Source">Sum of the lines above</td></tr>
           </tbody>
         </table>
-        <h3 class="rs-h3">Fixed costs</h3>
-        <p class="rs-p"><a href="#assumptions">{money(pricing.projections.fixedCostsCents, { whole: true })}</a> in Year 1, including a <a href="#assumptions">{money(pricing.projections.launchPromotionCents, { whole: true })}</a> launch promotion (projection).</p>
+        <h3 class="rs-h3">Fixed costs, Year 1</h3>
+        <table class="rs-table rs-table--stack">
+          <thead><tr><th scope="col">Item</th><th scope="col">Year 1</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            {pricing.projections.fixedCostItems.map((c) => (
+              <tr>
+                <td data-label="Item">{c.item}</td>
+                <td data-label="Year 1">{c.source ? <a href={S[c.source].url}>{money(c.cents, { whole: true })}</a> : <a href="#assumptions">{money(c.cents, { whole: true })}</a>}</td>
+                <td data-label="Source">{c.source ? <a href={S[c.source].url}>{S[c.source].label}</a> : <a href="#assumptions">Our estimate</a>}</td>
+              </tr>
+            ))}
+            <tr><th scope="row">Total fixed costs</th><td data-label="Year 1"><strong>{money(pricing.projections.fixedCostsCents, { whole: true })}</strong></td><td data-label="Source">Sum of the lines above</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <section class="rs__section">
@@ -192,7 +211,8 @@ const sourceList = Object.values(S);
           <li><strong>Price sensitivity:</strong> <a href={S.newConsumer.url}>45% of US consumers say a non-alcoholic drink should cost less</a> than an alcoholic one, and <a href={S.newConsumer.url}>23% would pay the same</a>. People who drink alcohol, our target, are less price-sensitive: their demand for non-alcoholic canned cocktails was <a href={S.veylinx.url}>71% higher than non-drinkers' at $20 a four-pack</a>, above our {money(skus['4pack'].cents)}.</li>
           <li><strong>The market is growing:</strong> non-alcoholic beer, wine and spirits <a href={S.niqBillion.url}>passed $1 billion in US store sales in 2025</a>, and ready-to-drink NA cocktails <a href={S.niqRtd.url}>grew 123% and are 64% of NA spirits sales</a>.</li>
           <li><strong>Survey of buyer intentions:</strong> in our target, likelihood to order averaged <a href={`${base}/research/marketing-decisions-and-measurement`}>2.47 out of 5 when a bartender recommends it, versus 1.67 on a store shelf</a>, and <a href={`${base}/research/marketing-decisions-and-measurement`}>61.9% go to a bar at least 1 to 3 times a month</a>.</li>
-          <li><strong>Test market:</strong> the <a href={`${base}/bars`}>90-day bar trial</a> measures real orders at our price before a wider launch.</li>
+          <li><strong>Sales forecast:</strong> <a href="#assumptions">{yearCans.toLocaleString('en-US')} cans in Year 1</a>, set by a jury of executive opinion: our team's combined estimate. Chapter 14 notes this is quick and cheap but only as good as the judgment behind it, and trend analysis is not possible without sales history. As a reality check, it means about {perBarWeek} cans a week in each of {fc.exampleBars} bars, {ordersWeek} online orders a week, and {perStoreWeek} cans a week in each of {fc.exampleStores} stores.</li>
+          <li><strong>Test market:</strong> the <a href={`${base}/bars`}>90-day bar trial</a> measures real orders at our price before a wider launch, and its results will replace the forecast.</li>
         </ul>
       </section>
 
@@ -209,7 +229,8 @@ const sourceList = Object.values(S);
       <section class="rs__section" id="assumptions">
         <h2 class="rs-h2">Projections and assumptions</h2>
         <ul class="rs-list">
-          <li><strong>Projections (ours):</strong> {pricing.projections.year1Cans.toLocaleString('en-US')} cans in Year 1, {pricing.channels.bars.sharePercent}% of them to bars, and {money(pricing.projections.fixedCostsCents, { whole: true })} fixed costs including a {money(pricing.projections.launchPromotionCents, { whole: true })} launch promotion. Leading with bars comes from our <a href={`${base}/research/target-market-decision`}>target market decision</a>.</li>
+          <li><strong>Projections (ours):</strong> {pricing.projections.year1Cans.toLocaleString('en-US')} cans in Year 1 and {pricing.channels.bars.sharePercent}% of them to bars. Leading with bars comes from our <a href={`${base}/research/target-market-decision`}>target market decision</a>. The {fc.exampleBars} bars and {fc.exampleStores} stores in the forecast check are illustrative.</li>
+          <li><strong>Fixed costs:</strong> {money(pricing.projections.fixedCostsCents, { whole: true })} in Year 1. Lines with a source use published prices; the {money(pricing.projections.launchPromotionCents, { whole: true })} launch promotion, recipe fees, trial samples, website, storage and trademark are our estimates, and the contingency is what remains of the budget.</li>
           <li><strong>Channel split:</strong> the rest is split 50/50 online and grocery, as <a href={S.athleticSplit.url}>Athletic Brewing's revenue was at launch</a>. For comparison, bars are only <a href={S.athleticOnPremise.url}>about 10% of Athletic's sales</a> today, so 47% is ambitious.</li>
           <li><strong>Grocery margin:</strong> the store keeps <a href={S.villageMargin.url}>{pct(pricing.channels.grocery.retailerMarginPercent, 2)}</a>, the gross margin of Village Super Market, which runs stores in New York City. We sell to stores directly, without a distributor.</li>
           <li><strong>Online:</strong> modelled as one free-shipping 12-pack order, with rewards counted as if every online customer redeems them.</li>
