@@ -104,6 +104,7 @@ body { min-height: 100vh; }
   display: inline-flex;
   align-items: center;
   gap: var(--sc-2);
+  white-space: nowrap;
 }
 .bar__link:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 .bar__links { display: flex; align-items: center; gap: var(--sc-5); }
@@ -201,9 +202,9 @@ body { min-height: 100vh; }
   .site-foot { flex-direction: column; align-items: flex-start; }
 }
 
-/* Six links stop fitting beside the wordmark a little above phone width, so
-   they fold into the menu earlier than the button does. */
-@media (max-width: 960px) {
+/* Nine links stop fitting beside the wordmark below about 1280px, so they
+   fold into the menu earlier than the button does. */
+@media (max-width: 1279px) {
   .bar__links { display: none; }
   .bar__menu { display: block; }
 }

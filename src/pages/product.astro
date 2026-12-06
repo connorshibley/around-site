@@ -1,0 +1,69 @@
+---
+// Unit 4 · Product. Written by Bella from the group's Units 1–3 research
+// (handoff of 6 Dec 2026); every claim links to the research page it comes from.
+import Base from '../layouts/Base.astro';
+import pricing from '../data/pricing.json';
+import '../styles/inner.css';
+import '../styles/research.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const r = (slug) => `${base}/research/${slug}`;
+const barShare = pricing.channels.bars.sharePercent;
+---
+<Base
+  title="Product strategy. Ar0und."
+  description="Ar0und product strategy: final concept, features, branding, packaging, differentiation and product life cycle."
+>
+  <main id="main" class="page rs">
+    <div class="sc-wrap rs__article">
+      <header class="sc-stack">
+        <p class="sc-label">Unit 4 · Product</p>
+        <h1 class="sc-display rs__title">Product strategy.</h1>
+        <p class="sc-lede">Ar0und rebuilds traditional upscale cocktails from around the globe as pre-made, alcohol-free, canned and sealed drinks ready for any occasion. The final concept reflects the team's Unit 1–3 work on competition, the Moderating Explorer target, and the decision to lead with authentic global recipes.</p>
+      </header>
+
+      <section class="rs__section">
+        <h2 class="rs-h2">Final product concept, features and customer benefits</h2>
+        <p class="rs-p">Each can is 250 ml (8.45 fl oz), sealed and shelf-stable. The three flagship drinks are:</p>
+        <ul class="rs-list">
+          <li><a href={`${base}/drinks/mexico`}><strong>Mexico: Prickly Pear Agave Paloma</strong></a> (Bold. Vibrant. Sun-soaked.)</li>
+          <li><a href={`${base}/drinks/italy`}><strong>Italy: Italian Summer Spritz</strong></a> (Bright. Bubbly. Effortlessly Italian.)</li>
+          <li><a href={`${base}/drinks/japan`}><strong>Japan: Japanese Yuzu Gin Fizz</strong></a> (Crisp. Citrusy. Wonderfully refined.)</li>
+        </ul>
+        <p class="rs-p">Customer benefits: a real-cocktail experience without alcohol, authentic global flavors, no mixing required, and a story tied to the drink's country of origin. As our persona Carlos puts it, <a href={r('target-customers-and-personas')}>he doesn't want a mocktail; he wants an exciting drink that happens to be alcohol-free</a>.</p>
+        <p class="rs-p">Flavor profiles and origin copy live on the drink pages and can be updated by the group.</p>
+      </section>
+
+      <section class="rs__section">
+        <h2 class="rs-h2">Product name, logo, packaging and brand identity</h2>
+        <p class="rs-p">The brand name is Ar0und (a zero for the O). Tagline: "Sip the World." Hashtag: <a href={r('social-media-strategy')}>#SipTheWorld</a>.</p>
+        <p class="rs-p">The logo is "AR", a dot-matrix globe standing in for the O, then "UND". The same globe appears in the home-page 3D experience.</p>
+        <p class="rs-p">Packaging: each can carries the country name in bold, a dotted map of the country, a tile band and a landmark skyline, taken from the group's <a href={`${base}/research`}>can mock-ups</a>. Mexico is white with black art, Italy is cream with brick-red art, and Japan is brick-red with white art; <a href={r('social-media-strategy')}>the Japan poster</a> shows Mount Fuji and a torii gate.</p>
+        <p class="rs-p"><a class="text-link" href={`${base}/brand`}>Brand mark reference →</a></p>
+      </section>
+
+      <section class="rs__section">
+        <h2 class="rs-h2">Differentiation and competitive positioning</h2>
+        <p class="rs-p">From Unit 1 <a href={r('competitive-strategy')}>competitive strategy</a> and <a href={r('our-brand')}>our brand</a>:</p>
+        <ul class="rs-list">
+          <li>Lyre's and Ritual recreate spirits; Ar0und is a finished ready-to-drink cocktail.</li>
+          <li>Seedlip is a botanical spirit that still requires mixing; Ar0und needs no preparation.</li>
+          <li>BERO is non-alcoholic beer; Ar0und is classic cocktails from different cultures.</li>
+          <li>Core differentiator: strictly 0.0% ABV (<a href={r('competitive-strategy')}>Lyre's is 0.5%</a>, the federal line for "non-alcoholic") plus recipes developed with bartenders from each drink's country of origin.</li>
+        </ul>
+        <p class="rs-p">Positioning for the <a href={r('target-market-decision')}>Moderating Explorer</a> (21–34, drinks once a week or less, still goes out): authentic global canned cocktails that deliver a proper drink experience without alcohol.</p>
+      </section>
+
+      <section class="rs__section">
+        <h2 class="rs-h2">Product development and product life cycle</h2>
+        <p class="rs-p">Development approach: one-on-one collaboration with bartenders from the drink's home country. Partners are paid for the recipe, credited on the can, and receive a <a href={`${base}/bars`}>{pricing.bartenderRoyaltyPercent}% royalty</a>. This supports cultural responsibility (<a href={r('ethics-and-social-responsibility')}>Unit 1 Ethics page</a>) and cannot be easily copied.</p>
+        <p class="rs-p">Life-cycle stage: introduction. Year 1 focus is building trial in bars and restaurants (<a href={`${r('pricing-strategy')}#assumptions`}>expected {barShare}% of cans</a>) while the online store supports repeat purchase. Future extensions (new countries, seasonal drops) remain open but are not claimed as current products.</p>
+      </section>
+
+      <section class="rs__section">
+        <h2 class="rs-h2">Strategic consideration</h2>
+        <p class="rs-p">The final product directly reflects Unit 1–3 learning: competitors own bottled spirits or American-profile alternatives, while authentic global ready-to-drink cocktails remain underserved; the target wants taste first and a drink that looks and feels worth ordering; and <a href={r('consumer-decision-process')}>the bartender pour is the highest-influence moment</a>. Concentrated marketing on Moderating Explorers with a 0.0% ABV, bartender-partnered ready-to-drink line is the response.</p>
+      </section>
+    </div>
+  </main>
+</Base>

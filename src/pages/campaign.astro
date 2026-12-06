@@ -1,0 +1,87 @@
+---
+// Unit 4 · Promotion / IMC (Bella's section). Written from the group's Units
+// 1–3 research (handoff of 6 Dec 2026). Prices and break-even come from
+// pricing.json.
+import Base from '../layouts/Base.astro';
+import pricing from '../data/pricing.json';
+import { fill, breakEven } from '../lib/pricing.js';
+import '../styles/inner.css';
+import '../styles/research.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const r = (slug) => `${base}/research/${slug}`;
+const md = r('marketing-decisions-and-measurement');
+const f = (t) => fill(t, pricing);
+const be = breakEven(pricing);
+const cans = (n) => n.toLocaleString('en-US');
+---
+<Base
+  title="Campaign. Ar0und."
+  description="Ar0und promotion and integrated marketing communications strategy."
+>
+  <main id="main" class="page rs">
+    <div class="sc-wrap rs__article">
+      <header class="sc-stack">
+        <p class="sc-label">Unit 4 · Promotion</p>
+        <h1 class="sc-display rs__title">Campaign.</h1>
+        <p class="sc-lede">Integrated marketing communications for Ar0und. The strategy puts the bartender recommendation first (the highest-influence moment in the Unit 2 journey map, confirmed by the Unit 3 survey) and supports it with consistent digital and retail touchpoints. All claims stay within the group's Units 1–3 research.</p>
+      </header>
+
+      <section class="rs__section">
+        <h2 class="rs-h2">Promotional objectives and central message</h2>
+        <p class="rs-p"><strong>Primary objective:</strong> drive trial of Ar0und through partner bartenders in bars and restaurants among <a href={r('target-market-decision')}>Moderating Explorers</a> (adults 21–34 who drink once a week or less and still go out).</p>
+        <p class="rs-p"><strong>Secondary objectives:</strong> build brand awareness and #SipTheWorld content; generate repeat purchase through the online store and grocery; collect feedback for future flavors.</p>
+        <p class="rs-p"><strong>Central message:</strong> "A real cocktail from a real place. Zero proof." Supporting line: "Sip the World." The appeal is authenticity and taste first, alcohol-free second, matching the persona (<a href={r('target-customers-and-personas')}>"He doesn't want a mocktail. He wants an exciting drink that happens to be alcohol-free."</a>) and the <a href={md}>Unit 3 finding</a> that global recipes matter more than "not too sweet."</p>
+      </section>
+
+      <section class="rs__section">
+        <h2 class="rs-h2">The promotional mix</h2>
+        <p class="rs-p">All five elements are covered. Personal selling (the bartender program) and sales promotion (trial incentives) lead, supported by advertising, direct marketing and public relations.</p>
+        <ul class="rs-list">
+          <li><strong>Advertising:</strong> targeted digital ads and creator content on <a href={r('social-media-strategy')}>Instagram (@ar0und_na) and TikTok</a> that show the pour and the country story. Not the lead channel; it amplifies bartender and customer content. Consistent visual identity (brick, cream, dark canvas, Fraunces and Montserrat type).</li>
+          <li><strong>Personal selling:</strong> the core priority. Partner bartenders get training, a pour story and a <a href={`${base}/bars`}>{f('{{royalty}}')} royalty</a>. The Unit 2 journey map and the <a href={md}>Unit 3 Bartender Lift (+0.80)</a> show this is the highest-influence moment. A 90-day trial program runs with partner restaurants.</li>
+          <li><strong>Sales promotion:</strong> the <a href={`${base}/shop`}>World Tour starter pack</a> (one per customer, ships free) for low-risk trial; <a href={`${base}/shop`}>free shipping at {f('{{freeShipping}}')}</a>; <a href={`${base}/bars`}>{f('{{barDiscountPercent}}')} off bar orders of {f('{{barDiscountMinCases}}')} or more cases</a>; the <a href={`${base}/rewards`}>rewards program ({f('{{pointsPerDollar}}')} per $1, {f('{{rewardOff}}')} off per {f('{{rewardPoints}}')} points)</a>; and a <a href={r('consumer-decision-process')}>receipt code for a case discount after an on-premise order</a> (a journey-map idea).</li>
+          <li><strong>Direct marketing:</strong> email and the site's rewards club (demo) for repeat buyers; personalized "try next" suggestions on the drink pages; <a href={r('digital-customer-experience')}>QR codes on packaging linking to serving tips</a> (planned, not yet built).</li>
+          <li><strong>Public relations:</strong> bartender partnership stories and cultural-responsibility transparency (<a href={r('ethics-and-social-responsibility')}>Ethics page</a>). Credit and royalty details on the can and the site. No invented press or awards.</li>
+        </ul>
+      </section>
+
+      <section class="rs__section">
+        <h2 class="rs-h2">AIDA framework</h2>
+        <p class="rs-p">Connected to the <a href={r('consumer-decision-process')}>Unit 2 consumer decision process and journey map</a> for Carlos and the Moderating Explorers:</p>
+        <ul class="rs-list">
+          <li><strong>Attention:</strong> a creator or bartender post, or seeing the can on a menu with the country name visible. The home-page 3D globe also builds recognition.</li>
+          <li><strong>Interest:</strong> the origin story, flavor profile and "real cocktail, zero proof" positioning. The drink pages and <a href={`${base}/map`}>map</a> support this.</li>
+          <li><strong>Desire:</strong> the bartender's recommendation, and the social proof of ordering something that looks and tastes worth sharing (#SipTheWorld). Taste-first messaging lowers the "mocktail" barrier.</li>
+          <li><strong>Action:</strong> order at the bar first, then rebuy at a grocery store or the online store. The starter pack and rewards lower the barrier to the second purchase.</li>
+        </ul>
+      </section>
+
+      <section class="rs__section">
+        <h2 class="rs-h2">Promotional campaign assets</h2>
+        <p class="rs-p">At least two original assets that share the same brand identity and message. Placeholders for the group's existing or new work:</p>
+        <p class="rs-p"><strong>Asset 1: campaign posters</strong> ("Taste Mexico", "Taste Italy", "Taste Japan"). The group's <a href={r('social-media-strategy')}>existing posters</a> show the can in a setting that evokes the country. They carry the authentic-global message and work in digital ads, in-bar displays and social.</p>
+        <p class="rs-p"><strong>Asset 2: bartender pour story, a social series.</strong> A short video or carousel of a partner bartender telling the origin of one drink while pouring it. It reinforces the highest-influence moment and the royalty and credit model. (Bartender names and venues must come from the group.)</p>
+        <p class="rs-p">Other assets already on the site (can renders, the home-page experience, the <a href={`${base}/brand`}>brand mark</a>) can be reused for consistency.</p>
+      </section>
+
+      <section class="rs__section">
+        <h2 class="rs-h2">Measurement and evaluation</h2>
+        <p class="rs-p">KPIs drawn from <a href={r('strategy-and-measurement')}>Unit 1 Strategy &amp; Measurement</a> and <a href={md}>Unit 3 findings</a>:</p>
+        <ul class="rs-list">
+          <li>Bartender Lift and on-premise trial rate (orders during 90-day trials)</li>
+          <li>Engagement rate per post and #SipTheWorld mentions</li>
+          <li>Clicks from social to the store, and store conversion rate</li>
+          <li>Repeat-purchase rate (online and grocery) and rewards redemptions</li>
+          <li>New partner bars signed, and reorder rate after the trial</li>
+        </ul>
+        <p class="rs-p">Evaluation: compare actual trial and reorder numbers against the <a href={`${r('pricing-strategy')}#assumptions`}>Year 1 forecast ({cans(pricing.projections.year1Cans)} cans)</a> and the <a href={`${r('pricing-strategy')}#break-even`}>break-even point ({cans(be.units)} cans)</a>. A survey or simple in-bar feedback can track whether the authenticity message is landing.</p>
+      </section>
+
+      <section class="rs__section">
+        <h2 class="rs-h2">Strategic consideration</h2>
+        <p class="rs-p">The mix works together because every element supports the same insight: Moderating Explorers want a proper drink and are most likely to try it when a trusted bartender recommends it. Personal selling creates the trial; sales promotion and direct marketing make the next purchase easy; advertising and PR amplify the authentic story without inventing claims. This ties to <a href={`${base}/product`}>Product</a> (0.0% ABV global ready-to-drink cocktails), <a href={r('pricing-strategy')}>Price</a> (a competitive <a href={`${base}/shop`}><span data-price="4pack">{f('{{4pack}}')}</span> 4-pack</a>, a <a href={`${base}/bars`}><span data-price="barCase">{f('{{barCase}}')}</span> bar case</a>) and <a href={`${base}/where-to-buy`}>Place</a> (bars first, then grocery and the online store).</p>
+      </section>
+    </div>
+  </main>
+</Base>
