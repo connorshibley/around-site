@@ -24,7 +24,7 @@ The page now says "65% of all 51 respondents (33 of 51) go to a bar at least 1 t
 
 At least 1 to 3 times a month is 20 + 11 + 2 = **33 of 51, or 64.7%, shown as 65%**.
 
-It used to say 61.9%, taken from the group's Unit 3 write-up. 61.9% can't come from 51 people: 31 of 51 is 60.8% and 32 of 51 is 62.7%. The group's Unit 3 page still says 61.9% in its own text. If anyone asks, the chart is the evidence: 33 of 51. Where to Buy uses the same corrected figure.
+It used to say 61.9%, from the group's Unit 3 write-up. 61.9% can't come from 51 people: 31 of 51 is 60.8% and 32 of 51 is 62.7%. The Unit 3 text and the Where to Buy page now say 65% (33 of 51) too, so the site is consistent. If anyone asks, the chart is the evidence.
 
 ---
 
@@ -292,7 +292,7 @@ A summary; no new numbers. It covers:
 5. **Shipping is Boylan's customer charge**, not a carrier rate.
 6. **The 28.21% is Village's whole-company margin.**
 7. **Our survey is a convenience sample** of 51, and the target group is 15 people.
-8. **The group's Unit 3 page still says 61.9%.** Our pages use the chart's 33 of 51 (65%).
+8. **The bar-visit figure was corrected** from 61.9% to the chart's 33 of 51 (65%), everywhere on the site.
 
 ## Sources, as linked on the page
 
