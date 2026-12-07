@@ -10,9 +10,9 @@ Each number is one of three kinds. Know which kind you're quoting:
 
 ---
 
-## Fix before you present: the 61.9% bar-visit figure
+## The 65% bar-visit figure (corrected December 6, 2026)
 
-The page says "61.9% of all respondents go to a bar at least 1 to 3 times a month." Our own survey chart on the Marketing Decisions & Measurement page shows these answers from 51 respondents:
+The page now says "65% of all 51 respondents (33 of 51) go to a bar at least 1 to 3 times a month." The link opens our survey chart on the Marketing Decisions & Measurement page:
 
 | How often do you go to a bar or cocktail restaurant? | People |
 |---|---|
@@ -22,7 +22,9 @@ The page says "61.9% of all respondents go to a bar at least 1 to 3 times a mont
 | About once a week | 11 |
 | More than once a week | 2 |
 
-At least 1 to 3 times a month is 20 + 11 + 2 = **33 of 51, or 64.7%**. 61.9% can't come from 51 people: 31 of 51 is 60.8% and 32 of 51 is 62.7%. The 61.9% comes from the group's Unit 3 write-up, probably counted from a different subset or an earlier batch of responses. The same figure appears on the Where to Buy page. Until it's changed, the chart is the number you can prove: about 65%, 33 of 51.
+At least 1 to 3 times a month is 20 + 11 + 2 = **33 of 51, or 64.7%, shown as 65%**.
+
+It used to say 61.9%, taken from the group's Unit 3 write-up. 61.9% can't come from 51 people: 31 of 51 is 60.8% and 32 of 51 is 62.7%. The group's Unit 3 page still says 61.9% in its own text. If anyone asks, the chart is the evidence: 33 of 51. Where to Buy uses the same corrected figure.
 
 ---
 
@@ -235,7 +237,7 @@ Math:
 | NA beer, wine and spirits passed $1 billion in US store sales in 2025 | Sourced | NIQ data, reported by BeverageDaily (Rachel Arthur, April 17, 2026). The article says "off-premise", which means stores, not bars. |
 | Ready-to-drink NA cocktails grew 123% and are 64% of NA spirits sales | Sourced | NIQ report "Non-Alcohol Beer, Wine and Spirits" (August 2025), page 24. NA spirits RTD dollar sales grew 123.2% vs a year earlier and are 64% of NA spirits dollars. Total NA spirits grew 70.5%. Store channels, 52 weeks ending August 2, 2025. |
 | In our target, likelihood to order averaged 2.47 out of 5 when a bartender recommends it vs 1.67 on a store shelf | Ours (survey) | Ar0und survey, 51 responses, October 31 to November 2, 2026, on the Marketing Decisions & Measurement page. Details below. |
-| 61.9% of all respondents go to a bar at least 1–3 times a month | Ours (survey) | **Doesn't match our chart. See the top of this briefing: it's 33 of 51, 64.7%.** |
+| 65% of all 51 respondents (33 of 51) go to a bar at least 1–3 times a month | Ours (survey) | The survey chart: 20 + 11 + 2 = 33 of 51 = 64.7%. Corrected from 61.9% (see the top of this briefing). |
 | Sales forecast 76,200 cans | Ours | Section 8. |
 | Test market: the 90-day bar trial | Ours | Its real orders at our price replace the forecast. The trial is on the For bars page. |
 
@@ -290,7 +292,7 @@ A summary; no new numbers. It covers:
 5. **Shipping is Boylan's customer charge**, not a carrier rate.
 6. **The 28.21% is Village's whole-company margin.**
 7. **Our survey is a convenience sample** of 51, and the target group is 15 people.
-8. **The 61.9% doesn't match our own chart.** Use 33 of 51 (about 65%) until it's corrected.
+8. **The group's Unit 3 page still says 61.9%.** Our pages use the chart's 33 of 51 (65%).
 
 ## Sources, as linked on the page
 
