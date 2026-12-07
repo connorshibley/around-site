@@ -12,7 +12,7 @@ Our Chapter 13 objectives: volume, winning share in bars. The 47 percent bar sha
 
 ## 3. Pricing strategy (0:45–1:15)
 
-To set the price, I looked up our closest competitors' shelf prices: Lyre's Amalfi Spritz is $15.99 at Total Wine, Ghia Le Spritz $16.99 and Mingle $13.99 at Target. Pricing above Ghia would be skimming, and near Mingle would be penetration, so we chose competitive pricing and matched Lyre's. Then I checked it with the margin method. At a 65 percent target margin, $1.34 divided by 0.35 is a $3.83 floor. Our $4.00 clears it at a 66.5 percent margin.
+To set the price, I looked up our closest competitors' shelf prices: Lyre's Amalfi Spritz is $15.99 at Total Wine, Ghia Le Spritz $16.99 at Target, and Mingle $13.99 at H-E-B. Pricing above Ghia would be skimming, and near Mingle would be penetration, so we chose competitive pricing and matched Lyre's. Then I checked it with the margin method. At a 65 percent target margin, $1.34 divided by 0.35 is a $3.83 floor. Our $4.00 clears it at a 66.5 percent margin.
 
 ## 4. Pricing tactics (1:15–1:35)
 
@@ -36,7 +36,7 @@ Weighted by share, the average is $1.46 a can. $88,500 divided by $1.46 is 60,61
 
 ## 9. Competitive pricing (3:55–4:10)
 
-Since can sizes differ, I compared per can and per ounce: we match Lyre's at $4.00, 47 cents an ounce, and Ghia is $4.25. Mingle is $3.50, but it's a 12-ounce can, so it's cheaper per ounce.
+Since can sizes differ, I compared per can and per ounce: we match Lyre's at $4.00 a can, and Ghia is $4.25. Mingle is $3.50, but it's a 12-ounce can, so it's cheaper per ounce.
 
 ## 10. Consumer demand (4:10–4:40)
 
