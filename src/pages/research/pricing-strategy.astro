@@ -153,8 +153,8 @@ const { perBarWeek, ordersWeek, perStoreWeek } = weeklyForecast(pricing, skus);
       <section class="rs__section">
         <h2 class="rs-h2">Markup and gross margin</h2>
         <p class="rs-p" id="markup-formula">Markup = (price − cost) ÷ cost. Gross margin = (price − cost) ÷ price. Grocery uses what Ar0und is paid after the store and the distributor take their margins:</p>
-        <table class="rs-table rs-table--keyed" id="grocery-waterfall">
-          <caption>Grocery price waterfall, one 4-pack</caption>
+        <h3 class="rs-h3" id="grocery-waterfall-title">Grocery price waterfall, one 4-pack</h3>
+        <table class="rs-table rs-table--keyed" id="grocery-waterfall" aria-labelledby="grocery-waterfall-title">
           <tbody>
             <tr><th scope="row">Shelf price</th><td><a href={ours.grocery4pack}>{money(g4)}</a></td></tr>
             <tr><th scope="row">Store keeps <a href={S.villageMargin.url}>{pct(grocery.retailerMarginPercent, 2)}</a></th><td>− {money(storeCut)}, so the store pays the distributor {money(storePays)}</td></tr>
