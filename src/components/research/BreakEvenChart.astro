@@ -7,16 +7,19 @@ const X_MAX = 100000, Y_MAX = 35000000; // cans; cents ($350,000)
 const n = (v) => v.toLocaleString('en-US');
 const rev = (c) => c * l.revenuePerCanCents;
 const cost = (c) => l.fixedCents + c * l.variablePerCanCents;
-const profit = money(Math.round(l.profitCents / 100) * 100, { whole: true });
+const profitWhole = Math.round(l.profitCents / 100) * 100;
+const loss = profitWhole < 0;
+const profit = money(Math.abs(profitWhole), { whole: true });
+const gapText = loss ? `−${profit} loss` : `+${profit} profit`;
 const sizes = [
-  { key: 'wide', W: 640, H: 360, L: 62, R: 12, T: 12, B: 46, f: 14, profitText: `+${profit} profit` },
-  { key: 'narrow', W: 360, H: 300, L: 50, R: 10, T: 10, B: 44, f: 14, profitText: `+${profit}` },
+  { key: 'wide', W: 640, H: 360, L: 62, R: 12, T: 12, B: 46, f: 14, profitText: gapText },
+  { key: 'narrow', W: 360, H: 300, L: 50, R: 10, T: 10, B: 44, f: 14, profitText: loss ? `−${profit}` : `+${profit}` },
 ].map((s) => {
   const x = (c) => s.L + (c / X_MAX) * (s.W - s.L - s.R);
   const y = (c) => s.T + (1 - c / Y_MAX) * (s.H - s.T - s.B);
   return { ...s, x, y };
 });
-const desc = `Revenue rises ${money(Math.round(l.revenuePerCanCents))} a can from zero; total cost starts at ${money(l.fixedCents, { whole: true })} of fixed costs and rises ${money(Math.round(l.variablePerCanCents))} a can. They cross at ${n(l.units)} cans. At the ${n(l.forecast)}-can forecast, revenue exceeds cost by ${profit}.`;
+const desc = `Revenue rises ${money(Math.round(l.revenuePerCanCents))} a can from zero; total cost starts at ${money(l.fixedCents, { whole: true })} of fixed costs and rises ${money(Math.round(l.variablePerCanCents))} a can. They cross at ${n(l.units)} cans. At the ${n(l.forecast)}-can forecast, ${loss ? `cost exceeds revenue by ${profit}` : `revenue exceeds cost by ${profit}`}.`;
 ---
 <figure class="rs-chart" id="break-even-chart">
   <figcaption class="rs-chart__cap">Break-even chart, Year 1</figcaption>
@@ -48,14 +51,15 @@ const desc = `Revenue rises ${money(Math.round(l.revenuePerCanCents))} a can fro
         <line x1={x(0)} x2={x(X_MAX)} y1={y(l.fixedCents)} y2={y(l.fixedCents)} stroke="#b9a99b" stroke-width="2" stroke-dasharray="6 5" />
         <line x1={x(0)} x2={x(X_MAX)} y1={y(cost(0))} y2={y(cost(X_MAX))} stroke="#f4ede0" stroke-width="2" />
         <line x1={x(0)} x2={x(X_MAX)} y1={y(0)} y2={y(rev(X_MAX))} stroke="#d9673f" stroke-width="2" />
-        <line x1={fx} x2={fx} y1={bot} y2={top} stroke="#d9673f" stroke-width="4"><title>Profit at the forecast: {profit}</title></line>
+        <line x1={fx} x2={fx} y1={bot} y2={top} stroke="#d9673f" stroke-width="4"><title>{loss ? 'Loss' : 'Profit'} at the forecast: {profit}</title></line>
         <circle cx={bx} cy={by} r="5" fill="#f4ede0" stroke="#211713" stroke-width="2"><title>Break-even: {n(l.units)} cans</title></circle>
         <g font-size={f} fill="#f4ede0">
           <text x={bx - 10} y={by - 12} text-anchor="end">Break-even {n(l.units)}</text>
-          <text x={fx - 8} y={top - 8} text-anchor="end">{profitText}</text>
+          {/* A loss sits just left of break-even, so its label goes below the lines, clear of the break-even label. */}
+          <text x={fx - 8} y={loss ? top + 4 * f + 4 : top - 8} text-anchor="end">{profitText}</text>
         </g>
       </svg>
     );
   })}
-  <p class="rs-chart__note">Each can brings in about {money(Math.round(l.revenuePerCanCents))} (each channel's price weighted by its share) and costs about {money(Math.round(l.variablePerCanCents))}, so every can adds the {money(Math.round(l.revenuePerCanCents - l.variablePerCanCents))} average contribution. Below {n(l.units)} cans the gap is a loss; above it, profit: {profit} at our {n(l.forecast)}-can forecast.</p>
+  <p class="rs-chart__note">Each can brings in about {money(Math.round(l.revenuePerCanCents))} (each channel's price weighted by its share) and costs about {money(Math.round(l.variablePerCanCents))}, so every can adds the {money(Math.round(l.revenuePerCanCents - l.variablePerCanCents))} average contribution. Below {n(l.units)} cans the gap is a loss; above it, profit. {loss ? `Our ${n(l.forecast)}-can forecast is short of break-even: a ${profit} loss.` : `At our ${n(l.forecast)}-can forecast: ${profit} profit.`}</p>
 </figure>

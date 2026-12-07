@@ -1,7 +1,7 @@
 {
   "_about": "Every price, pricing rule, cost and projection on the site, in cents. Edit here and rebuild; the Shop, Cart, For bars, Map, Rewards, Pricing Strategy and pricing back-end pages all read from this file. unitCostCents must equal the sum of variableCosts (a test checks it).",
-  "unitCostCents": 130,
-  "targetMarginPercent": 65,
+  "unitCostCents": 146,
+  "targetMarginPercent": 60,
   "skus": {
     "4pack": {
       "name": "4-pack",
@@ -68,9 +68,10 @@
   "bartenderRoyaltyPercent": 3,
   "variableCosts": [
     {
-      "item": "Liquid",
-      "cents": 30,
-      "source": "eightxEconomics"
+      "item": "Ingredients (sugar, orange concentrate, botanical flavor)",
+      "cents": 21,
+      "source": null,
+      "basis": "a-ingredients"
     },
     {
       "item": "Can body (250 ml slim can)",
@@ -88,9 +89,9 @@
       "source": "labelPrice"
     },
     {
-      "item": "Co-packing",
-      "cents": 25,
-      "source": "eightxEconomics"
+      "item": "Co-packing, with water and CO₂",
+      "cents": 50,
+      "source": "micropackers"
     },
     {
       "item": "4-pack carrier",
@@ -100,12 +101,12 @@
     {
       "item": "Freight to warehouse",
       "cents": 18,
-      "source": "freightRate"
+      "source": null
     }
   ],
   "projections": {
     "year1Cans": 76200,
-    "fixedCostsCents": 8850000,
+    "fixedCostsCents": 8026100,
     "launchPromotionCents": 5000000,
     "fixedCostItems": [
       {
@@ -119,19 +120,14 @@
         "source": "shopify"
       },
       {
-        "item": "Barcodes (13 GS1 US GTINs at $30)",
-        "cents": 39000,
-        "source": "gs1"
-      },
-      {
         "item": "Liability insurance",
         "cents": 56300,
         "source": "insureon"
       },
       {
-        "item": "Co-packer setup (3 drinks at about $2,000)",
-        "cents": 600000,
-        "source": "eightxSetup"
+        "item": "Co-packer setup (3 drinks at $500)",
+        "cents": 150000,
+        "source": "micropackers"
       },
       {
         "item": "Trademark application",
@@ -157,11 +153,6 @@
         "item": "Warehouse storage ($500 a month)",
         "cents": 600000,
         "source": null
-      },
-      {
-        "item": "Contingency (the rest of the budget)",
-        "cents": 334900,
-        "source": null
       }
     ],
     "forecast": {
@@ -180,7 +171,7 @@
       "name": "Online",
       "sharePercent": 26.5,
       "sku": "12pack",
-      "shippingCents": 999,
+      "shippingCents": 1818,
       "boxCents": 116,
       "cardPercent": 2.9,
       "cardFixedCents": 30
@@ -190,14 +181,10 @@
       "sharePercent": 26.5,
       "sku": "grocery4pack",
       "retailerMarginPercent": 28.21,
-      "distributorMarginPercent": 13
+      "distributorMarginPercent": 13.5
     }
   },
   "sources": {
-    "eightxEconomics": {
-      "label": "Eightx, beverage brand unit economics (2026, illustrative model)",
-      "url": "https://eightx.co/blog/beverage-brand-unit-economics"
-    },
     "tricorbraunCan": {
       "label": "TricorBraun, 8.4 oz slim can by Ball: $0.28 a can by the pallet",
       "url": "https://www.tricorbraun.com/8-4-oz-silver-aluminum-slim-brite-can-200-diameter-ball.html"
@@ -210,10 +197,6 @@
       "label": "4OVER4, Roll Beverage Labels: a 4 x 6 in. waterproof White BOPP label, 25,000 for $4,212.19 after a $250 promotional discount, $4,462.19 without it, about $0.18 each (Dec 7, 2026)",
       "url": "https://www.4over4.com/product/roll-beverage-labels"
     },
-    "freightRate": {
-      "label": "Red Stag Fulfillment: LTL freight costs $0.20-$0.45 a pound (Jul 22, 2026). A 250 ml can holds about 0.55 lb of drink, so about $0.18 a can at the $0.325 midpoint",
-      "url": "https://redstagfulfillment.com/how-much-does-freight-delivery-cost/"
-    },
     "paktech": {
       "label": "WebstaurantStore, PakTech 4-pack can carrier: $0.19 each, about $0.05 a can",
       "url": "https://www.webstaurantstore.com/paktech-black-plastic-4-pack-can-carrier-case/500CH4PKBK.html"
@@ -221,10 +204,6 @@
     "crownCan": {
       "label": "Crown, 250 ml standard beverage can",
       "url": "https://www.crowncork.com/beverage-packaging/products/beverage-cans/83oz-250ml-standard"
-    },
-    "boylanShipping": {
-      "label": "Boylan Bottling, $9.99 per case by FedEx Ground",
-      "url": "https://boylanbottling.com/policies/shipping-policy"
     },
     "ulineBox": {
       "label": "Uline, 12 x 12 x 12 in. shipping box: $1.16",
@@ -235,16 +214,8 @@
       "url": "https://stripe.com/pricing"
     },
     "villageMargin": {
-      "label": "Supermarket News: Village Super Market (ShopRite, Fairway, Gourmet Garage in New York City), gross margin 28.21% (Dec 4, 2026)",
-      "url": "https://www.supermarketnews.com/finance/village-super-markets-reports-q1-profit-squeeze"
-    },
-    "athleticSplit": {
-      "label": "Modern Retail: Athletic Brewing's revenue split 50-50 between its website and retailers at launch (Jan 17, 2023)",
-      "url": "https://www.modernretail.co/marketing/nonalcoholic-beer-startup-athletic-brewing-plots-further-growth-amid-momentum/"
-    },
-    "athleticOnPremise": {
-      "label": "Food Institute: on-premise is about 10% of Athletic Brewing's sales (Jan 26, 2024)",
-      "url": "https://foodinstitute.com/focus/focus-athletic-brewing-the-king-of-na-beer/"
+      "label": "Village Super Market, first-quarter fiscal 2027 results (SEC Exhibit 99.1, Dec 1, 2026): gross profit 28.21% of sales",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000103595/000010359526000022/vlgea20261024-exhibit991.htm"
     },
     "ghia": {
       "label": "Target, Ghia Le Spritz 4-pack of 8.4 fl oz cans: $16.99",
@@ -262,18 +233,6 @@
       "label": "NIQ, Non-Alcohol Beer, Wine and Spirits (Aug 2025)",
       "url": "https://nielseniq.com/global/en/wp-content/uploads/sites/4/2025/08/NIQ-BevAl-Non-Alcohol-Beer-Wine-and-Spirits-August-2025.pdf"
     },
-    "niqBillion": {
-      "label": "NIQ, via BeverageDaily: NA beer, wine and spirits passed $1 billion in US store sales in 2025 (Apr 17, 2026)",
-      "url": "https://www.beveragedaily.com/Article/2026/04/17/non-alcohol-beer-wine-and-spirits-us-growth-potential/"
-    },
-    "veylinx": {
-      "label": "Beverage Industry, Veylinx study: consumers trying to drink less showed 71% higher demand for non-alcoholic canned cocktails at $20 a four-pack (Dec 15, 2022)",
-      "url": "https://www.bevindustry.com/articles/95496-consumer-demand-for-non-alcohol-cocktails-on-the-rise-study-shows"
-    },
-    "newConsumer": {
-      "label": "FoodNavigator, The New Consumer and Coefficient Capital survey of 3,000+ US consumers: 45% say NA should cost less, 23% would pay the same (Aug 17, 2023)",
-      "url": "https://www.foodnavigator.com/Article/2023/08/17/understanding-the-consumers-driving-growth-in-alcohol-free-part-2/"
-    },
     "shopify": {
       "label": "Shopify pricing: Basic plan $29 a month billed yearly",
       "url": "https://www.shopify.com/pricing"
@@ -286,13 +245,33 @@
       "label": "Insureon: food and beverage businesses pay an average of $563 a year for general liability insurance",
       "url": "https://www.insureon.com/food-business-insurance/cost"
     },
-    "eightxDistribution": {
-      "label": "Eightx, retail distribution economics: a distributor keeps about 13% of what the store pays, set to UNFI's reported 13.2% gross profit rate (Jun 9, 2026, illustrative model)",
-      "url": "https://eightx.co/blog/cpg-retail-distribution-margins"
+    "micropackers": {
+      "label": "Micropackers: \"$500 setup per SKU and $0.50 per can\", covering labor, water and carbon dioxide; standard-width cans, slim cans \"coming online soon\"",
+      "url": "https://micropackers.com"
     },
-    "eightxSetup": {
-      "label": "Eightx: a simple shelf-stable co-packer setup fee is near $2,000 (Jun 9, 2026)",
-      "url": "https://eightx.co/blog/cpg-comanufacturing-cost-moq"
+    "usdaSugar": {
+      "label": "USDA ERS, Sugar and Sweeteners Outlook SSS-M-459 (Nov 17, 2026): refined beet sugar 60 to 63 cents a pound",
+      "url": "https://ers.usda.gov/media/30375/sss-m-459.pdf"
+    },
+    "naturesFlavorsOJ": {
+      "label": "Nature's Flavors, organic orange juice concentrate: 5 gal for $561.97, $0.88 an ounce",
+      "url": "https://www.naturesflavors.com/products/organic-orange-juice-concentrate"
+    },
+    "usps": {
+      "label": "USPS Notice 123 (effective Oct 4, 2026), Ground Advantage commercial parcels: 14 lb to zone 4, $18.18",
+      "url": "https://pe.usps.com/text/dmm300/Notice123.htm"
+    },
+    "uspsDim": {
+      "label": "USPS DMM 223.1.4: parcels over 1 cubic foot pay by dimensional weight (inches rounded up, length × width × height ÷ 166)",
+      "url": "https://pe.usps.com/text/dmm300/223.htm"
+    },
+    "unfi": {
+      "label": "UNFI, fourth-quarter and fiscal 2026 results (SEC Exhibit 99.1, Sep 8, 2026): gross profit $4,196M on net sales $31,152M",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001020859/000102085926000022/f26q4earningsrelease.htm"
+    },
+    "niqYear": {
+      "label": "NIQ, 2025 Beverage Alcohol Year in Review (Jan 15, 2026): non-alcohol beer, wine and spirits passed $1 billion in sales",
+      "url": "https://nielseniq.com/global/en/insights/analysis/2026/2025-beverage-alcohol-year-in-review/"
     }
   }
 }
