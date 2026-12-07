@@ -100,13 +100,13 @@ export function ruleRows(pricing, skus = pricing.skus) {
     ['Trial pack', fill(`World Tour starter pack: {{starter}} for ${skus.starter.cans} cans, two of each drink. One per customer, ships free.`, p)],
     ['Bar volume discount', fill('{{barDiscountPercent}} off orders of {{barDiscountMinCases}} or more cases: {{barCase-off}} per case.', p)],
     ['Rewards', fill('{{pointsPerDollar}} per $1. {{rewardPoints}} points take {{rewardOff}} off, which is {{rewardsBack}} back. {{welcomePoints}} points for joining. One reward per order.', p)],
-    ['Bartender commission', fill('{{royalty}} of every can of their drink, in every channel.', p)],
+    ['Bartender commission', fill('{{royalty}} of every can of their drink sold in bars.', p)],
   ];
 }
 
 // Contribution per can for each sales channel, with each cost kept separate so
 // the page can show its working. Commission is the bartender's share of what
-// Ar0und is paid; online orders also carry shipping, box, card fee and rewards.
+// Ar0und is paid, on bar sales only; online orders also carry shipping, box, card fee and rewards.
 export function channelRows(pricing, skus = pricing.skus) {
   const royalty = pricing.bartenderRoyaltyPercent / 100;
   const rewardsBack = pricing.rewards.rewardCents / pricing.rewards.rewardPoints / (100 / pricing.rewards.pointsPerDollar);
@@ -121,7 +121,7 @@ export function channelRows(pricing, skus = pricing.skus) {
       const perOrder = c.shippingCents + c.boxCents + (shelfCents * c.cardPercent) / 100 + c.cardFixedCents;
       channelCostsCents = perOrder / sku.cans + revenueCents * rewardsBack;
     }
-    const royaltyCents = revenueCents * royalty;
+    const royaltyCents = key === 'bars' ? revenueCents * royalty : 0;
     return {
       key,
       name: c.name,

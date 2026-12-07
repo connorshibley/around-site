@@ -17,9 +17,9 @@ Every number is one of four kinds. Know which kind you're quoting.
 |---|---|---|
 | **$15.99 a 4-pack ($4.00 a can)** | Our price, matched to Lyre's Amalfi Spritz at Total Wine. Bigger packs cost less per can: $3.87 in an 8-pack, $3.83 in a 12-pack | Our decision, matched to a proven price |
 | **$1.01 a can** | Unit cost: ingredients, can, lid, label, carrier, freight and warehouse | $0.60 proven supplier prices, $0.41 calculated from published prices |
-| **$1.90 / $0.77 / $1.40** | What a can leaves us after every variable cost: bars, online, grocery | Calculated |
-| **34,872 cans (2,906 cases)** | Break-even point: $51,261 fixed costs ÷ $1.47 average contribution | Calculated |
-| **76,200 cans: a $60,753 profit** | The Year 1 forecast is more than double break-even: a 54% margin of safety | Forecast is our decision; the rest is calculated |
+| **$1.90 / $0.88 / $1.47** | What a can leaves us after every variable cost: bars, online, grocery | Calculated |
+| **33,725 cans (2,811 cases)** | Break-even point: $51,261 fixed costs ÷ $1.52 average contribution | Calculated |
+| **76,200 cans: a $64,563 profit** | The Year 1 forecast is more than double break-even: a 56% margin of safety | Forecast is our decision; the rest is calculated |
 
 The story in one breath: we match the closest competitor's price, every channel makes money on each can, and Year 1 clears break-even with room to spare. The 90-day bar trial tests whether bars order at our price before we commit to a wider launch.
 
@@ -162,19 +162,19 @@ How solid the $1.01 is:
 
 ## 7. Contribution by channel
 
-Contribution = paid per can − unit cost − channel costs − 3% bartender commission.
+Contribution = paid per can − unit cost − channel costs − 3% bartender commission (bar sales only).
 
 | Channel | Share of Year 1 cans | Paid per can | Unit cost | Channel costs | Commission (3%) | Contribution |
 |---|---|---|---|---|---|---|
 | Bars | 47% | $3.00 | $1.01 | $0.00 | $0.09 | **$1.90** |
-| Online | 26.5% | $3.83 | $1.01 | $1.94 | $0.11 | **$0.77** |
-| Grocery | 26.5% | $2.48 | $1.01 | $0.00 | $0.07 | **$1.40** |
+| Online | 26.5% | $3.83 | $1.01 | $1.94 | $0.00 | **$0.88** |
+| Grocery | 26.5% | $2.48 | $1.01 | $0.00 | $0.00 | **$1.47** |
 
 **Shares (our decisions).**
 - **Bars, 47%:** our decision, from the Unit 3 target market decision to lead with bars.
 - **Online and grocery, 26.5% each:** the other 53% split evenly. With no sales history, we have no basis to split it any other way.
 
-**Commission (our decision).** Each drink's partner bartender earns 3% on every can sold, in every channel, on top of credit on the package. The 3% comes from our Unit 1 Ethics page.
+**Commission (our decision).** Each drink's partner bartender earns 3% of what we're paid on every can of their drink sold in bars, on top of credit on the package. Online and grocery sales pay no commission. The 3% is our decision; the idea of paying partners comes from our Unit 1 Ethics page.
 - Bars: 3% × $3.00 = $0.09.
 - Online: 3% × $3.8325 = $0.115, shown as $0.11.
 - Grocery: 3% × $2.4824 = $0.074, shown as $0.07.
@@ -193,8 +193,8 @@ Contribution = paid per can − unit cost − channel costs − 3% bartender com
 
 **Contribution math:**
 - Bars: $3.00 − $1.01 − $0.09 = $1.90.
-- Online: $3.8325 − $1.01 − $1.9394 − $0.115 = $0.768, shown as $0.77.
-- Grocery: $2.4824 − $1.01 − $0.0745 = $1.398, shown as $1.40.
+- Online: $3.8325 − $1.01 − $1.9394 = $0.883, shown as $0.88.
+- Grocery: $2.4824 − $1.01 = $1.472, shown as $1.47.
 
 **Bar discount.** Bar contribution uses the full $36 case. With the 5% discount on 10+ cases, a can pays $2.85, and contribution falls to $2.85 − $1.01 − $0.0855 = $1.75.
 
@@ -202,19 +202,19 @@ Contribution = paid per can − unit cost − channel costs − 3% bartender com
 
 | Line | Math | Result |
 |---|---|---|
-| Average contribution | 0.47 × $1.90 + 0.265 × $0.768 + 0.265 × $1.398 | $1.4670, shown as **$1.47** |
-| Break-even point | $51,261 ÷ $1.47 = 34,871.4, rounded up | **34,872 cans**; ÷ 12 = **2,906 cases** |
+| Average contribution | 0.47 × $1.90 + 0.265 × $0.883 + 0.265 × $1.472 | $1.5172, shown as **$1.52** |
+| Break-even point | $51,261 ÷ $1.52 = 33,724.3, rounded up | **33,725 cans**; ÷ 12 = **2,811 cases** |
 | Year 1 forecast | Our decision | **76,200 cans** |
-| Year 1 result | 76,200 × $1.47 − $51,261 = $112,014 − $51,261 | **$60,753 profit** |
-| Margin of safety | (76,200 − 34,872) ÷ 76,200 = 0.542 | **54%**: sales can fall by about half before Ar0und loses money |
-| Cost–volume–profit | Each can past break-even adds the average contribution | **$1.47** |
+| Year 1 result | 76,200 × $1.52 − $51,261 = $115,824 − $51,261 | **$64,563 profit** |
+| Margin of safety | (76,200 − 33,725) ÷ 76,200 = 0.557 | **56%**: sales can fall by about half before Ar0und loses money |
+| Cost–volume–profit | Each can past break-even adds the average contribution | **$1.52** |
 
 **Rounding.**
-- The page divides by the rounded $1.47, so every formula checks on a calculator.
-- With the unrounded $1.4670: break-even is 34,944 cans and the profit is about $60,524.
+- The page divides by the rounded $1.52, so every formula checks on a calculator.
+- With the unrounded $1.5172: break-even is 33,787 cans and the profit is about $64,349.
 - If someone's number is slightly off, that's why.
 
-**How much room there is.** Sales could fall to 34,872 cans, 54% below forecast, before a loss. At 10% below forecast, Year 1 still makes about $49,600; at 10% above, about $72,000.
+**How much room there is.** Sales could fall to 33,725 cans, 56% below forecast, before a loss. At 10% below forecast, Year 1 still makes about $53,000; at 10% above, about $76,100.
 
 **Forecast method: jury of executive opinion.**
 - 76,200 is our team's combined estimate.
@@ -225,9 +225,9 @@ Contribution = paid per can − unit cost − channel costs − 3% bartender com
 
 | Channel | Year 1 cans | Per week | At break-even |
 |---|---|---|---|
-| Bars | 47% × 76,200 = 35,814 | ÷ 52 weeks ÷ 25 bars = **about 28 cans per bar** | about 13 |
-| Online | 26.5% × 76,200 = 20,193, or 1,683 twelve-packs | ÷ 52 weeks = **about 32 orders** | about 15 |
-| Grocery | 26.5% × 76,200 = 20,193 | ÷ 52 weeks ÷ 15 stores = **about 26 cans per store** | about 12 |
+| Bars | 47% × 76,200 = 35,814 | ÷ 52 weeks ÷ 25 bars = **about 28 cans per bar** | about 12 |
+| Online | 26.5% × 76,200 = 20,193, or 1,683 twelve-packs | ÷ 52 weeks = **about 32 orders** | about 14 |
+| Grocery | 26.5% × 76,200 = 20,193 | ÷ 52 weeks ÷ 15 stores = **about 26 cans per store** | about 11 |
 
 ## 9. Competitive pricing
 
@@ -275,7 +275,7 @@ Shelf prices vary by store and date.
 
 ## 12. Strategic consideration
 
-A summary; no new numbers. A fair price for an authentic drink, matched to our closest competitor, positive contribution on every can in every channel. Year 1 clears break-even with a 54% margin of safety ($60,753 profit on the forecast), and the 90-day bar trial checks real orders at this price before we launch wider.
+A summary; no new numbers. A fair price for an authentic drink, matched to our closest competitor, positive contribution on every can in every channel. Year 1 clears break-even with a 56% margin of safety ($64,563 profit on the forecast), and the 90-day bar trial checks real orders at this price before we launch wider.
 
 ---
 
@@ -310,8 +310,8 @@ A summary; no new numbers. A fair price for an authentic drink, matched to our c
 | Page | What it shares with pricing |
 |---|---|
 | Shop, For bars, Rewards | The prices themselves: packs, the $36 bar case, the $10–$14 menu price, the 5% bar discount, points and rewards. They all read from the same data file as the pricing page |
-| Product (Bella) | The 3% commission and recipe credit to partner bartenders, which is a cost line in contribution |
-| Where to Buy (Bella) | Bars first and bought direct; stores through a distributor, linked to our waterfall ($9.93 paid on a $15.99 4-pack). Its online-vs-grocery tradeoff uses our $0.77 and $1.40: online earns less per can, mostly because of shipping |
+| Product (Bella) | The 3% commission (on bar sales) and recipe credit to partner bartenders, which is a cost line in bar contribution |
+| Where to Buy (Bella) | Bars first and bought direct; stores through a distributor, linked to our waterfall ($9.93 paid on a $15.99 4-pack). Its online-vs-grocery tradeoff uses our $0.88 and $1.47: online earns less per can, mostly because of shipping |
 | Map | Bars buy direct, and stores get Ar0und through a distributor: the same model as the waterfall |
 | Campaign (Bella) | Its KPI targets come from our numbers: the break-even point, the 76,200 forecast, about 28 cans per bar a week, 32 online orders a week, 26 cans per store a week |
 | Marketing Decisions & Measurement (Unit 3) | The survey behind 2.47 vs 1.67 and the 65% bar-visit figure |
@@ -374,18 +374,18 @@ Every number marked "our decision" or "our estimate" is listed here, with what i
 
 ## What our budget leaves out
 
-The $51,261 and the $1.01 cover only what's listed. They leave out costs a real drink company would pay. None of these are in the model, the page or the break-even; they're here so you can answer honestly if asked. Each extra $1,000 of fixed cost adds about 680 cans to break-even ($1,000 ÷ $1.47).
+The $51,261 and the $1.01 cover only what's listed. They leave out costs a real drink company would pay. None of these are in the model, the page or the break-even; they're here so you can answer honestly if asked. Each extra $1,000 of fixed cost adds about 660 cans to break-even ($1,000 ÷ $1.52).
 
 | Left out | Primary figure | For us | What it would change |
 |---|---|---|---|
-| Co-packing (a factory fills and seals the cans) | Micropackers: "$500 setup per SKU and $0.50 per can", covering labor, water and carbon dioxide | 50¢ a can, plus $1,500 setup for 3 drinks | Average contribution falls to $0.97; break-even 56,690 cans; Year 1 profit about $18,900 |
+| Co-packing (a factory fills and seals the cans) | Micropackers: "$500 setup per SKU and $0.50 per can", covering labor, water and carbon dioxide | 50¢ a can, plus $1,500 setup for 3 drinks | Average contribution falls to $1.02; break-even about 51,730 cans; Year 1 profit about $25,000 |
 | Botanical flavoring | No supplier publishes a food-grade price | Not priced | — |
-| Team pay | NY minimum wage $16.00 an hour (rest of state) | One full-time person: $33,280 | about 22,640 cans |
+| Team pay | NY minimum wage $16.00 an hour (rest of state) | One full-time person: $33,280 | about 21,890 cans |
 | Barcodes | GS1 US: $30 per GTIN | 3 drinks × (single can + 4-pack) = 6, so $180 | about 120 cans |
 | Grocery slotting fees | No primary figure confirmed | Not priced | — |
-| Can design | 99designs packaging contest $449–$1,699 | 3 cans: $1,347–$5,097 | about 920 cans (low end) |
-| Lab testing | Nutrition Facts Panel $150; a shelf-life study about $808 | 3 drinks: about $2,875 | about 1,960 cans |
-| Forming the company | NY LLC filing $200 plus $50 certificate of publication | $250 plus newspaper notices | about 170 cans |
+| Can design | 99designs packaging contest $449–$1,699 | 3 cans: $1,347–$5,097 | about 890 cans (low end) |
+| Lab testing | Nutrition Facts Panel $150; a shelf-life study about $808 | 3 drinks: about $2,875 | about 1,890 cans |
+| Forming the company | NY LLC filing $200 plus $50 certificate of publication | $250 plus newspaper notices | about 160 cans |
 | Staffed tastings | T-ROC: "$20-25 per hour fully loaded" for sampling staff | Not priced | — |
 | Product recall insurance | No reliable published price found | Not priced | — |
 | Accountant and lawyer | Not priced | Not priced | — |
@@ -432,9 +432,9 @@ The $51,261 and the $1.01 cover only what's listed. They leave out costs a real 
 
 ### Adding it up
 
-- **Small startup costs:** barcodes ($180), can design at the low end ($1,347), lab testing ($2,875) and the LLC ($250) come to about $4,650. Break-even rises to about 38,040 cans; Year 1 profit falls to about $56,100.
-- **Plus one full-time minimum-wage job:** about $37,930 more than the model. Break-even about 60,680 cans; profit about $22,800.
-- **Co-packing alone:** break-even about 54,390 cans; profit about $21,200. Co-packing, one full-time job and the small costs together would turn Year 1 into a loss of about $16,800, so present the $60,753 as a founders-unpaid, no-co-packer number.
+- **Small startup costs:** barcodes ($180), can design at the low end ($1,347), lab testing ($2,875) and the LLC ($250) come to about $4,650. Break-even rises to about 36,790 cans; Year 1 profit falls to about $59,900.
+- **Plus one full-time minimum-wage job:** about $37,930 more than the model. Break-even about 58,680 cans; profit about $26,600.
+- **Co-packing alone:** break-even about 51,730 cans; profit about $25,000. Co-packing, one full-time job and the small costs together would turn Year 1 into a loss of about $13,000, so present the $64,563 as a founders-unpaid, no-co-packer number.
 
 ## Likely questions, with honest answers
 
@@ -451,7 +451,7 @@ The $51,261 and the $1.01 cover only what's listed. They leave out costs a real 
 - Warp publishes $161.09 to deliver one 500 lb pallet from New Jersey to Manhattan. A 250 ml can of drink weighs about 250 g, so a 500 lb pallet holds about 907 cans: $161.09 ÷ 907 = 18¢.
 
 **"Do you make money in Year 1?"**
-- On our model, yes: $60,753 on the 76,200-can forecast, and break-even needs only 34,872 cans. That's with founders unpaid and no co-packer fee; with a co-packer's published 50¢ a can it's still about $21,200.
+- On our model, yes: $64,563 on the 76,200-can forecast, and break-even needs only 33,725 cans. That's with founders unpaid and no co-packer fee; with a co-packer's published 50¢ a can it's still about $25,000.
 
 **"Why is online so low?"**
 - Shipping. The 12-pack box is just over 1 cubic foot, so USPS charges it as 14 lb: $18.18, or $1.52 a can. A smaller box would cost less to ship, but we'd need its price and size first.
@@ -463,7 +463,7 @@ The $51,261 and the $1.01 cover only what's listed. They leave out costs a real 
 - It's ambitious. Our whole strategy leads with bartenders, and the 90-day bar trial will tell us.
 
 **"Does your budget include salaries?"**
-- No. One full-time job at New York's $16.00 minimum wage is $33,280 a year. With it, Year 1 profit falls to about $27,500.
+- No. One full-time job at New York's $16.00 minimum wage is $33,280 a year. With it, Year 1 profit falls to about $31,300.
 
 **"What about slotting fees?"**
 - They're not in the model; we found no primary figure we could confirm. They would come out of the launch promotion.
@@ -484,7 +484,7 @@ The $51,261 and the $1.01 cover only what's listed. They leave out costs a real 
 - It's conservative. It counts rewards as if every customer redeems, and every order as a free-shipping 12-pack paying full shipping.
 
 **"Why not price lower to win share?"**
-- That's penetration. Online earns $0.77 a can and grocery $1.40, so a lower price would cut into both, and the price–quality relationship says a cheap price can make an authentic drink look cheap.
+- That's penetration. Online earns $0.88 a can and grocery $1.47, so a lower price would cut into both, and the price–quality relationship says a cheap price can make an authentic drink look cheap.
 
 ## Soft spots: don't overstate these
 

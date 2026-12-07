@@ -214,7 +214,7 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
 
       <section class="rs__section" id="contribution">
         <h2 class="rs-h2">Contribution by channel</h2>
-        <p class="rs-p" id="contribution-formula">Contribution = what Ar0und is paid − unit cost − channel costs − the <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% bartender commission</a>.</p>
+        <p class="rs-p" id="contribution-formula">Contribution = what Ar0und is paid − unit cost − channel costs − the <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% bartender commission</a>, paid on bar sales only.</p>
         <BarChart caption="What each channel is paid for a can, and what it leaves us" rows={contributionRows} max={Math.max(...channels.map((c) => c.revenueCents))} legend={[{ tone: 'gray2', label: 'Unit cost' }, { tone: 'gray', label: 'Channel costs and commission' }, { tone: 'accent', label: 'Contribution' }]} />
         <table class="rs-table rs-table--stack" id="contribution-table">
           <thead><tr><th scope="col">Channel</th><th scope="col">Share of Year 1 cans</th><th scope="col">Paid per can</th><th scope="col">Unit cost</th><th scope="col">Channel costs</th><th scope="col">Commission</th><th scope="col">Contribution per can</th></tr></thead>
@@ -283,7 +283,7 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
 
       <section class="rs__section">
         <h2 class="rs-h2">Perceived value</h2>
-        <p class="rs-p">Buyers read price as a sign of quality. At {money(Math.round(perCan12))} to {money(Math.round(perCan4))} a can, Ar0und sits inside the range competitors set, from <a href={S.mingle.url}>{money(350)}</a> to <a href={S.ghia.url}>{money(425)}</a>, so it does not look cheap. The value is the recipe: each drink is credited to a bartender from its country, who earns a <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% commission</a> on every can (<a href={`${base}/research/ethics-and-social-responsibility`}>how we work with partners</a>).</p>
+        <p class="rs-p">Buyers read price as a sign of quality. At {money(Math.round(perCan12))} to {money(Math.round(perCan4))} a can, Ar0und sits inside the range competitors set, from <a href={S.mingle.url}>{money(350)}</a> to <a href={S.ghia.url}>{money(425)}</a>, so it does not look cheap. The value is the recipe: each drink is credited to a bartender from its country, who earns a <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% commission</a> on every can sold in bars (<a href={`${base}/research/ethics-and-social-responsibility`}>how we work with partners</a>).</p>
       </section>
 
       <section class="rs__section">

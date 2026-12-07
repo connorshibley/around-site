@@ -70,7 +70,7 @@ lines = [
     ('Ours (estimate): the number of free sample cans for the bar trial (one 12-can case per bar a month). The reasoning is given beside it.', BLACK),
     ('', BLACK),
     ('Rounding (so the numbers match the website exactly)', BOLD),
-    ('Each unit-cost line is rounded to the cent before adding, giving $1.01. The waterfall rounds each cut to the cent. The average contribution is rounded to $1.47 before break-even, so every formula checks on a calculator. Unrounded versions are shown beside them.', BLACK),
+    ('Each unit-cost line is rounded to the cent before adding, giving $1.01. The waterfall rounds each cut to the cent. The average contribution is rounded to $1.52 before break-even, so every formula checks on a calculator. Unrounded versions are shown beside them.', BLACK),
     ('', BLACK),
     ('One item not rechecked on December 7, 2026', BOLD),
     ("Ghia Le Spritz at $16.99 (Target): Target's site would not load the price that day. It was confirmed earlier in the project; open the Target link on the Sources sheet before presenting.", BLACK),
@@ -98,7 +98,7 @@ SOURCES = [
     ('S19', 'H-E-B, Mingle Cranberry Cosmo 4-pack, 12 oz cans', '$13.99 ($0.29 per oz on H-E-B\'s page)', 'product page', CHECKED, URL['mingle']),
     ('S20', 'NIQ, Non-Alcohol Beer, Wine and Spirits (slide 24)', 'NA spirits RTDs +123.2% in dollars, 64% of NA spirits dollars; stores, 52 weeks to Aug 2, 2025', 'Aug 2025', CHECKED, URL['niqRtd']),
     ('S24', 'Ar0und survey (Marketing Decisions & Measurement page)', '51 responses; target group of 15: 2.47 bartender vs 1.67 shelf; bar visits 20 + 11 + 2 of 51', 'Oct 31-Nov 2, 2026', 'Our own data', 'https://connorshibley.github.io/around-site/research/marketing-decisions-and-measurement/'),
-    ('S25', 'Ar0und, Ethics & Social Responsibility (Unit 1)', 'Partners receive a 3% commission on every can sold', 'Unit 1', 'Our own decision', 'https://connorshibley.github.io/around-site/research/ethics-and-social-responsibility/'),
+    ('S25', 'Ar0und, Ethics & Social Responsibility (Unit 1)', 'Partner bartenders receive a 3% commission on every can of their drink sold in bars', 'Unit 1 and Unit 4', 'Our own decision', 'https://connorshibley.github.io/around-site/research/ethics-and-social-responsibility/'),
     ('S26', 'Boone & Kurtz, Contemporary Marketing, 20th ed.', 'Chapters 13-14: pricing objectives, strategies, markup, break-even, forecasting methods', '2026', 'Textbook', ''),
     ('S33', 'USPTO fee schedule (last revised November 1, 2026)', 'Base application, per class: $350', 'Nov 1, 2026', CHECKED, URL['uspto']),
     ('S47', 'Warp, pallet delivery in New York City', 'A single 500 lb pallet from Edison NJ to Manhattan: $161.09, all-inclusive (checked July 23, 2026)', 'Jul 23, 2026', CHECKED, URL['warpDelivery']),
@@ -143,7 +143,7 @@ INPUTS = [
     ('Points_Per_Dollar', 'Reward points per $1 spent', 1, NUM, 'points', 'Ours', '', 'Rewards page'),
     ('Reward_Points', 'Points needed for a reward', 100, NUM, 'points', 'Ours', '', 'Rewards page'),
     ('Reward_Value', 'Reward value', 5, USD, '$ off', 'Ours', '', 'Rewards page'),
-    ('Royalty_Pct', 'Bartender commission on every can, every channel', 0.03, PCT0, '%', 'Ours', 'S25', 'Unit 1 Ethics & Social Responsibility'),
+    ('Royalty_Pct', 'Bartender commission on cans sold in bars', 0.03, PCT0, '%', 'Ours', 'S25', 'Unit 1 Ethics & Social Responsibility'),
     ('Variable cost inputs', None),
     ('Can_Pallet_Price', 'Can body: price per pallet', 2750, USD0, '$', 'Sourced', 'S2', 'TricorBraun, Ball 8.4 oz slim can'),
     ('Cans_Per_Pallet', 'Can body: cans per pallet', 9962, NUM, 'cans', 'Sourced', 'S2', 'TricorBraun'),
@@ -333,7 +333,7 @@ r = calc(gw, r, 'Ar0und is paid', f'=B{r-2}-B{r-1}', USD, '$11.48 − $1.55', na
 r = calc(gw, r, 'Ar0und is paid per can', f'=B{r-1}/4', USD, '$9.93 ÷ 4 = $2.4825, shown as $2.48', name='Groc_Paid_Can')
 
 # Contribution
-ct = sheet('Contribution', 'Contribution by channel', 'Contribution = paid per can − unit cost − channel costs − 3% bartender commission.',
+ct = sheet('Contribution', 'Contribution by channel', 'Contribution = paid per can − unit cost − channel costs − 3% bartender commission (bar sales only).',
            ['Item', 'Bars', 'Online', 'Grocery', 'How it is calculated'], [40, 13, 13, 13, 66])
 r = 5
 r = section(ct, r, 'Online order costs (one free-shipping 12-pack)')
@@ -365,7 +365,7 @@ P_ = rows['Ar0und is paid per can']
 crow('Shipping, box and card fee', 0, f'=C{order_row}/12', 0, 'Online only: per-order costs ÷ 12 cans')
 crow('Rewards', 0, f'=C{P_}*Rewards_Back', 0, 'Online only: 5% back, as if every customer redeems')
 crow('Channel costs', f'=B{r-2}+B{r-1}', f'=C{r-2}+C{r-1}', f'=D{r-2}+D{r-1}', 'Online total about $1.94 a can')
-crow('Bartender commission', f'=B{P_}*Royalty_Pct', f'=C{P_}*Royalty_Pct', f'=D{P_}*Royalty_Pct', '3% of what Ar0und is paid')
+crow('Bartender commission', f'=B{P_}*Royalty_Pct', '=0', '=0', '3% of what Ar0und is paid, on bar sales only')
 C_ = r
 crow('Contribution per can', f'=B{P_}-B{P_+1}-B{C_-2}-B{C_-1}', f'=C{P_}-C{P_+1}-C{C_-2}-C{C_-1}', f'=D{P_}-D{P_+1}-D{C_-2}-D{C_-1}', 'Paid − unit cost − channel costs − commission', key=True, bold=True)
 S_ = rows['Share of Year 1 cans']
@@ -378,16 +378,16 @@ crow('Bar contribution after the 5% discount', '=Bar_Disc_Per_Can-Unit_Cost-Bar_
 put(ct, r, ['Every channel positive?', f'=AND(B{C_}>0,C{C_}>0,D{C_}>0)', None, None, 'TRUE if all three contributions are above zero'])
 
 # Break-even
-be = sheet('Break-even', 'Break-even, profit and margin of safety', 'The average is rounded to $1.47 before dividing, as on the website. Unrounded results are shown below.', CALC_COLS, CALC_W)
+be = sheet('Break-even', 'Break-even, profit and margin of safety', 'The average is rounded to $1.52 before dividing, as on the website. Unrounded results are shown below.', CALC_COLS, CALC_W)
 r = 5
 r = calc(be, r, 'Average contribution per can (exact)', '=SUMPRODUCT(Contribution!B{0}:D{0},Contribution!B{1}:D{1})'.format(S_, C_), '$0.0000', '47% × bars + 26.5% × online + 26.5% × grocery', name='Avg_Exact')
 r = calc(be, r, 'Average contribution per can (rounded)', '=ROUND(Avg_Exact,2)', USD, 'Rounded to the cent', name='Avg_Contrib', key=True)
 r = calc(be, r, 'Fixed costs', '=Fixed_Total', USD0, 'From the Fixed costs sheet', link=True)
-r = calc(be, r, 'Break-even point (cans)', '=ROUNDUP(Fixed_Total/Avg_Contrib,0)', NUM, '$51,261 ÷ $1.47 = 34,871.4, rounded up', name='BE_Cans', key=True)
-r = calc(be, r, 'Break-even point (cases of 12)', '=ROUNDUP(BE_Cans/Cans_Per_Case,0)', NUM, '34,872 ÷ 12, rounded up', name='BE_Cases')
+r = calc(be, r, 'Break-even point (cans)', '=ROUNDUP(Fixed_Total/Avg_Contrib,0)', NUM, '$51,261 ÷ $1.52 = 33,724.3, rounded up', name='BE_Cans', key=True)
+r = calc(be, r, 'Break-even point (cases of 12)', '=ROUNDUP(BE_Cans/Cans_Per_Case,0)', NUM, '33,725 ÷ 12, rounded up', name='BE_Cases')
 r = calc(be, r, 'Year 1 forecast (cans)', '=Year1_Cans', NUM, 'Jury of executive opinion', 'Ours (decision)', '', link=True)
-r = calc(be, r, 'Year 1 profit', '=Year1_Cans*Avg_Contrib-Fixed_Total', USD0, '76,200 × $1.47 − $51,261', name='Profit', key=True)
-r = calc(be, r, 'Margin of safety', '=(Year1_Cans-BE_Cans)/Year1_Cans', PCT, '(76,200 − 34,872) ÷ 76,200', name='Safety', key=True)
+r = calc(be, r, 'Year 1 profit', '=Year1_Cans*Avg_Contrib-Fixed_Total', USD0, '76,200 × $1.52 − $51,261', name='Profit', key=True)
+r = calc(be, r, 'Margin of safety', '=(Year1_Cans-BE_Cans)/Year1_Cans', PCT, '(76,200 − 33,725) ÷ 76,200', name='Safety', key=True)
 r = calc(be, r, 'Each can past break-even adds', '=Avg_Contrib', USD, 'Cost–volume–profit')
 r += 1
 r = section(be, r, 'Unrounded, for comparison')
@@ -443,10 +443,10 @@ CHECKS = [
     ('Online markup (4-pack)', '=Online_Markup', 2.96, PCT0, 2), ('Online gross margin (4-pack)', '=Online_Margin', 0.747, PCT, 3),
     ('Grocery: Ar0und paid per 4-pack', '=Groc_Paid_4pack', 9.93, USD, 2), ('Grocery: paid per can', '=Groc_Paid_Can', 2.48, USD, 2),
     ('Online channel costs per can', '=Online_Costs_Can', 1.94, USD, 2),
-    ('Contribution, bars', '=Contrib_Bars', 1.90, USD, 2), ('Contribution, online', '=Contrib_Online', 0.77, USD, 2), ('Contribution, grocery', '=Contrib_Grocery', 1.40, USD, 2),
-    ('Average contribution', '=Avg_Contrib', 1.47, USD, 2), ('Fixed costs', '=Fixed_Total', 51261, USD0, 0),
-    ('Break-even (cans)', '=BE_Cans', 34872, NUM, 0), ('Break-even (cases)', '=BE_Cases', 2906, NUM, 0),
-    ('Year 1 profit', '=Profit', 60753, USD0, 0), ('Margin of safety', '=Safety', 0.54, PCT0, 2),
+    ('Contribution, bars', '=Contrib_Bars', 1.90, USD, 2), ('Contribution, online', '=Contrib_Online', 0.88, USD, 2), ('Contribution, grocery', '=Contrib_Grocery', 1.47, USD, 2),
+    ('Average contribution', '=Avg_Contrib', 1.52, USD, 2), ('Fixed costs', '=Fixed_Total', 51261, USD0, 0),
+    ('Break-even (cans)', '=BE_Cans', 33725, NUM, 0), ('Break-even (cases)', '=BE_Cases', 2811, NUM, 0),
+    ('Year 1 profit', '=Profit', 64563, USD0, 0), ('Margin of safety', '=Safety', 0.56, PCT0, 2),
     ('Cans per bar per week', '=Wk_Bar', 28, NUM, 0), ('Online orders per week', '=Wk_Orders', 32, NUM, 0), ('Cans per store per week', '=Wk_Store', 26, NUM, 0),
     ('Ghia per can', '=Comp_Ghia_Can', 4.25, USD, 2), ('Mingle per can', '=Comp_Mingle_Can', 3.50, USD, 2),
     ('Ar0und per fl oz', '=Comp_Ours_Oz', 0.47, USD, 2), ("Lyre's per fl oz", '=Comp_Lyres_Oz', 0.48, USD, 2),
