@@ -119,12 +119,34 @@
   "projections": {
     "year1Cans": 76200,
     "fixedCostsCents": 5348900,
-    "launchPromotionCents": 5000000,
+    "launchPromotionCents": 5222800,
     "fixedCostItems": [
       {
         "item": "Launch promotion",
-        "cents": 5000000,
-        "source": null
+        "cents": 5222800,
+        "source": null,
+        "basis": "a-fixed",
+        "parts": [
+          {
+            "item": "Ad campaign and store promotions",
+            "cents": 5000000,
+            "source": null,
+            "label": "ad campaign and store promotions (our decision)"
+          },
+          {
+            "item": "90-day bar trial samples (900 cans at our unit cost)",
+            "cents": 90900,
+            "source": null,
+            "basis": "a-fixed",
+            "label": "90-day bar trial samples (900 cans at our unit cost)"
+          },
+          {
+            "item": "Product photos (30 at $39, plus $149 studio fee)",
+            "cents": 131900,
+            "source": "soona",
+            "label": "product photos (soona: $39 a photo, plus a $149 studio fee)"
+          }
+        ]
       },
       {
         "item": "Online store (Shopify Basic, $29 a month billed yearly)",
@@ -140,17 +162,6 @@
         "item": "Trademark application (1 class)",
         "cents": 35000,
         "source": "uspto"
-      },
-      {
-        "item": "90-day bar trial samples (900 cans at our unit cost)",
-        "cents": 90900,
-        "source": null,
-        "basis": "a-fixed"
-      },
-      {
-        "item": "Product photos (30 at $39, plus $149 studio fee)",
-        "cents": 131900,
-        "source": "soona"
       }
     ],
     "forecast": {

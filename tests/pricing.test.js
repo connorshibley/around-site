@@ -131,6 +131,8 @@ describe('fixed costs', () => {
     const items = pricing.projections.fixedCostItems;
     expect(items.reduce((s, i) => s + i.cents, 0)).toBe(pricing.projections.fixedCostsCents);
     expect(items.find((i) => i.item === 'Launch promotion').cents).toBe(pricing.projections.launchPromotionCents);
+    const promo = items.find((i) => i.item === 'Launch promotion');
+    expect(promo.parts.reduce((s, i) => s + i.cents, 0)).toBe(promo.cents);
   });
 });
 

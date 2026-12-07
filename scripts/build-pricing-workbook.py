@@ -258,14 +258,14 @@ put(uc, r, ['Published supplier prices (can, lid, label, carrier)', None, '=C6+C
 put(uc, r, ['Calculated from published prices (ingredients, freight, warehouse)', None, '=C5+C10+C11', '', '', '']); uc.cell(row=r, column=3).number_format = USD; r += 1
 
 # Fixed costs
-fx = sheet('Fixed costs', 'Fixed costs, Year 1: $53,489', 'Every line uses a published price except the launch promotion, our decision.', CALC_COLS, CALC_W)
+fx = sheet('Fixed costs', 'Fixed costs, Year 1: $53,489', 'The launch promotion ($52,228) has three parts: the ad campaign and store promotions (our decision), bar trial samples and product photos. Every other line uses a published price.', CALC_COLS, CALC_W)
 r = 5
-r = calc(fx, r, 'Launch promotion', '=Launch_Promo', USD0, 'From Inputs', 'Ours (decision)', 'Also covers store promotions (trade spend)', link=True)
+r = calc(fx, r, 'Launch promotion: ad campaign and store promotions', '=Launch_Promo', USD0, 'From Inputs', 'Ours (decision)', 'Also covers store promotions (trade spend)', link=True)
+r = calc(fx, r, 'Launch promotion: 90-day bar trial samples', '=Trial_Bars*Trial_Months*Sample_Cans*Unit_Cost', USD0, '25 bars × 3 months × 12 cans = 900 cans × unit cost', 'Calculated')
+r = calc(fx, r, 'Launch promotion: product photos', '=Photos*Photo_Price+Studio_Fee', USD0, '30 photos × $39 + $149 studio fee', 'Sourced', 'S49')
 r = calc(fx, r, 'Online store (Shopify Basic)', '=Shopify_Monthly*12', USD0, '$29 a month × 12', 'Sourced', 'S9')
 r = calc(fx, r, 'Liability insurance', '=Insurance', USD0, 'From Inputs', 'Sourced', 'S11', link=True)
 r = calc(fx, r, 'Trademark application', '=Trademark', USD0, 'From Inputs', 'Sourced', 'S33', link=True)
-r = calc(fx, r, '90-day bar trial samples', '=Trial_Bars*Trial_Months*Sample_Cans*Unit_Cost', USD0, '25 bars × 3 months × 12 cans = 900 cans × unit cost', 'Calculated')
-r = calc(fx, r, 'Product photos', '=Photos*Photo_Price+Studio_Fee', USD0, '30 photos × $39 + $149 studio fee', 'Sourced', 'S49')
 r = calc(fx, r, 'Total fixed costs', f'=SUM(B5:B{r-1})', USD0, 'Sum of all lines', name='Fixed_Total', key=True)
 
 # Prices & margins

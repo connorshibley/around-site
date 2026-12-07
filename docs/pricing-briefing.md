@@ -108,13 +108,14 @@ How solid the $1.01 is:
 
 | Item | Year 1 | Kind | Source and math |
 |---|---|---|---|
-| Launch promotion | $50,000 | Our decision | Also covers store promotions (section 6). See "Our decisions and estimates" |
+| **Launch promotion** | **$52,228** | Mixed | The three parts below. One line on the page, with each part named in its source |
+| · Ad campaign and store promotions | $50,000 | Our decision | Also covers store promotions (section 6). See "Our decisions and estimates" |
+| · 90-day bar trial samples | $909 | Calculated | 25 bars × 3 months × one 12-can case a month = 900 cans (our estimate) × $1.01 unit cost |
+| · Product photos | $1,319 | Proven | soona's own pricing: "$39 per photo" and a "$149 studio fee (per booking)". 30 photos (10 per drink, our decision) × $39 + $149 |
 | Online store | $348 | Proven | Shopify Basic: $29 a month billed yearly. $29 × 12 |
 | Liability insurance | $563 | Proven | Insureon: food and beverage businesses pay an average of $563 a year ($47 a month) for general liability, from policies its customers bought |
 | Trademark application | $350 | Proven | USPTO fee schedule (last revised November 1, 2026): base application, $350 per class; one class (Class 32, non-alcoholic beverages) |
-| 90-day bar trial samples | $909 | Calculated | 25 bars × 3 months × one 12-can case a month = 900 cans (our estimate) × $1.01 unit cost |
-| Product photos | $1,319 | Proven | soona's own pricing: "$39 per photo" and a "$149 studio fee (per booking)". 30 photos (10 per drink, our decision) × $39 + $149 |
-| **Total** | **$53,489** | Calculated | The sum of the lines; a test in the site's code checks it |
+| **Total** | **$53,489** | Calculated | $52,228 + $348 + $563 + $350; a test in the site's code checks it |
 
 **Removed on December 7, 2026:** co-packing and the co-packer setup fee (the team's choice), bartender recipe fees (no published price exists), staffed tastings (only the sample cans are kept), and the website budget (we build it ourselves on the Shopify plan). Barcodes and a "contingency" line were removed earlier the same day.
 
@@ -157,7 +158,7 @@ How solid the $1.01 is:
 - **Who UNFI is:** a US grocery distributor. Its reported fourth-quarter rate alone was 13.7%; we use the full year.
 - **Caveat:** it's UNFI's company-wide rate, which includes its own retail stores, not a rate quoted to us.
 
-**Trade spend** (store promotions and discounts) isn't subtracted separately; store promotions come out of the $50,000 launch promotion.
+**Trade spend** (store promotions and discounts) isn't subtracted separately; store promotions come out of the launch promotion.
 
 ## 7. Contribution by channel
 
@@ -332,12 +333,13 @@ Every number marked "our decision" or "our estimate" is listed here, with what i
 - **What it changes:** the warehouse line. Warp charges $23.00 for each month a pallet is stored, on top of $31.00 to receive it and $10.50 to ship it out.
 - **If asked:** "We plan to hold about a month of stock. Each extra month adds $23 a pallet, about 2.5¢ a can."
 
-### Launch promotion: $50,000 (decision)
+### Launch promotion: $52,228 (decision, plus two costed parts)
 
-- **What it pays for:** the campaign (Instagram and TikTok ads, creator content and in-bar displays) and store promotions (trade spend).
-- **Why there's no source:** it's how much we choose to spend, so no outside price exists for it.
-- **Our math:** Year 1 revenue is about $235,000 (76,200 cans × $3.08, each channel's price weighted by its share), so $50,000 is about 21% of revenue.
-- **If asked:** "It's our budget decision: about a fifth of Year 1 revenue, covering the campaign and store promotions."
+- **Three parts:** $50,000 for the ad campaign and store promotions (our decision), $909 of bar trial samples and $1,319 of product photos (both explained below).
+- **What the $50,000 pays for:** the campaign (Instagram and TikTok ads, creator content and in-bar displays) and store promotions (trade spend).
+- **Why the $50,000 has no source:** it's how much we choose to spend, so no outside price exists for it.
+- **Our math:** Year 1 revenue is about $235,000 (76,200 cans × $3.08, each channel's price weighted by its share), so the $52,228 is about 22% of revenue.
+- **If asked:** "The $50,000 is our budget decision, covering the campaign and store promotions. The other $2,228 is the bar trial's free sample cans at cost and product photos at soona's published price. Together it's about a fifth of Year 1 revenue."
 
 ### Bar trial samples: 900 cans (estimate)
 
@@ -464,7 +466,7 @@ The $53,489 and the $1.01 cover only what's listed. They leave out costs a real 
 - No. One full-time job at New York's $16.00 minimum wage is $33,280 a year. With it, Year 1 profit falls to about $25,200.
 
 **"What about slotting fees?"**
-- They're not in the model; we found no primary figure we could confirm. They would come out of the $50,000 launch promotion.
+- They're not in the model; we found no primary figure we could confirm. They would come out of the launch promotion.
 
 **"Why do bigger packs cost less per can?"**
 - It's a quantity discount: the 8-pack is about 3% off per can and the 12-pack about 4% off, so customers have a reason to buy more. Even the 12-pack, at $3.83 a can, stays above the $1.94 floor with a 73.6% margin.
