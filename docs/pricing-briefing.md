@@ -16,12 +16,14 @@ Every number is one of four kinds. Know which kind you're quoting.
 | Number | What it is | Kind |
 |---|---|---|
 | **$15.99 a 4-pack ($4.00 a can)** | Our price, matched to Lyre's Amalfi Spritz at Total Wine. Bigger packs cost less per can: $3.87 in an 8-pack, $3.83 in a 12-pack | Our decision, matched to a proven price |
-| **$1.51 a can** | Unit cost: ingredients, can, lid, label, co-packing, carrier, freight and warehouse | $1.10 proven supplier prices, $0.41 calculated from published prices |
-| **$1.40 / $0.27 / $0.90** | What a can leaves us after every variable cost: bars, online, grocery | Calculated |
-| **57,154 cans (4,763 cases)** | Break-even point: $55,439 fixed costs ÷ $0.97 average contribution | Calculated |
-| **76,200 cans: an $18,475 profit** | The Year 1 forecast clears break-even with a 25% margin of safety | Forecast is our decision; the rest is calculated |
+| **$1.01 a can** | Unit cost: ingredients, can, lid, label, carrier, freight and warehouse | $0.60 proven supplier prices, $0.41 calculated from published prices |
+| **$1.90 / $0.77 / $1.40** | What a can leaves us after every variable cost: bars, online, grocery | Calculated |
+| **36,388 cans (3,033 cases)** | Break-even point: $53,489 fixed costs ÷ $1.47 average contribution | Calculated |
+| **76,200 cans: a $58,525 profit** | The Year 1 forecast is more than double break-even: a 52% margin of safety | Forecast is our decision; the rest is calculated |
 
-The story in one breath: we match the closest competitor's price, every channel makes money on each can, and Year 1 clears break-even with a 25% cushion. The 90-day bar trial tests whether bars order at our price before we commit to a wider launch.
+The story in one breath: we match the closest competitor's price, every channel makes money on each can, and Year 1 clears break-even with room to spare. The 90-day bar trial tests whether bars order at our price before we commit to a wider launch.
+
+**One thing to know before you present:** the unit cost leaves out paying a factory to fill and seal the cans (co-packing). That was the team's choice; see "What our budget leaves out" for what it would change.
 
 ---
 
@@ -59,11 +61,9 @@ The story in one breath: we match the closest competitor's price, every channel 
 
 **Margin method check.**
 - **Target margin: 48% (proven).** Zevia's own full-year 2025 results, filed with the SEC as Exhibit 99.1 (February 25, 2026): "Gross profit margin was 48.0%", from $77.4 million gross profit on $161.3 million net sales. Zevia is a public company in the "better-for-you soda category", sold in "more than 39,000 retail locations" through grocery, drug, club, mass, natural, convenience and online channels. Choosing Zevia as the benchmark is our decision; the 48% is theirs.
-- **Price floor:** price = cost ÷ (1 − target margin) = $1.51 ÷ 0.52 = $2.904, shown as **$2.90 a can**, or $2.90 × 4 = **$11.60 a 4-pack**.
-- **Our $15.99:** clears the floor. Its margin is ($3.9975 − $1.51) ÷ $3.9975 = **62.2%**.
-- **The 12-pack, our lowest price per can:** $3.8325 is above the $2.90 floor, a margin of ($3.8325 − $1.51) ÷ $3.8325 = **60.6%**.
-- **Bars clear it:** ($3.00 − $1.51) ÷ $3.00 = 49.7%.
-- **Grocery misses it:** ($2.4824 − $1.51) ÷ $2.4824 = **39.2%** on what we're paid, because the store and the distributor keep about 38% of the shelf price before we're paid. Say this plainly if asked; it's one more reason we lead with bars.
+- **Price floor:** price = cost ÷ (1 − target margin) = $1.01 ÷ 0.52 = $1.942, shown as **$1.94 a can**, or $1.94 × 4 = **$7.76 a 4-pack**.
+- **Our $15.99:** clears the floor. Its margin is ($3.9975 − $1.01) ÷ $3.9975 = **74.7%**.
+- **The 12-pack, our lowest price per can:** $3.8325 is above the $1.94 floor, a margin of ($3.8325 − $1.01) ÷ $3.8325 = **73.6%**.
 
 ## 4. Pricing tactics
 
@@ -81,7 +81,7 @@ All five are our decisions. The tactic names are textbook terms.
 
 ## 5. Cost structure
 
-### Variable cost per can: $1.51
+### Variable cost per can: $1.01
 
 | Item | Per can | Kind | Source and math |
 |---|---|---|---|
@@ -89,37 +89,34 @@ All five are our decisions. The tactic names are textbook terms.
 | Can body | $0.28 | Proven | TricorBraun, Ball 8.4 oz slim can: $2,750 a pallet of 9,962 cans. $2,750 ÷ 9,962 = $0.276 |
 | Can end (lid) | $0.09 | Proven | TricorBraun, Ball 200 can end, the lid that fits our can: $470 a case of 5,175. $470 ÷ 5,175 = $0.091 |
 | Label | $0.18 | Proven (list price) | 4OVER4, Roll Beverage Labels: a 4 × 6 in. waterproof White BOPP label. $4,462.19 for 25,000 without the $250 promotion = $0.178 |
-| Co-packing, with water and CO₂ | $0.50 | Proven, stand-in | Micropackers' own pricing: "$500 setup per SKU and $0.50 per can". The per-can fee "covers our labor, plus water and carbon dioxide". Micropackers runs standard-width cans; slim cans are "coming online soon", so it stands in for a slim-can price |
 | 4-pack carrier | $0.05 | Proven | WebstaurantStore, PakTech 4-pack carrier: $142.49 a case of 750, so $0.19 each. $0.19 ÷ 4 cans = $0.0475 |
 | Pallet freight to New York City | $0.18 | Calculated | Warp's own page: a single 500 lb pallet from its Edison, NJ hub to Manhattan, $161.09 all-inclusive (checked July 23, 2026). A can holds 250 ml, about 250 g (water weighs 1 g a ml), so 0.551 lb; 500 ÷ 0.551 = 907 cans a pallet. $161.09 ÷ 907 = 17.8¢ |
 | Warehouse | $0.07 | Calculated | Warp's own rate card (effective November 2026, same at its New Jersey center): receiving $31.00, storage $23.00 a month, outbound handling $10.50, per pallet. We hold a pallet about a month (our decision): $64.50 ÷ 907 = 7.1¢ |
-| **Unit cost** | **$1.51** | Calculated | 0.16 + 0.28 + 0.09 + 0.18 + 0.50 + 0.05 + 0.18 + 0.07 |
+| **Unit cost** | **$1.01** | Calculated | 0.16 + 0.28 + 0.09 + 0.18 + 0.05 + 0.18 + 0.07 |
 
-How solid the $1.51 is:
+How solid the $1.01 is:
 
 | Part | Lines | Amount |
 |---|---|---|
-| Proven supplier prices | can, lid, label, co-packing, carrier | $1.10 |
+| Proven supplier prices | can, lid, label, carrier | $0.60 |
 | Calculated from published prices | ingredients, freight, warehouse | $0.41 |
 
 - **Freight and warehouse caveat:** the 907 cans per pallet counts only the drink's weight. The empty can and carrier add a little, so the true per-can cost is slightly higher.
-- **What co-packing is:** we don't own a factory, so a co-packer mixes the drink with water, carbonates it, fills and seals our cans, and packs them, for a fee per can.
-- **Not in the unit cost:** a botanical flavoring, for which no supplier publishes a food-grade price.
+- **Not in the unit cost:** co-packing (a factory filling and sealing the cans, with its water and carbonation), and a botanical flavoring, for which no supplier publishes a food-grade price. See "What our budget leaves out".
 
-### Fixed costs, Year 1: $55,439
+### Fixed costs, Year 1: $53,489
 
 | Item | Year 1 | Kind | Source and math |
 |---|---|---|---|
 | Launch promotion | $50,000 | Our decision | Also covers store promotions (section 6). See "Our decisions and estimates" |
 | Online store | $348 | Proven | Shopify Basic: $29 a month billed yearly. $29 × 12 |
 | Liability insurance | $563 | Proven | Insureon: food and beverage businesses pay an average of $563 a year ($47 a month) for general liability, from policies its customers bought |
-| Co-packer setup | $1,500 | Proven | Micropackers: $500 setup per SKU. 3 drinks × $500 |
 | Trademark application | $350 | Proven | USPTO fee schedule (last revised November 1, 2026): base application, $350 per class; one class (Class 32, non-alcoholic beverages) |
-| 90-day bar trial samples | $1,359 | Calculated | 25 bars × 3 months × one 12-can case a month = 900 cans (our estimate) × $1.51 unit cost |
+| 90-day bar trial samples | $909 | Calculated | 25 bars × 3 months × one 12-can case a month = 900 cans (our estimate) × $1.01 unit cost |
 | Product photos | $1,319 | Proven | soona's own pricing: "$39 per photo" and a "$149 studio fee (per booking)". 30 photos (10 per drink, our decision) × $39 + $149 |
-| **Total** | **$55,439** | Calculated | The sum of the lines; a test in the site's code checks it |
+| **Total** | **$53,489** | Calculated | The sum of the lines; a test in the site's code checks it |
 
-**Removed on December 7, 2026:** bartender recipe fees (no published price exists), staffed tastings (only the sample cans are kept), and the website budget (we build it ourselves on the Shopify plan). Barcodes and a "contingency" line were removed earlier the same day.
+**Removed on December 7, 2026:** co-packing and the co-packer setup fee (the team's choice), bartender recipe fees (no published price exists), staffed tastings (only the sample cans are kept), and the website budget (we build it ourselves on the Shopify plan). Barcodes and a "contingency" line were removed earlier the same day.
 
 ## 6. Markup, gross margin and the grocery waterfall
 
@@ -131,17 +128,17 @@ How solid the $1.51 is:
 
 | Product | Paid per can | Math | Markup | Gross margin |
 |---|---|---|---|---|
-| 4-pack, online | $4.00 | $15.99 ÷ 4 = $3.9975 | 165% | 62.2% |
-| World Tour starter pack | $3.67 | $21.99 ÷ 6 = $3.665 | 143% | 58.8% |
-| 8-pack, online | $3.87 | $30.99 ÷ 8 = $3.874 | 157% | 61.0% |
-| 12-pack, online | $3.83 | $45.99 ÷ 12 = $3.8325 | 154% | 60.6% |
-| Bar case of 12 | $3.00 | $36.00 ÷ 12 | 99% | 49.7% |
-| Single can, grocery | $3.10 | $4.99 × 0.7179 × 0.865 = $3.0987 | 105% | 51.3% |
-| 4-pack, grocery | $2.48 | $15.99 × 0.7179 × 0.865 ÷ 4 = $2.4824 | 64% | 39.2% |
+| 4-pack, online | $4.00 | $15.99 ÷ 4 = $3.9975 | 296% | 74.7% |
+| World Tour starter pack | $3.67 | $21.99 ÷ 6 = $3.665 | 263% | 72.4% |
+| 8-pack, online | $3.87 | $30.99 ÷ 8 = $3.874 | 284% | 73.9% |
+| 12-pack, online | $3.83 | $45.99 ÷ 12 = $3.8325 | 279% | 73.6% |
+| Bar case of 12 | $3.00 | $36.00 ÷ 12 | 197% | 66.3% |
+| Single can, grocery | $3.10 | $4.99 × 0.7179 × 0.865 = $3.0987 | 207% | 67.4% |
+| 4-pack, grocery | $2.48 | $15.99 × 0.7179 × 0.865 ÷ 4 = $2.4824 | 146% | 59.3% |
 
 **Worked example, 4-pack online:**
-- Markup: ($3.9975 − $1.51) ÷ $1.51 = 1.647, so 165%.
-- Margin: ($3.9975 − $1.51) ÷ $3.9975 = 0.622, so 62.2%.
+- Markup: ($3.9975 − $1.01) ÷ $1.01 = 2.958, so 296%.
+- Margin: ($3.9975 − $1.01) ÷ $3.9975 = 0.747, so 74.7%.
 
 **The grocery waterfall, one $15.99 4-pack:**
 
@@ -168,9 +165,9 @@ Contribution = paid per can − unit cost − channel costs − 3% bartender com
 
 | Channel | Share of Year 1 cans | Paid per can | Unit cost | Channel costs | Commission (3%) | Contribution |
 |---|---|---|---|---|---|---|
-| Bars | 47% | $3.00 | $1.51 | $0.00 | $0.09 | **$1.40** |
-| Online | 26.5% | $3.83 | $1.51 | $1.94 | $0.11 | **$0.27** |
-| Grocery | 26.5% | $2.48 | $1.51 | $0.00 | $0.07 | **$0.90** |
+| Bars | 47% | $3.00 | $1.01 | $0.00 | $0.09 | **$1.90** |
+| Online | 26.5% | $3.83 | $1.01 | $1.94 | $0.11 | **$0.77** |
+| Grocery | 26.5% | $2.48 | $1.01 | $0.00 | $0.07 | **$1.40** |
 
 **Shares (our decisions).**
 - **Bars, 47%:** our decision, from the Unit 3 target market decision to lead with bars.
@@ -194,29 +191,29 @@ Contribution = paid per can − unit cost − channel costs − 3% bartender com
 - **USPS holiday price:** USPS's own announcement says the October 4 prices include a temporary increase that ends January 17, 2027. Our $18.18 is the price in effect now; it may fall slightly after that date.
 
 **Contribution math:**
-- Bars: $3.00 − $1.51 − $0.09 = $1.40.
-- Online: $3.8325 − $1.51 − $1.9394 − $0.115 = $0.268, shown as $0.27.
-- Grocery: $2.4824 − $1.51 − $0.0745 = $0.898, shown as $0.90.
+- Bars: $3.00 − $1.01 − $0.09 = $1.90.
+- Online: $3.8325 − $1.01 − $1.9394 − $0.115 = $0.768, shown as $0.77.
+- Grocery: $2.4824 − $1.01 − $0.0745 = $1.398, shown as $1.40.
 
-**Bar discount.** Bar contribution uses the full $36 case. With the 5% discount on 10+ cases, a can pays $2.85, and contribution falls to $2.85 − $1.51 − $0.0855 = $1.25.
+**Bar discount.** Bar contribution uses the full $36 case. With the 5% discount on 10+ cases, a can pays $2.85, and contribution falls to $2.85 − $1.01 − $0.0855 = $1.75.
 
 ## 8. Break-even analysis
 
 | Line | Math | Result |
 |---|---|---|
-| Average contribution | 0.47 × $1.40 + 0.265 × $0.268 + 0.265 × $0.898 | $0.9670, shown as **$0.97** |
-| Break-even point | $55,439 ÷ $0.97 = 57,153.6, rounded up | **57,154 cans**; ÷ 12 = **4,763 cases** |
+| Average contribution | 0.47 × $1.90 + 0.265 × $0.768 + 0.265 × $1.398 | $1.4670, shown as **$1.47** |
+| Break-even point | $53,489 ÷ $1.47 = 36,387.1, rounded up | **36,388 cans**; ÷ 12 = **3,033 cases** |
 | Year 1 forecast | Our decision | **76,200 cans** |
-| Year 1 result | 76,200 × $0.97 − $55,439 = $73,914 − $55,439 | **$18,475 profit** |
-| Margin of safety | (76,200 − 57,154) ÷ 76,200 = 0.250 | **25%**: sales can fall by a quarter before Ar0und loses money |
-| Cost–volume–profit | Each can past break-even adds the average contribution | **$0.97** |
+| Year 1 result | 76,200 × $1.47 − $53,489 = $112,014 − $53,489 | **$58,525 profit** |
+| Margin of safety | (76,200 − 36,388) ÷ 76,200 = 0.522 | **52%**: sales can fall by about half before Ar0und loses money |
+| Cost–volume–profit | Each can past break-even adds the average contribution | **$1.47** |
 
 **Rounding.**
-- The page divides by the rounded $0.97, so every formula checks on a calculator.
-- With the unrounded $0.9670: break-even is 57,332 cans and the profit is about $18,246.
+- The page divides by the rounded $1.47, so every formula checks on a calculator.
+- With the unrounded $1.4670: break-even is 36,462 cans and the profit is about $58,296.
 - If someone's number is slightly off, that's why.
 
-**How much room there is.** Sales could fall to 57,154 cans, 25% below forecast, before a loss. At 10% below forecast, Year 1 still makes about $11,100; at 10% above, about $25,900.
+**How much room there is.** Sales could fall to 36,388 cans, 52% below forecast, before a loss. At 10% below forecast, Year 1 still makes about $47,300; at 10% above, about $69,700.
 
 **Forecast method: jury of executive opinion.**
 - 76,200 is our team's combined estimate.
@@ -227,9 +224,9 @@ Contribution = paid per can − unit cost − channel costs − 3% bartender com
 
 | Channel | Year 1 cans | Per week | At break-even |
 |---|---|---|---|
-| Bars | 47% × 76,200 = 35,814 | ÷ 52 weeks ÷ 25 bars = **about 28 cans per bar** | about 21 |
-| Online | 26.5% × 76,200 = 20,193, or 1,683 twelve-packs | ÷ 52 weeks = **about 32 orders** | about 24 |
-| Grocery | 26.5% × 76,200 = 20,193 | ÷ 52 weeks ÷ 15 stores = **about 26 cans per store** | about 19 |
+| Bars | 47% × 76,200 = 35,814 | ÷ 52 weeks ÷ 25 bars = **about 28 cans per bar** | about 13 |
+| Online | 26.5% × 76,200 = 20,193, or 1,683 twelve-packs | ÷ 52 weeks = **about 32 orders** | about 15 |
+| Grocery | 26.5% × 76,200 = 20,193 | ÷ 52 weeks ÷ 15 stores = **about 26 cans per store** | about 12 |
 
 ## 9. Competitive pricing
 
@@ -277,7 +274,7 @@ Shelf prices vary by store and date.
 
 ## 12. Strategic consideration
 
-A summary; no new numbers. A fair price for an authentic drink, matched to our closest competitor, positive contribution on every can in every channel. Year 1 clears break-even with a 25% margin of safety ($18,475 profit on the forecast), and the 90-day bar trial checks real orders at this price before we launch wider.
+A summary; no new numbers. A fair price for an authentic drink, matched to our closest competitor, positive contribution on every can in every channel. Year 1 clears break-even with a 52% margin of safety ($58,525 profit on the forecast), and the 90-day bar trial checks real orders at this price before we launch wider.
 
 ---
 
@@ -313,7 +310,7 @@ A summary; no new numbers. A fair price for an authentic drink, matched to our c
 |---|---|
 | Shop, For bars, Rewards | The prices themselves: packs, the $36 bar case, the $10–$14 menu price, the 5% bar discount, points and rewards. They all read from the same data file as the pricing page |
 | Product (Bella) | The 3% commission and recipe credit to partner bartenders, which is a cost line in contribution |
-| Where to Buy (Bella) | Bars first and bought direct; stores through a distributor, linked to our waterfall ($9.93 paid on a $15.99 4-pack). Its online-vs-grocery tradeoff uses our $0.27 and $0.90: online earns less per can, mostly because of shipping |
+| Where to Buy (Bella) | Bars first and bought direct; stores through a distributor, linked to our waterfall ($9.93 paid on a $15.99 4-pack). Its online-vs-grocery tradeoff uses our $0.77 and $1.40: online earns less per can, mostly because of shipping |
 | Map | Bars buy direct, and stores get Ar0und through a distributor: the same model as the waterfall |
 | Campaign (Bella) | Its KPI targets come from our numbers: the break-even point, the 76,200 forecast, about 28 cans per bar a week, 32 online orders a week, 26 cans per store a week |
 | Marketing Decisions & Measurement (Unit 3) | The survey behind 2.47 vs 1.67 and the 65% bar-visit figure |
@@ -344,7 +341,7 @@ Every number marked "our decision" or "our estimate" is listed here, with what i
 
 ### Bar trial samples: 900 cans (estimate)
 
-- **Our math:** one free 12-can case to each of the 25 bars for each of the 3 months of the trial: 25 × 3 × 12 = 900 cans, at our $1.51 unit cost = $1,359.
+- **Our math:** one free 12-can case to each of the 25 bars for each of the 3 months of the trial: 25 × 3 × 12 = 900 cans, at our $1.01 unit cost = $909.
 - **If asked:** "It's the cans we expect to give away so bartenders can taste and pour it, priced at what a can costs us."
 
 ### Product photos: 30 (decision)
@@ -355,7 +352,7 @@ Every number marked "our decision" or "our estimate" is listed here, with what i
 
 - **What it's based on:** jury of executive opinion, checked against how many bars and stores it would take (section 8).
 - **No free benchmark:** per-bar and per-store sales rates are sold as paid data (SPINS, Circana), so we don't cite any.
-- **If asked:** "It's our team's judgment, not data; we have no sales history yet. Break-even needs three-quarters of it, and the 90-day bar trial replaces the forecast with real orders."
+- **If asked:** "It's our team's judgment, not data; we have no sales history yet. Break-even needs less than half of it, and the 90-day bar trial replaces the forecast with real orders."
 
 ### Bar share 47% and the even online/grocery split (decisions)
 
@@ -365,8 +362,8 @@ Every number marked "our decision" or "our estimate" is listed here, with what i
 ### Target margin: 48%, Zevia's (benchmark chosen by us)
 
 - **Why a benchmark:** a target we made up couldn't be defended, so we use the gross margin a real, public better-for-you drink company earns: Zevia's 48.0% for 2025, from its SEC filing.
-- **Online and bars clear it:** online 62.2% (4-pack) and 60.6% (12-pack); bars ($3.00 − $1.51) ÷ $3.00 = 49.7%.
-- **Grocery misses it:** ($2.4824 − $1.51) ÷ $2.4824 = 39.2% on what we're paid, because the store and distributor keep about 38% of the shelf price first. Grocery still adds 90¢ a can of contribution.
+- **Every channel clears it:** online 74.7% (4-pack) and 73.6% (12-pack); bars ($3.00 − $1.01) ÷ $3.00 = 66.3%; grocery ($2.4824 − $1.01) ÷ $2.4824 = 59.3% on what we're paid.
+- **With co-packing added** (50¢ a can, left out of our cost): online 62.2% and 60.6%, bars 49.7%, but grocery falls to 39.2%, below the target.
 - **If asked:** "Our target is Zevia's actual gross margin from its 2025 SEC filing, so it's what a real company in our category earns, not a number we picked."
 
 ### Online shipping zone: zone 4 (decision)
@@ -375,20 +372,28 @@ Every number marked "our decision" or "our estimate" is listed here, with what i
 
 ## What our budget leaves out
 
-The $55,439 and the $1.51 cover only what's listed. They leave out costs a real drink company would pay. None of these are in the model, the page or the break-even; they're here so you can answer honestly if asked. Each extra $1,000 of fixed cost adds about 1,031 cans to break-even ($1,000 ÷ $0.97).
+The $53,489 and the $1.01 cover only what's listed. They leave out costs a real drink company would pay. None of these are in the model, the page or the break-even; they're here so you can answer honestly if asked. Each extra $1,000 of fixed cost adds about 680 cans to break-even ($1,000 ÷ $1.47).
 
 | Left out | Primary figure | For us | What it would change |
 |---|---|---|---|
+| Co-packing (a factory fills and seals the cans) | Micropackers: "$500 setup per SKU and $0.50 per can", covering labor, water and carbon dioxide | 50¢ a can, plus $1,500 setup for 3 drinks | Average contribution falls to $0.97; break-even 56,690 cans; Year 1 profit about $18,900 |
 | Botanical flavoring | No supplier publishes a food-grade price | Not priced | — |
-| Team pay | NY minimum wage $16.00 an hour (rest of state) | One full-time person: $33,280 | about 34,310 cans |
-| Barcodes | GS1 US: $30 per GTIN | 3 drinks × (single can + 4-pack) = 6, so $180 | about 190 cans |
+| Team pay | NY minimum wage $16.00 an hour (rest of state) | One full-time person: $33,280 | about 22,640 cans |
+| Barcodes | GS1 US: $30 per GTIN | 3 drinks × (single can + 4-pack) = 6, so $180 | about 120 cans |
 | Grocery slotting fees | No primary figure confirmed | Not priced | — |
-| Can design | 99designs packaging contest $449–$1,699 | 3 cans: $1,347–$5,097 | about 1,390 cans (low end) |
-| Lab testing | Nutrition Facts Panel $150; a shelf-life study about $808 | 3 drinks: about $2,875 | about 2,960 cans |
-| Forming the company | NY LLC filing $200 plus $50 certificate of publication | $250 plus newspaper notices | about 260 cans |
+| Can design | 99designs packaging contest $449–$1,699 | 3 cans: $1,347–$5,097 | about 920 cans (low end) |
+| Lab testing | Nutrition Facts Panel $150; a shelf-life study about $808 | 3 drinks: about $2,875 | about 1,960 cans |
+| Forming the company | NY LLC filing $200 plus $50 certificate of publication | $250 plus newspaper notices | about 170 cans |
 | Staffed tastings | T-ROC: "$20-25 per hour fully loaded" for sampling staff | Not priced | — |
 | Product recall insurance | No reliable published price found | Not priced | — |
 | Accountant and lawyer | Not priced | Not priced | — |
+
+### Co-packing
+
+- **What it is:** we don't own a factory, so a co-packer mixes the drink, fills the cans and seals them for a fee.
+- **Primary source:** Micropackers' own site: "$500 setup per SKU and $0.50 per can", which "covers our labor, plus water and carbon dioxide". It runs standard-width cans today; slim cans are "coming online soon".
+- **Our pick:** Ninth Planet Beverage Solutions in Saratoga Springs, New York, runs 250 mL slim cans but publishes no price.
+- **If asked:** "Our unit cost doesn't include the co-packer's fee. Using one co-packer's published 50 cents a can, we'd still clear break-even, at about 56,700 cans and an $18,900 profit."
 
 ### Team pay
 
@@ -425,43 +430,44 @@ The $55,439 and the $1.51 cover only what's listed. They leave out costs a real 
 
 ### Adding it up
 
-- **Small startup costs:** barcodes ($180), can design at the low end ($1,347), lab testing ($2,875) and the LLC ($250) come to about $4,650. Break-even rises to about 61,950 cans; Year 1 profit falls to about $13,800.
-- **Plus one full-time minimum-wage job:** about $37,930 more than the model. Break-even about 96,260 cans, above the forecast: a Year 1 loss of about $19,500. So present the $18,475 as a founders-unpaid number.
+- **Small startup costs:** barcodes ($180), can design at the low end ($1,347), lab testing ($2,875) and the LLC ($250) come to about $4,650. Break-even rises to about 39,550 cans; Year 1 profit falls to about $53,900.
+- **Plus one full-time minimum-wage job:** about $37,930 more than the model. Break-even about 62,190 cans; profit about $20,600.
+- **Co-packing alone:** break-even about 56,690 cans; profit about $18,900. Co-packing, one full-time job and the small costs together would turn Year 1 into a loss of about $19,000, so present the $58,525 as a founders-unpaid, no-co-packer number.
 
 ## Likely questions, with honest answers
 
 **"How did you pick $15.99?"**
 - We matched Lyre's Amalfi Spritz, the closest competitor: a canned NA spritz in nearly the same can, $15.99 at Total Wine.
-- Then we checked it with the margin method. The floor at our 48% target margin, Zevia's gross margin from its SEC filing, is $11.60 a 4-pack, so $15.99 clears it at 62.2%.
+- Then we checked it with the margin method. The floor at our 48% target margin, Zevia's gross margin from its SEC filing, is $7.76 a 4-pack, so $15.99 clears it at 74.7%.
 
-**"How reliable is the $1.51 unit cost?"**
-- $1.10 is suppliers' own published prices (can, lid, label, co-packing, carrier).
+**"How reliable is the $1.01 unit cost?"**
+- $0.60 is suppliers' own published prices (can, lid, label, carrier).
 - $0.41 is calculated from published prices: ingredients (USDA and a supplier's list price), and freight and warehouse (Warp's own published pallet prices).
-- Co-packing is the biggest line, 50¢, and it's a stand-in: Micropackers publishes its price but runs standard-width cans, and our pick, Ninth Planet, publishes none.
+- It leaves out co-packing; a co-packer's fee would be the biggest addition.
 
 **"How do you get freight per can?"**
 - Warp publishes $161.09 to deliver one 500 lb pallet from New Jersey to Manhattan. A 250 ml can of drink weighs about 250 g, so a 500 lb pallet holds about 907 cans: $161.09 ÷ 907 = 18¢.
 
 **"Do you make money in Year 1?"**
-- On our model, yes: $18,475 on the 76,200-can forecast, and break-even needs 57,154 cans, a 25% cushion. That's with founders unpaid.
+- On our model, yes: $58,525 on the 76,200-can forecast, and break-even needs only 36,388 cans. That's with founders unpaid and no co-packer fee; with a co-packer's published 50¢ a can it's still about $18,900.
 
 **"Why is online so low?"**
 - Shipping. The 12-pack box is just over 1 cubic foot, so USPS charges it as 14 lb: $18.18, or $1.52 a can. A smaller box would cost less to ship, but we'd need its price and size first.
 
 **"Where are the drinks made?"**
-- The Where to Buy page picks a contract co-packer, Ninth Planet Beverage Solutions in Saratoga Springs, New York. It publishes no price, so our co-packing line uses Micropackers' published 50¢ a can instead.
+- The Where to Buy page picks a contract co-packer, Ninth Planet Beverage Solutions in Saratoga Springs, New York. It publishes no price, and our unit cost leaves the co-packing fee out (see above).
 
 **"Is 47% bars realistic?"**
 - It's ambitious. Our whole strategy leads with bartenders, and the 90-day bar trial will tell us.
 
 **"Does your budget include salaries?"**
-- No. One full-time job at New York's $16.00 minimum wage is $33,280 a year. With it, Year 1 turns into a loss of about $14,800.
+- No. One full-time job at New York's $16.00 minimum wage is $33,280 a year. With it, Year 1 profit falls to about $25,200.
 
 **"What about slotting fees?"**
 - They're not in the model; we found no primary figure we could confirm. They would come out of the $50,000 launch promotion.
 
 **"Why do bigger packs cost less per can?"**
-- It's a quantity discount: the 8-pack is about 3% off per can and the 12-pack about 4% off, so customers have a reason to buy more. Even the 12-pack, at $3.83 a can, stays above the $2.90 floor with a 60.6% margin.
+- It's a quantity discount: the 8-pack is about 3% off per can and the 12-pack about 4% off, so customers have a reason to buy more. Even the 12-pack, at $3.83 a can, stays above the $1.94 floor with a 73.6% margin.
 
 **"Why Village Super Market's margin?"**
 - We launch in New York, and Village's own SEC filing says it runs Gourmet Garage stores in New York City. It's company-wide, not beverage-only.
@@ -476,21 +482,20 @@ The $55,439 and the $1.51 cover only what's listed. They leave out costs a real 
 - It's conservative. It counts rewards as if every customer redeems, and every order as a free-shipping 12-pack paying full shipping.
 
 **"Why not price lower to win share?"**
-- That's penetration. Online earns $0.27 a can and grocery $0.90, so a lower price would cut into both, and the price–quality relationship says a cheap price can make an authentic drink look cheap.
+- That's penetration. Online earns $0.77 a can and grocery $1.40, so a lower price would cut into both, and the price–quality relationship says a cheap price can make an authentic drink look cheap.
 
 ## Soft spots: don't overstate these
 
-1. **Co-packing is a stand-in.** The 50¢ is Micropackers' published price for standard cans; our slim-can co-packer publishes none.
-2. **Grocery misses the 48% target** at 39.2%, though it still adds 90¢ a can.
-3. **The budget leaves out pay and other startup costs.** See "What our budget leaves out". One full-time job would turn Year 1 into a loss.
-4. **Freight and warehouse use one company's prices** (Warp), and the 907 cans a pallet counts only the drink's weight.
-5. **The Warp delivery price was checked July 23, 2026,** for a single pallet; Warp says rates move with the market.
-6. **We haven't confirmed the carrier fits our slim can.**
-7. **Shipping uses USPS's holiday price** and our choice of zone 4.
-8. **28.21% and 13.5% are whole-company margins** (Village, UNFI), not quotes to us.
-9. **Trade spend isn't modelled separately.** Store promotions come out of the launch promotion.
-10. **The forecast is our judgment.** 76,200 cans and the 47% bar share are decisions, not data.
-11. **Our survey is a convenience sample** of 51, and the target group is 15 people.
+1. **Co-packing is left out of the unit cost.** A co-packer's published 50¢ a can would cut Year 1 profit to about $18,900.
+2. **The budget leaves out pay and other startup costs.** See "What our budget leaves out".
+3. **Freight and warehouse use one company's prices** (Warp), and the 907 cans a pallet counts only the drink's weight.
+4. **The Warp delivery price was checked July 23, 2026,** for a single pallet; Warp says rates move with the market.
+5. **We haven't confirmed the carrier fits our slim can.**
+6. **Shipping uses USPS's holiday price** and our choice of zone 4.
+7. **28.21% and 13.5% are whole-company margins** (Village, UNFI), not quotes to us.
+8. **Trade spend isn't modelled separately.** Store promotions come out of the launch promotion.
+9. **The forecast is our judgment.** 76,200 cans and the 47% bar share are decisions, not data.
+10. **Our survey is a convenience sample** of 51, and the target group is 15 people.
 
 ## Sources and when they were last checked
 
@@ -525,7 +530,7 @@ Primary sources only. All rechecked on December 7, 2026 unless noted.
 | Target, Ghia Le Spritz | $16.99 | **Not rechecked.** Target's site blocked the price from loading. Confirmed earlier in this project; open it in your own browser before presenting |
 | NIQ, 2025 Beverage Alcohol Year in Review | Over $1 billion | January 15, 2026 |
 | NIQ, Non-Alcohol Beer, Wine and Spirits | 123%, 64% | August 2025, slide 24 |
-| Micropackers, pricing | $0.50 a can; $500 setup | page |
+| Micropackers, pricing | $0.50 a can; $500 setup (left-out costs) | page |
 | Ninth Planet Beverage Solutions, home page | Co-packer: Saratoga Springs, NY; 250 mL slim cans; small batches | page |
 | GS1 US, How to Get UPC Barcodes | $30 GTIN (left-out costs) | page |
 | T-ROC Global, brand ambassador staffing cost | $20–25 an hour for sampling staff (left-out costs) | page |
@@ -536,4 +541,4 @@ Primary sources only. All rechecked on December 7, 2026 unless noted.
 | NY Department of State, forming an LLC | $200 filing; $50 certificate (left-out costs) | page |
 | Ar0und survey | 2.47 vs 1.67; 65% | October 31 to November 2, 2026 |
 
-Blogs, illustrative industry models and news stories retelling another source's number were all removed on December 7, 2026. One other company's price stays as a stand-in, by the team's choice: Micropackers' published co-packing price, because our slim-can co-packer publishes none.
+Blogs, illustrative industry models, news stories retelling another source's number, and other companies' prices used as stand-ins were all removed on December 7, 2026.

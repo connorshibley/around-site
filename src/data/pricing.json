@@ -1,6 +1,6 @@
 {
   "_about": "Every price, pricing rule, cost and projection on the site, in cents. Edit here and rebuild; the Shop, Cart, For bars, Map, Rewards, Pricing Strategy and pricing back-end pages all read from this file. unitCostCents must equal the sum of variableCosts (a test checks it).",
-  "unitCostCents": 151,
+  "unitCostCents": 101,
   "targetMarginPercent": 48,
   "skus": {
     "4pack": {
@@ -93,11 +93,6 @@
       "source": "labelPrice"
     },
     {
-      "item": "Co-packing (a factory fills and seals our cans), with water and CO₂",
-      "cents": 50,
-      "source": "micropackers"
-    },
-    {
       "item": "4-pack carrier",
       "cents": 5,
       "source": "paktech"
@@ -123,7 +118,7 @@
   ],
   "projections": {
     "year1Cans": 76200,
-    "fixedCostsCents": 5543900,
+    "fixedCostsCents": 5348900,
     "launchPromotionCents": 5000000,
     "fixedCostItems": [
       {
@@ -142,18 +137,13 @@
         "source": "insureon"
       },
       {
-        "item": "Co-packer setup (3 drinks at $500)",
-        "cents": 150000,
-        "source": "micropackers"
-      },
-      {
         "item": "Trademark application (1 class)",
         "cents": 35000,
         "source": "uspto"
       },
       {
         "item": "90-day bar trial samples (900 cans at our unit cost)",
-        "cents": 135900,
+        "cents": 90900,
         "source": null,
         "basis": "a-fixed"
       },
@@ -296,10 +286,6 @@
     "zeviaMargin": {
       "label": "Zevia, fourth quarter and full year 2025 results (SEC Exhibit 99.1, Feb 25, 2026): \"Gross profit margin was 48.0%\" ($77.4 million gross profit on $161.3 million net sales)",
       "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926005599/ex_888235.htm"
-    },
-    "micropackers": {
-      "label": "Micropackers: \"$500 setup per SKU and $0.50 per can\", covering labor, water and carbon dioxide; standard-width cans, slim cans \"coming online soon\"",
-      "url": "https://micropackers.com"
     }
   }
 }

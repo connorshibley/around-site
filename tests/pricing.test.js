@@ -102,23 +102,23 @@ describe('the cost and break-even model', () => {
   });
   it('works out contribution per can for each channel', () => {
     const rows = Object.fromEntries(channelRows(pricing).map((r) => [r.key, r]));
-    // Bars: $3.00 a can, less $1.51 cost and a 3% commission.
-    expect(Math.round(rows.bars.contributionCents)).toBe(140);
+    // Bars: $3.00 a can, less $1.01 cost and a 3% commission.
+    expect(Math.round(rows.bars.contributionCents)).toBe(190);
     // Online: a free-shipping $45.99 12-pack, less shipping, box, card fee, 5% rewards and commission.
     expect(Math.round(rows.online.channelCostsCents)).toBe(194);
-    expect(Math.round(rows.online.contributionCents)).toBe(27);
+    expect(Math.round(rows.online.contributionCents)).toBe(77);
     // Grocery: the store keeps 28.21% of the $15.99 shelf price, then the distributor 13.5% of what the store pays.
     expect(Math.round(rows.grocery.revenueCents)).toBe(248);
-    expect(Math.round(rows.grocery.contributionCents)).toBe(90);
+    expect(Math.round(rows.grocery.contributionCents)).toBe(140);
   });
   it('finds the break-even point, profit and margin of safety from the average the page prints', () => {
     const be = breakEven(pricing);
-    expect(be.avgContributionCents).toBe(97);
-    // $55,439 ÷ $0.97 = 57,153.6, so 57,154 cans; 76,200 × $0.97 − $55,439 = $18,475.
-    expect(be.units).toBe(57154);
-    expect(be.cases).toBe(4763);
-    expect(Math.round(be.profitCents / 100)).toBe(18475);
-    expect(Math.round(be.safetyPercent)).toBe(25);
+    expect(be.avgContributionCents).toBe(147);
+    // $53,489 ÷ $1.47 = 36,387.1, so 36,388 cans; 76,200 × $1.47 − $53,489 = $58,525.
+    expect(be.units).toBe(36388);
+    expect(be.cases).toBe(3033);
+    expect(Math.round(be.profitCents / 100)).toBe(58525);
+    expect(Math.round(be.safetyPercent)).toBe(52);
   });
   it('online earns less per can than grocery (Where to Buy says so)', () => {
     const rows = Object.fromEntries(channelRows(pricing).map((r) => [r.key, r]));
@@ -150,8 +150,8 @@ describe('breakEvenLines', () => {
     expect(profitAt(l.units)).toBeGreaterThanOrEqual(0);
     expect(profitAt(l.units - 1)).toBeLessThan(0);
   });
-  it('shows the forecast result the page prints ($18,475 profit)', () => {
-    expect(Math.round(profitAt(l.forecast) / 100)).toBe(18475);
+  it('shows the forecast result the page prints ($58,525 profit)', () => {
+    expect(Math.round(profitAt(l.forecast) / 100)).toBe(58525);
     expect(l.profitCents).toBe(profitAt(l.forecast));
   });
   it("earns each channel's paid-per-can, weighted by share (about $3.08)", () => {
