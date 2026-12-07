@@ -1,6 +1,6 @@
 {
   "_about": "Every price, pricing rule, cost and projection on the site, in cents. Edit here and rebuild; the Shop, Cart, For bars, Map, Rewards, Pricing Strategy and pricing back-end pages all read from this file. unitCostCents must equal the sum of variableCosts (a test checks it).",
-  "unitCostCents": 146,
+  "unitCostCents": 101,
   "targetMarginPercent": 60,
   "skus": {
     "4pack": {
@@ -68,10 +68,14 @@
   "bartenderRoyaltyPercent": 3,
   "variableCosts": [
     {
-      "item": "Ingredients (sugar, orange concentrate, botanical flavor)",
-      "cents": 21,
+      "item": "Ingredients",
+      "cents": 16,
       "source": null,
-      "basis": "a-ingredients"
+      "basis": "a-ingredients",
+      "sources": [
+        "usdaSugar",
+        "naturesFlavorsOJ"
+      ]
     },
     {
       "item": "Can body (250 ml slim can)",
@@ -80,7 +84,7 @@
     },
     {
       "item": "Can end (lid)",
-      "cents": 6,
+      "cents": 9,
       "source": "tricorbraunEnd"
     },
     {
@@ -89,24 +93,32 @@
       "source": "labelPrice"
     },
     {
-      "item": "Co-packing, with water and CO₂",
-      "cents": 50,
-      "source": "micropackers"
-    },
-    {
       "item": "4-pack carrier",
       "cents": 5,
       "source": "paktech"
     },
     {
-      "item": "Freight to warehouse",
+      "item": "Pallet freight to New York City",
       "cents": 18,
-      "source": null
+      "source": null,
+      "basis": "a-pallet",
+      "sources": [
+        "warpDelivery"
+      ]
+    },
+    {
+      "item": "Warehouse (receive, one month's storage, ship out)",
+      "cents": 7,
+      "source": null,
+      "basis": "a-pallet",
+      "sources": [
+        "warpStorage"
+      ]
     }
   ],
   "projections": {
     "year1Cans": 76200,
-    "fixedCostsCents": 8026100,
+    "fixedCostsCents": 5348900,
     "launchPromotionCents": 5000000,
     "fixedCostItems": [
       {
@@ -125,34 +137,20 @@
         "source": "insureon"
       },
       {
-        "item": "Co-packer setup (3 drinks at $500)",
-        "cents": 150000,
-        "source": "micropackers"
-      },
-      {
-        "item": "Trademark application",
+        "item": "Trademark application (1 class)",
         "cents": 35000,
-        "source": null
+        "source": "uspto"
       },
       {
-        "item": "Bartender recipe fees (3 at $2,500)",
-        "cents": 750000,
-        "source": null
+        "item": "90-day bar trial samples (900 cans at our unit cost)",
+        "cents": 90900,
+        "source": null,
+        "basis": "a-fixed"
       },
       {
-        "item": "90-day bar trial samples and tastings",
-        "cents": 900000,
-        "source": null
-      },
-      {
-        "item": "Website build and product photography",
-        "cents": 500000,
-        "source": null
-      },
-      {
-        "item": "Warehouse storage ($500 a month)",
-        "cents": 600000,
-        "source": null
+        "item": "Product photos (30 at $39, plus $149 studio fee)",
+        "cents": 131900,
+        "source": "soona"
       }
     ],
     "forecast": {
@@ -190,8 +188,8 @@
       "url": "https://www.tricorbraun.com/8-4-oz-silver-aluminum-slim-brite-can-200-diameter-ball.html"
     },
     "tricorbraunEnd": {
-      "label": "TricorBraun, 202 aluminum can end: $0.06 each (a 202 lid, used as a stand-in for the 200 lid)",
-      "url": "https://www.tricorbraun.com/202-diameter-silver-aluminum-can-end-6-864-case.html"
+      "label": "TricorBraun, 200 aluminum can end by Ball: $470 for a case of 5,175, $0.09 each",
+      "url": "https://www.tricorbraun.com/200-diameter-silver-aluminum-can-end-5-175-case-ball.html"
     },
     "labelPrice": {
       "label": "4OVER4, Roll Beverage Labels: a 4 x 6 in. waterproof White BOPP label, 25,000 for $4,212.19 after a $250 promotional discount, $4,462.19 without it, about $0.18 each (Dec 7, 2026)",
@@ -245,10 +243,6 @@
       "label": "Insureon: food and beverage businesses pay an average of $563 a year for general liability insurance",
       "url": "https://www.insureon.com/food-business-insurance/cost"
     },
-    "micropackers": {
-      "label": "Micropackers: \"$500 setup per SKU and $0.50 per can\", covering labor, water and carbon dioxide; standard-width cans, slim cans \"coming online soon\"",
-      "url": "https://micropackers.com"
-    },
     "usdaSugar": {
       "label": "USDA ERS, Sugar and Sweeteners Outlook SSS-M-459 (Nov 17, 2026): refined beet sugar 60 to 63 cents a pound",
       "url": "https://ers.usda.gov/media/30375/sss-m-459.pdf"
@@ -272,6 +266,22 @@
     "niqYear": {
       "label": "NIQ, 2025 Beverage Alcohol Year in Review (Jan 15, 2026): non-alcohol beer, wine and spirits passed $1 billion in sales",
       "url": "https://nielseniq.com/global/en/insights/analysis/2026/2025-beverage-alcohol-year-in-review/"
+    },
+    "uspto": {
+      "label": "USPTO fee schedule (last revised November 1, 2026): base application, per class, $350",
+      "url": "https://www.uspto.gov/sites/default/files/documents/USPTO-fee-schedule_current.pdf"
+    },
+    "soona": {
+      "label": "soona pricing: \"$39 per photo\" and a \"$149 studio fee (per booking)\"",
+      "url": "https://soona.co/pricing"
+    },
+    "warpDelivery": {
+      "label": "Warp: a single 500 lb pallet from Edison NJ to Manhattan, $161.09 all-inclusive (checked July 23, 2026)",
+      "url": "https://www.wearewarp.com/pallet-delivery/new-york"
+    },
+    "warpStorage": {
+      "label": "Warp pallet storage, rates effective November 2026: receiving $31.00, storage $23.00 a month, outbound $10.50, per pallet",
+      "url": "https://www.wearewarp.com/pallet-storage"
     }
   }
 }

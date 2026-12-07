@@ -100,7 +100,7 @@ export function ruleRows(pricing, skus = pricing.skus) {
     ['Trial pack', fill(`World Tour starter pack: {{starter}} for ${skus.starter.cans} cans, two of each drink. One per customer, ships free.`, p)],
     ['Bar volume discount', fill('{{barDiscountPercent}} off orders of {{barDiscountMinCases}} or more cases: {{barCase-off}} per case.', p)],
     ['Rewards', fill('{{pointsPerDollar}} per $1. {{rewardPoints}} points take {{rewardOff}} off, which is {{rewardsBack}} back. {{welcomePoints}} points for joining. One reward per order.', p)],
-    ['Bartender royalty', fill('{{royalty}} of every can of their drink, in every channel, plus a recipe fee.', p)],
+    ['Bartender royalty', fill('{{royalty}} of every can of their drink, in every channel.', p)],
   ];
 }
 

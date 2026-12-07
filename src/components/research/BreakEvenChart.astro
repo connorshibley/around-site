@@ -44,7 +44,7 @@ const desc = `Revenue rises ${money(Math.round(l.revenuePerCanCents))} a can fro
           ))}
           {[0, 25000, 50000, 75000, 100000].map((t) => <text x={x(t)} y={H - B + 20} text-anchor={t === 0 ? 'start' : t === X_MAX ? 'end' : 'middle'}>{t === 0 ? '0' : `${t / 1000}k`}</text>)}
           <text x={(L + W - R) / 2} y={H - 6} text-anchor="middle">Cans sold in Year 1</text>
-          <text x={x(X_MAX)} y={y(l.fixedCents) + f + 6} text-anchor="end">Fixed costs {money(l.fixedCents, { whole: true })}</text>
+          <text x={x(X_MAX)} y={y(l.fixedCents) - 6} text-anchor="end">Fixed costs {money(l.fixedCents, { whole: true })}</text>
           <text x={fx - 6} y={y(0) - 8} text-anchor="end">Forecast {n(l.forecast)}</text>
         </g>
         <line x1={fx} x2={fx} y1={y(0)} y2={bot} stroke="#b9a99b" stroke-opacity="0.5" stroke-dasharray="2 4" />
