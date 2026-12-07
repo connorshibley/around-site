@@ -114,7 +114,7 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
       <section class="rs__section">
         <h2 class="rs-h2">Price</h2>
         <table class="rs-table rs-table--stack">
-          <thead><tr><th scope="col">Product</th><th scope="col">Channel</th><th scope="col">Who pays it</th><th scope="col">Price</th></tr></thead>
+          <thead><tr><th scope="col">Product</th><th scope="col">Channel</th><th scope="col">Who pays it</th><th scope="col">Price</th><th scope="col">We receive per can</th></tr></thead>
           <tbody>
             {productRows.map((r) => (
               <tr>
@@ -122,6 +122,7 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
                 <td data-label="Channel">{r.channel}</td>
                 <td data-label="Who pays it">{r.channel.startsWith('Grocery') ? 'A shopper, at the store (our suggested shelf price)' : r.channel.startsWith('Bar') ? 'The bar, direct to us' : 'A shopper, on our site'}</td>
                 <td data-label="Price"><a href={ours[r.key]}>{money(r.cents)}</a></td>
+                <td data-label="We receive per can">{money(Math.round(r.paid))}</td>
               </tr>
             ))}
           </tbody>
