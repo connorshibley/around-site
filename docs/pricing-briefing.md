@@ -389,7 +389,7 @@ All rechecked on December 6, 2026 unless noted.
 | Uline S-4125 box | $1.16 | page |
 | Stripe pricing | 2.9% + 30¢ | page |
 | Shopify pricing | $29 a month | page |
-| GS1 US get-started guide | $30 GTIN | page |
+| GS1 US, How to Get UPC Barcodes | $30 GTIN | page |
 | Insureon, food business insurance cost | $563 a year | page |
 | Supermarket News, Village Super Market | 28.21% | December 4, 2026 |
 | Modern Retail, Athletic Brewing | 50-50 split at launch | January 17, 2023 |

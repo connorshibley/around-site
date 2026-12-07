@@ -58,6 +58,8 @@ lines = [
     ('3. Change a blue input (say, the 4-pack price) and every result downstream updates: margins, contribution, break-even, profit.', BLACK),
     ('4. Checks compares each result with the number shown on the live website. Every row should say TRUE.', BLACK),
     ('', BLACK),
+    ('Click any source code (S1, S2 ...) on any sheet to open that source. The full links are on the Sources sheet. Total Wine sometimes blocks automated link checkers, but opens normally in a browser.', BLACK),
+    ('', BLACK),
     ('Colour key', BOLD),
     ('Blue text = an input typed in (a source figure or our own decision). Black text = a formula. Green text = a formula that just pulls a value from another sheet. Yellow fill = a headline result.', BLACK),
     ('', BLACK),
@@ -90,7 +92,7 @@ SOURCES = [
     ('S7', 'Uline, 12 x 12 x 12 in. box (S-4125)', '$1.16 per box at every quantity tier', 'product page', CHECKED, URL['ulineBox']),
     ('S8', 'Stripe pricing', '2.9% + 30¢ per successful domestic card transaction', 'pricing page', CHECKED, URL['stripe']),
     ('S9', 'Shopify pricing', 'Basic plan $29 a month, billed yearly', 'pricing page', CHECKED, URL['shopify']),
-    ('S10', 'GS1 US, get-started guide', 'One GTIN (barcode) $30, no annual renewal fee', 'guide page', CHECKED, URL['gs1']),
+    ('S10', 'GS1 US, How to Get UPC Barcodes', 'One GTIN (barcode) $30, no annual renewal fee', 'guide page', CHECKED, URL['gs1']),
     ('S11', 'Insureon, food business insurance cost', 'Average $563 a year ($47 a month) for general liability', 'cost page', CHECKED, URL['insureon']),
     ('S12', 'Eightx, Co-Manufacturing Cost and MOQs', 'Simple shelf-stable setup fee "near $2,000"; conversion about $0.20-$0.60 a unit', 'Jun 9, 2026', CHECKED, URL['eightxSetup']),
     ('S13', 'Eightx, Retail Distribution Economics (illustrative model)', 'Distributor margin 13%, set to UNFI\'s reported 13.2% gross profit rate; about 18% trade spend', 'Jun 9, 2026', CHECKED, URL['eightxDistribution']),
@@ -449,6 +451,17 @@ for label, f, site, fmt, dp in CHECKS:
     ck[f'B{r}'].number_format = fmt; ck[f'C{r}'].number_format = fmt
     r += 1
 put(ck, r + 1, ['All checks match?', f'=AND(D5:D{r-1})'], fonts={1: BOLD, 2: BOLD}); ck[f'B{r+1}'].fill = KEYFILL
+
+# Every source code (S1, S2 ...) anywhere in the workbook opens its source.
+import re
+LINK = {sid: url for sid, *_, url in SOURCES if url.startswith('http')}
+for ws in wb.worksheets:
+    for row in ws.iter_rows():
+        for c in row:
+            m = re.match(r'(S\d+)\b', c.value) if isinstance(c.value, str) else None
+            if m and m.group(1) in LINK:
+                c.hyperlink = LINK[m.group(1)]
+                c.font = Font(name=F, color='0563C1', underline='single')
 
 # sheet order
 order = ['Read me', 'Inputs', 'Unit cost', 'Fixed costs', 'Prices & margins', 'Grocery waterfall', 'Contribution', 'Break-even', 'Competitors', 'Demand evidence', 'Checks', 'Sources']
