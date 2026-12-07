@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import Pager from '../components/research/Pager.astro';
 import pricing from '../data/pricing.json';
 import { fill, breakEven } from '../lib/pricing.js';
+import { at } from '../lib/links.js';
 import '../styles/inner.css';
 import '../styles/research.css';
 
@@ -44,8 +45,8 @@ const cans = (n) => n.toLocaleString('en-US');
         <p class="rs-p">All five elements are covered. Personal selling (the bartender program) and sales promotion (trial incentives) lead, supported by advertising, direct marketing and public relations.</p>
         <ul class="rs-list">
           <li><strong>Advertising:</strong> targeted digital ads and creator content on <a href={r('social-media-strategy')}>Instagram (@ar0und_na) and TikTok</a> that show the pour and the country story. Not the lead channel; it amplifies bartender and customer content. Consistent visual identity (brick, cream, dark canvas, Fraunces and Montserrat type).</li>
-          <li><strong>Personal selling:</strong> the core priority. Partner bartenders get training, a pour story and a <a href={`${base}/bars`}>{f('{{royalty}}')} royalty</a>. The Unit 2 journey map and the <a href={md}>Unit 3 Bartender Lift (+0.80)</a> show this is the highest-influence moment. A 90-day trial program runs with partner restaurants.</li>
-          <li><strong>Sales promotion:</strong> the <a href={`${base}/shop`}>World Tour starter pack</a> (one per customer, ships free) for low-risk trial; <a href={`${base}/shop`}>free shipping at {f('{{freeShipping}}')}</a>; <a href={`${base}/bars`}>{f('{{barDiscountPercent}}')} off bar orders of {f('{{barDiscountMinCases}}')} or more cases</a>; the <a href={`${base}/rewards`}>rewards program ({f('{{pointsPerDollar}}')} per $1, {f('{{rewardOff}}')} off per {f('{{rewardPoints}}')} points)</a>; and a <a href={r('consumer-decision-process')}>receipt code for a case discount after an on-premise order</a> (a journey-map idea).</li>
+          <li><strong>Personal selling:</strong> the core priority. Partner bartenders get training, a pour story and a <a href={at(`${base}/bars`, f('{{royalty}} royalty on every can'))}>{f('{{royalty}}')} royalty</a>. The Unit 2 journey map and the <a href={at(md, 'Bartender Lift of +0.80')}>Unit 3 Bartender Lift (+0.80)</a> show this is the highest-influence moment. A 90-day trial program runs with partner restaurants.</li>
+          <li><strong>Sales promotion:</strong> the <a href={`${base}/shop#starter-title`}>World Tour starter pack</a> (one per customer, ships free) for low-risk trial; <a href={at(`${base}/shop`, f('Free shipping on orders of {{freeShipping}} or more'))}>free shipping at {f('{{freeShipping}}')}</a>; <a href={at(`${base}/bars#case-pricing`, f('On orders of {{barDiscountMinCases}} or more cases'))}>{f('{{barDiscountPercent}}')} off bar orders of {f('{{barDiscountMinCases}}')} or more cases</a>; the <a href={at(`${base}/rewards`, '1 point for every $1 you spend')}>rewards program ({f('{{pointsPerDollar}}')} per $1, {f('{{rewardOff}}')} off per {f('{{rewardPoints}}')} points)</a>; and a <a href={r('consumer-decision-process')}>receipt code for a case discount after an on-premise order</a> (a journey-map idea).</li>
           <li><strong>Direct marketing:</strong> email and the site's rewards club (demo) for repeat buyers; personalized "try next" suggestions on the drink pages; <a href={r('digital-customer-experience')}>QR codes on packaging linking to serving tips</a> (planned, not yet built).</li>
           <li><strong>Public relations:</strong> bartender partnership stories and cultural-responsibility transparency (<a href={r('ethics-and-social-responsibility')}>Ethics page</a>). Credit and royalty details on the can and the site. No invented press or awards.</li>
         </ul>
@@ -80,12 +81,12 @@ const cans = (n) => n.toLocaleString('en-US');
           <li>Repeat-purchase rate (online and grocery) and rewards redemptions</li>
           <li>New partner bars signed, and reorder rate after the trial</li>
         </ul>
-        <p class="rs-p">Evaluation: compare actual trial and reorder numbers against the <a href={`${r('pricing-strategy')}#assumptions`}>Year 1 forecast ({cans(pricing.projections.year1Cans)} cans)</a> and the <a href={`${r('pricing-strategy')}#break-even`}>break-even point ({cans(be.units)} cans)</a>. A survey or simple in-bar feedback can track whether the authenticity message is landing.</p>
+        <p class="rs-p">Evaluation: compare actual trial and reorder numbers against the <a href={`${r('pricing-strategy')}#a-projections`}>Year 1 forecast ({cans(pricing.projections.year1Cans)} cans)</a> and the <a href={`${r('pricing-strategy')}#break-even-point`}>break-even point ({cans(be.units)} cans)</a>. A survey or simple in-bar feedback can track whether the authenticity message is landing.</p>
       </section>
 
       <section class="rs__section">
         <h2 class="rs-h2">Strategic consideration</h2>
-        <p class="rs-p">The mix works together because every element supports the same insight: Moderating Explorers want a proper drink and are most likely to try it when a trusted bartender recommends it. Personal selling creates the trial; sales promotion and direct marketing make the next purchase easy; advertising and PR amplify the authentic story without inventing claims. This ties to <a href={`${base}/product`}>Product</a> (0.0% ABV global ready-to-drink cocktails), <a href={r('pricing-strategy')}>Price</a> (a competitive <a href={`${base}/shop`}><span data-price="4pack">{f('{{4pack}}')}</span> 4-pack</a>, a <a href={`${base}/bars`}><span data-price="barCase">{f('{{barCase}}')}</span> bar case</a>) and <a href={`${base}/where-to-buy`}>Place</a> (bars first, then grocery and the online store).</p>
+        <p class="rs-p">The mix works together because every element supports the same insight: Moderating Explorers want a proper drink and are most likely to try it when a trusted bartender recommends it. Personal selling creates the trial; sales promotion and direct marketing make the next purchase easy; advertising and PR amplify the authentic story without inventing claims. This ties to <a href={`${base}/product`}>Product</a> (0.0% ABV global ready-to-drink cocktails), <a href={r('pricing-strategy')}>Price</a> (a competitive <a href={at(`${base}/shop`, f('{{4pack}}'))}><span data-price="4pack">{f('{{4pack}}')}</span> 4-pack</a>, a <a href={at(`${base}/bars#case-pricing`, f('{{barCase}}'))}><span data-price="barCase">{f('{{barCase}}')}</span> bar case</a>) and <a href={`${base}/where-to-buy`}>Place</a> (bars first, then grocery and the online store).</p>
       </section>
       <Pager slug="campaign" />
     </article>

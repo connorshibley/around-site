@@ -208,3 +208,8 @@ body { min-height: 100vh; }
   .bar__links { display: none; }
   .bar__menu { display: block; }
 }
+
+/* Number links land on the exact figure: below the sticky bar, highlighted. */
+:target { scroll-margin-top: calc(var(--ar-bar-h) + var(--sc-5)); }
+li:target, tr:target { background: color-mix(in oklab, var(--sc-accent) 22%, transparent); }
+::target-text { background: var(--sc-accent); color: var(--sc-accent-ink); }

@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import Pager from '../components/research/Pager.astro';
 import pricing from '../data/pricing.json';
+import { at } from '../lib/links.js';
 import '../styles/inner.css';
 import '../styles/research.css';
 
@@ -54,15 +55,15 @@ const barShare = pricing.channels.bars.sharePercent;
           <li>Lyre's and Ritual recreate spirits; Ar0und is a finished ready-to-drink cocktail.</li>
           <li>Seedlip is a botanical spirit that still requires mixing; Ar0und needs no preparation.</li>
           <li>BERO is non-alcoholic beer; Ar0und is classic cocktails from different cultures.</li>
-          <li>Core differentiator: strictly 0.0% ABV (<a href={r('competitive-strategy')}>Lyre's is 0.5%</a>, the federal line for "non-alcoholic") plus recipes developed with bartenders from each drink's country of origin.</li>
+          <li>Core differentiator: strictly 0.0% ABV (<a href={at(r('competitive-strategy'), "Lyre's is 0.5% ABV")}>Lyre's is 0.5%</a>, the federal line for "non-alcoholic") plus recipes developed with bartenders from each drink's country of origin.</li>
         </ul>
         <p class="rs-p">Positioning for the <a href={r('target-market-decision')}>Moderating Explorer</a> (21–34, drinks once a week or less, still goes out): authentic global canned cocktails that deliver a proper drink experience without alcohol.</p>
       </section>
 
       <section class="rs__section">
         <h2 class="rs-h2">Product development and product life cycle</h2>
-        <p class="rs-p">Development approach: one-on-one collaboration with bartenders from the drink's home country. Partners are paid for the recipe, credited on the can, and receive a <a href={`${base}/bars`}>{pricing.bartenderRoyaltyPercent}% royalty</a>. This supports cultural responsibility (<a href={r('ethics-and-social-responsibility')}>Unit 1 Ethics page</a>) and cannot be easily copied.</p>
-        <p class="rs-p">Life-cycle stage: introduction. Year 1 focus is building trial in bars and restaurants (<a href={`${r('pricing-strategy')}#assumptions`}>expected {barShare}% of cans</a>) while the online store supports repeat purchase. Future extensions (new countries, seasonal drops) remain open but are not claimed as current products.</p>
+        <p class="rs-p">Development approach: one-on-one collaboration with bartenders from the drink's home country. Partners are paid for the recipe, credited on the can, and receive a <a href={at(`${base}/bars`, `${pricing.bartenderRoyaltyPercent}% royalty on every can`)}>{pricing.bartenderRoyaltyPercent}% royalty</a>. This supports cultural responsibility (<a href={r('ethics-and-social-responsibility')}>Unit 1 Ethics page</a>) and cannot be easily copied.</p>
+        <p class="rs-p">Life-cycle stage: introduction. Year 1 focus is building trial in bars and restaurants (<a href={`${r('pricing-strategy')}#a-projections`}>expected {barShare}% of cans</a>) while the online store supports repeat purchase. Future extensions (new countries, seasonal drops) remain open but are not claimed as current products.</p>
       </section>
 
       <section class="rs__section">

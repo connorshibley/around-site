@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import Pager from '../../components/research/Pager.astro';
 import pricing from '../../data/pricing.json';
 import { money, channelRows, breakEven } from '../../lib/pricing.js';
+import { at } from '../../lib/links.js';
 import '../../styles/inner.css';
 import '../../styles/research.css';
 
@@ -18,9 +19,24 @@ const margin = pricing.targetMarginPercent;
 const floorPerCan = Math.round(unit / (1 - margin / 100));
 const perCan4 = skus['4pack'].cents / skus['4pack'].cans;
 const groceryKeep = 1 - pricing.channels.grocery.retailerMarginPercent / 100;
+// Where each of our own figures is shown, so a click lands on and highlights it.
+const shop = `${base}/shop`;
+const ours = {
+  '4pack': at(shop, money(skus['4pack'].cents)),
+  '8pack': at(shop, money(skus['8pack'].cents)),
+  '12pack': at(shop, money(skus['12pack'].cents)),
+  starter: at(`${shop}#starter-title`, money(skus.starter.cents)),
+  barCase: at(`${base}/bars#case-pricing`, money(skus.barCase.cents)),
+  grocerySingle: at(`${base}/map#store-prices`, `${money(skus.grocerySingle.cents)} for a single can`),
+  grocery4pack: at(`${base}/map#store-prices`, `${money(skus.grocery4pack.cents)} for a 4-pack`),
+  royalty: at(`${base}/bars`, `${pricing.bartenderRoyaltyPercent}% royalty on every can`),
+  barDiscount: at(`${base}/bars#case-pricing`, `On orders of ${pricing.barVolumeDiscount.minCases} or more cases`),
+  points: at(`${base}/rewards`, `1 point for every $1 you spend`),
+};
+const md = `${base}/research/marketing-decisions-and-measurement`;
 
 // What Ar0und is paid per can for each product (grocery: shelf price less the store's margin).
-const priceHref = (key, channel) => (key === 'barCase' ? `${base}/bars` : channel.startsWith('Grocery') ? S.villageMargin.url : `${base}/shop`);
+const priceHref = (key, channel) => (channel.startsWith('Grocery') ? S.villageMargin.url : ours[key]);
 const productRows = ['4pack', 'starter', '8pack', '12pack', 'barCase', 'grocerySingle', 'grocery4pack'].map((key) => {
   const s = skus[key];
   const paid = (s.cents * (s.channel.startsWith('Grocery') ? groceryKeep : 1)) / s.cans;
@@ -34,7 +50,7 @@ const competitors = [
   { brand: 'Ghia Le Spritz', cents: 1699, oz: 8.4, src: S.ghia },
   { brand: "Lyre's Amalfi Spritz", cents: 1599, oz: 8.45, src: S.lyres },
   { brand: 'Mingle', cents: 1399, oz: 12, src: S.mingle },
-  { brand: 'Ar0und', cents: skus['4pack'].cents, oz: 8.45, src: { url: `${base}/shop` } },
+  { brand: 'Ar0und', cents: skus['4pack'].cents, oz: 8.45, src: { url: ours['4pack'] } },
 ];
 const sourceList = Object.values(S);
 // What the Year 1 forecast means each week, per channel (a reality check, not the method).
@@ -64,7 +80,7 @@ const perStoreWeek = Math.round(chanCans('grocery') / 52 / fc.exampleStores);
               <tr>
                 <td data-label="Product">{r.name}</td>
                 <td data-label="Channel">{r.channel}</td>
-                <td data-label="Price"><a href={r.key === 'barCase' ? `${base}/bars` : r.channel.startsWith('Grocery') ? `${base}/map` : `${base}/shop`}>{money(r.cents)}</a></td>
+                <td data-label="Price"><a href={ours[r.key]}>{money(r.cents)}</a></td>
               </tr>
             ))}
           </tbody>
@@ -75,7 +91,7 @@ const perStoreWeek = Math.round(chanCans('grocery') / 52 / fc.exampleStores);
       <section class="rs__section">
         <h2 class="rs-h2">Pricing objectives</h2>
         <ul class="rs-list">
-          <li><strong>Volume objective (market share):</strong> win share in bars first. Bars are <a href="#assumptions">47% of Year 1 cans</a> (projection).</li>
+          <li><strong>Volume objective (market share):</strong> win share in bars first. Bars are <a href="#a-projections">47% of Year 1 cans</a> (projection).</li>
           <li><strong>Competition objective (value pricing):</strong> compete on the authentic recipe, not on being cheapest.</li>
           <li><strong>Covering costs:</strong> every channel's price stays above its cost (see <a href="#contribution">contribution</a>).</li>
         </ul>
@@ -84,17 +100,17 @@ const perStoreWeek = Math.round(chanCans('grocery') / 52 / fc.exampleStores);
       <section class="rs__section">
         <h2 class="rs-h2">Pricing strategy</h2>
         <p class="rs-p"><strong>Competitive pricing strategy.</strong> We match <a href={S.lyres.url}>Lyre's at {money(1599)}</a> a 4-pack and differentiate on authenticity. We rule out skimming (pricing above <a href={S.ghia.url}>Ghia's {money(1699)}</a>) and penetration (pricing near <a href={S.mingle.url}>Mingle's {money(1399)}</a>).</p>
-        <p class="rs-p"><strong>Checked with the margin method.</strong> With a <a href="#assumptions">{margin}% target margin</a>, price = cost ÷ (1 − target margin) = <a href="#costs">{money(unit)}</a> ÷ {(1 - margin / 100).toFixed(2)} = {money(floorPerCan)} a can, or {money(floorPerCan * 4)} a 4-pack. Our {money(skus['4pack'].cents)} is above that floor, a {pct(((perCan4 - unit) / perCan4) * 100)} margin.</p>
+        <p class="rs-p"><strong>Checked with the margin method.</strong> With a <a href="#a-target-margin">{margin}% target margin</a>, price = cost ÷ (1 − target margin) = <a href="#unit-cost">{money(unit)}</a> ÷ {(1 - margin / 100).toFixed(2)} = {money(floorPerCan)} a can, or {money(floorPerCan * 4)} a 4-pack. Our {money(skus['4pack'].cents)} is above that floor, a {pct(((perCan4 - unit) / perCan4) * 100)} margin.</p>
       </section>
 
       <section class="rs__section">
         <h2 class="rs-h2">Pricing tactics</h2>
         <ul class="rs-list">
-          <li><strong>Psychological (charm) pricing:</strong> prices end in .99, like <a href={`${base}/shop`}>{money(skus['4pack'].cents)}</a>.</li>
-          <li><strong>Product-line pricing:</strong> the <a href={`${base}/shop`}>4-, 8- and 12-packs</a> are all {money(Math.round(perCan4))} a can.</li>
-          <li><strong>Promotional pricing:</strong> <a href={`${base}/shop`}>free shipping from {money(pricing.freeShippingFromCents, { whole: true })}</a> to grow order size, and the <a href={`${base}/shop`}>World Tour trial pack at {money(skus.starter.cents)}</a>, one per customer.</li>
-          <li><strong>Quantity discount:</strong> <a href={`${base}/bars`}>{pricing.barVolumeDiscount.percentOff}% off {pricing.barVolumeDiscount.minCases}+ bar cases</a>, offered to every bar alike so it is not price discrimination under the Robinson–Patman Act.</li>
-          <li><strong>Loyalty:</strong> <a href={`${base}/rewards`}>{pricing.rewards.rewardPoints} points take {money(pricing.rewards.rewardCents, { whole: true })} off</a>, about 5% back.</li>
+          <li><strong>Psychological (charm) pricing:</strong> prices end in .99, like <a href={ours['4pack']}>{money(skus['4pack'].cents)}</a>.</li>
+          <li><strong>Product-line pricing:</strong> the <a href={at(shop, 'Take four, eight or twelve')}>4-, 8- and 12-packs</a> are all {money(Math.round(perCan4))} a can.</li>
+          <li><strong>Promotional pricing:</strong> <a href={at(shop, `Free shipping on orders of ${money(pricing.freeShippingFromCents, { whole: true })} or more`)}>free shipping from {money(pricing.freeShippingFromCents, { whole: true })}</a> to grow order size, and the <a href={ours.starter}>World Tour trial pack at {money(skus.starter.cents)}</a>, one per customer.</li>
+          <li><strong>Quantity discount:</strong> <a href={ours.barDiscount}>{pricing.barVolumeDiscount.percentOff}% off {pricing.barVolumeDiscount.minCases}+ bar cases</a>, offered to every bar alike so it is not price discrimination under the Robinson–Patman Act.</li>
+          <li><strong>Loyalty:</strong> <a href={at(`${base}/rewards`, `${pricing.rewards.rewardPoints} points takes ${money(pricing.rewards.rewardCents)} off`)}>{pricing.rewards.rewardPoints} points take {money(pricing.rewards.rewardCents, { whole: true })} off</a>, about 5% back.</li>
         </ul>
       </section>
 
@@ -105,13 +121,13 @@ const perStoreWeek = Math.round(chanCans('grocery') / 52 / fc.exampleStores);
           <thead><tr><th scope="col">Item</th><th scope="col">Cost per can</th><th scope="col">Source</th></tr></thead>
           <tbody>
             {pricing.variableCosts.map((c) => (
-              <tr>
+              <tr id={c.source ? undefined : `cost-${c.item.split(' ')[0].toLowerCase()}`}>
                 <td data-label="Item">{c.item}</td>
-                <td data-label="Cost per can">{c.source ? <a href={S[c.source].url}>{money(c.cents)}</a> : <a href="#assumptions">{money(c.cents)}</a>}</td>
-                <td data-label="Source">{c.source ? <a href={S[c.source].url}>{S[c.source].label}</a> : <a href="#assumptions">Our estimate, no public source found</a>}</td>
+                <td data-label="Cost per can">{c.source ? <a href={S[c.source].url}>{money(c.cents)}</a> : <a href="#a-estimates">{money(c.cents)}</a>}</td>
+                <td data-label="Source">{c.source ? <a href={S[c.source].url}>{S[c.source].label}</a> : <a href="#a-estimates">Our estimate, no public source found</a>}</td>
               </tr>
             ))}
-            <tr><th scope="row">Unit cost</th><td data-label="Cost per can"><strong>{money(unit)}</strong></td><td data-label="Source">Sum of the lines above</td></tr>
+            <tr id="unit-cost"><th scope="row">Unit cost</th><td data-label="Cost per can"><strong>{money(unit)}</strong></td><td data-label="Source">Sum of the lines above</td></tr>
           </tbody>
         </table>
         <h3 class="rs-h3">Fixed costs, Year 1</h3>
@@ -121,11 +137,11 @@ const perStoreWeek = Math.round(chanCans('grocery') / 52 / fc.exampleStores);
             {pricing.projections.fixedCostItems.map((c) => (
               <tr>
                 <td data-label="Item">{c.item}</td>
-                <td data-label="Year 1">{c.source ? <a href={S[c.source].url}>{money(c.cents, { whole: true })}</a> : <a href="#assumptions">{money(c.cents, { whole: true })}</a>}</td>
-                <td data-label="Source">{c.source ? <a href={S[c.source].url}>{S[c.source].label}</a> : <a href="#assumptions">Our estimate</a>}</td>
+                <td data-label="Year 1">{c.source ? <a href={S[c.source].url}>{money(c.cents, { whole: true })}</a> : <a href="#a-fixed">{money(c.cents, { whole: true })}</a>}</td>
+                <td data-label="Source">{c.source ? <a href={S[c.source].url}>{S[c.source].label}</a> : <a href="#a-fixed">Our estimate</a>}</td>
               </tr>
             ))}
-            <tr><th scope="row">Total fixed costs</th><td data-label="Year 1"><strong>{money(pricing.projections.fixedCostsCents, { whole: true })}</strong></td><td data-label="Source">Sum of the lines above</td></tr>
+            <tr id="fixed-total"><th scope="row">Total fixed costs</th><td data-label="Year 1"><strong>{money(pricing.projections.fixedCostsCents, { whole: true })}</strong></td><td data-label="Source">Sum of the lines above</td></tr>
           </tbody>
         </table>
       </section>
@@ -140,7 +156,7 @@ const perStoreWeek = Math.round(chanCans('grocery') / 52 / fc.exampleStores);
               <tr>
                 <td data-label="Product">{r.name}, {r.channel.startsWith('Grocery') ? 'grocery' : r.channel.toLowerCase()}</td>
                 <td data-label="Ar0und is paid per can"><a href={priceHref(r.key, r.channel)}>{money(Math.round(r.paid))}</a></td>
-                <td data-label="Unit cost"><a href="#costs">{money(unit)}</a></td>
+                <td data-label="Unit cost"><a href="#unit-cost">{money(unit)}</a></td>
                 <td data-label="Markup"><a href="#markup-formula">{pct(r.markup, 0)}</a></td>
                 <td data-label="Gross margin"><a href="#markup-formula">{pct(r.gm)}</a></td>
               </tr>
@@ -151,36 +167,36 @@ const perStoreWeek = Math.round(chanCans('grocery') / 52 / fc.exampleStores);
 
       <section class="rs__section" id="contribution">
         <h2 class="rs-h2">Contribution by channel</h2>
-        <p class="rs-p" id="contribution-formula">Contribution = what Ar0und is paid − unit cost − channel costs − the <a href={`${base}/bars`}>{pricing.bartenderRoyaltyPercent}% bartender royalty</a>.</p>
-        <table class="rs-table rs-table--stack">
+        <p class="rs-p" id="contribution-formula">Contribution = what Ar0und is paid − unit cost − channel costs − the <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% bartender royalty</a>.</p>
+        <table class="rs-table rs-table--stack" id="contribution-table">
           <thead><tr><th scope="col">Channel</th><th scope="col">Share of Year 1 cans</th><th scope="col">Paid per can</th><th scope="col">Unit cost</th><th scope="col">Channel costs</th><th scope="col">Royalty</th><th scope="col">Contribution per can</th></tr></thead>
           <tbody>
             {channels.map((c) => (
-              <tr>
+              <tr id={`contribution-${c.sku}`}>
                 <td data-label="Channel">{c.name}</td>
-                <td data-label="Share of Year 1 cans"><a href="#assumptions">{c.sharePercent}%</a></td>
+                <td data-label="Share of Year 1 cans"><a href={c.sku === 'barCase' ? '#a-projections' : '#a-split'}>{c.sharePercent}%</a></td>
                 <td data-label="Paid per can"><a href={priceHref(c.sku, skus[c.sku].channel)}>{money(Math.round(c.revenueCents))}</a></td>
-                <td data-label="Unit cost"><a href="#costs">{money(c.unitCostCents)}</a></td>
+                <td data-label="Unit cost"><a href="#unit-cost">{money(c.unitCostCents)}</a></td>
                 <td data-label="Channel costs"><a href="#channel-costs">{money(Math.round(c.channelCostsCents))}</a></td>
-                <td data-label="Royalty"><a href={`${base}/bars`}>{money(Math.round(c.royaltyCents))}</a></td>
+                <td data-label="Royalty"><a href={ours.royalty}>{money(Math.round(c.royaltyCents))}</a></td>
                 <td data-label="Contribution per can"><a href="#contribution-formula"><strong>{money(Math.round(c.contributionCents))}</strong></a></td>
               </tr>
             ))}
           </tbody>
         </table>
-        <p class="rs-p" id="channel-costs">Online is a free-shipping {money(skus[online.sku].cents)} 12-pack: <a href={S.boylanShipping.url}>{money(online.shippingCents)} FedEx Ground</a>, a <a href={S.ulineBox.url}>{money(online.boxCents)} box</a>, the <a href={S.stripe.url}>{online.cardPercent}% + {online.cardFixedCents}¢ card fee</a>, and 5% <a href={`${base}/rewards`}>rewards</a>. Grocery is a {money(skus.grocery4pack.cents)} 4-pack less the <a href={S.villageMargin.url}>store's {pct(pricing.channels.grocery.retailerMarginPercent, 2)}</a>. Bars pay the full <a href={`${base}/bars`}>{money(skus.barCase.cents)} case</a>.</p>
+        <p class="rs-p" id="channel-costs">Online is a free-shipping {money(skus[online.sku].cents)} 12-pack: <a href={S.boylanShipping.url}>{money(online.shippingCents)} FedEx Ground</a>, a <a href={S.ulineBox.url}>{money(online.boxCents)} box</a>, the <a href={S.stripe.url}>{online.cardPercent}% + {online.cardFixedCents}¢ card fee</a>, and 5% <a href={ours.points}>rewards</a>. Grocery is a {money(skus.grocery4pack.cents)} 4-pack less the <a href={S.villageMargin.url}>store's {pct(pricing.channels.grocery.retailerMarginPercent, 2)}</a>. Bars pay the full <a href={ours.barCase}>{money(skus.barCase.cents)} case</a>.</p>
       </section>
 
       <section class="rs__section" id="break-even">
         <h2 class="rs-h2">Break-even analysis</h2>
         <table class="rs-table rs-table--keyed">
           <tbody>
-            <tr><th scope="row">Average contribution</th><td><a href="#contribution">{avgRounded}</a> a can, each channel's contribution weighted by its share (<a href="#contribution">table above</a>)</td></tr>
-            <tr><th scope="row">Break-even point</th><td><a href="#assumptions">{money(pricing.projections.fixedCostsCents, { whole: true })}</a> fixed costs ÷ {avgRounded} = <strong>{be.units.toLocaleString('en-US')} cans</strong> ({be.cases.toLocaleString('en-US')} cases of 12)</td></tr>
-            <tr><th scope="row">Year 1 forecast</th><td><a href="#assumptions">{pricing.projections.year1Cans.toLocaleString('en-US')} cans</a> (projection)</td></tr>
-            <tr><th scope="row">Year 1 profit</th><td><a href="#assumptions">{pricing.projections.year1Cans.toLocaleString('en-US')}</a> × <a href="#contribution">{avgRounded}</a> − <a href="#assumptions">{money(pricing.projections.fixedCostsCents, { whole: true })}</a> = <strong>{money(Math.round(be.profitCents / 100) * 100, { whole: true })}</strong></td></tr>
-            <tr><th scope="row">Margin of safety</th><td>({pricing.projections.year1Cans.toLocaleString('en-US')} − {be.units.toLocaleString('en-US')}) ÷ {pricing.projections.year1Cans.toLocaleString('en-US')} = <strong>{pct(be.safetyPercent, 0)}</strong>: sales can fall that far below forecast before Ar0und loses money</td></tr>
-            <tr><th scope="row">Cost–volume–profit</th><td>Past break-even, every extra can adds <a href="#contribution">{avgRounded}</a> to profit</td></tr>
+            <tr id="avg-contribution"><th scope="row">Average contribution</th><td><a href="#contribution-table">{avgRounded}</a> a can, each channel's contribution weighted by its share (<a href="#contribution-table">table above</a>)</td></tr>
+            <tr id="break-even-point"><th scope="row">Break-even point</th><td><a href="#fixed-total">{money(pricing.projections.fixedCostsCents, { whole: true })}</a> fixed costs ÷ {avgRounded} = <strong>{be.units.toLocaleString('en-US')} cans</strong> ({be.cases.toLocaleString('en-US')} cases of 12)</td></tr>
+            <tr id="forecast"><th scope="row">Year 1 forecast</th><td><a href="#a-projections">{pricing.projections.year1Cans.toLocaleString('en-US')} cans</a> (projection)</td></tr>
+            <tr id="profit"><th scope="row">Year 1 profit</th><td><a href="#a-projections">{pricing.projections.year1Cans.toLocaleString('en-US')}</a> × <a href="#avg-contribution">{avgRounded}</a> − <a href="#fixed-total">{money(pricing.projections.fixedCostsCents, { whole: true })}</a> = <strong>{money(Math.round(be.profitCents / 100) * 100, { whole: true })}</strong></td></tr>
+            <tr id="safety"><th scope="row">Margin of safety</th><td>({pricing.projections.year1Cans.toLocaleString('en-US')} − {be.units.toLocaleString('en-US')}) ÷ {pricing.projections.year1Cans.toLocaleString('en-US')} = <strong>{pct(be.safetyPercent, 0)}</strong>: sales can fall that far below forecast before Ar0und loses money</td></tr>
+            <tr><th scope="row">Cost–volume–profit</th><td>Past break-even, every extra can adds <a href="#avg-contribution">{avgRounded}</a> to profit</td></tr>
           </tbody>
         </table>
       </section>
@@ -210,33 +226,33 @@ const perStoreWeek = Math.round(chanCans('grocery') / 52 / fc.exampleStores);
           <li><strong>Price elasticity:</strong> buyers have many substitutes (NA beer, seltzer, other canned mocktails), so demand is likely elastic. That is why we price at the market instead of above it.</li>
           <li><strong>Price sensitivity:</strong> <a href={S.newConsumer.url}>45% of US consumers say a non-alcoholic drink should cost less</a> than an alcoholic one, and <a href={S.newConsumer.url}>23% would pay the same</a>. People who drink alcohol, our target, are less price-sensitive: their demand for non-alcoholic canned cocktails was <a href={S.veylinx.url}>71% higher than non-drinkers' at $20 a four-pack</a>, above our {money(skus['4pack'].cents)}.</li>
           <li><strong>The market is growing:</strong> non-alcoholic beer, wine and spirits <a href={S.niqBillion.url}>passed $1 billion in US store sales in 2025</a>, and ready-to-drink NA cocktails <a href={S.niqRtd.url}>grew 123% and are 64% of NA spirits sales</a>.</li>
-          <li><strong>Survey of buyer intentions:</strong> likelihood to order averaged <a href={`${base}/research/marketing-decisions-and-measurement`}>2.47 out of 5 when a bartender recommends it, versus 1.67 on a store shelf</a>, and <a href={`${base}/research/marketing-decisions-and-measurement`}>61.9% of respondents go to a bar at least 1 to 3 times a month</a>.</li>
-          <li><strong>Sales forecast:</strong> <a href="#assumptions">{yearCans.toLocaleString('en-US')} cans in Year 1</a>, set by a jury of executive opinion: our team's combined estimate. Chapter 14 notes this is quick and cheap but only as good as the judgment behind it, and trend analysis is not possible without sales history. As a reality check, it means about {perBarWeek} cans a week in each of {fc.exampleBars} bars, {ordersWeek} online orders a week, and {perStoreWeek} cans a week in each of {fc.exampleStores} stores.</li>
-          <li><strong>Test market:</strong> the <a href={`${base}/bars`}>90-day bar trial</a> measures real orders at our price before a wider launch, and its results will replace the forecast.</li>
+          <li><strong>Survey of buyer intentions:</strong> likelihood to order averaged <a href={at(md, '2.47 out of 5 when a bartender recommends it')}>2.47 out of 5 when a bartender recommends it, versus 1.67 on a store shelf</a>, and <a href={at(md, '61.9% of our responders')}>61.9% of respondents go to a bar at least 1 to 3 times a month</a>.</li>
+          <li><strong>Sales forecast:</strong> <a href="#a-projections">{yearCans.toLocaleString('en-US')} cans in Year 1</a>, set by a jury of executive opinion: our team's combined estimate. Chapter 14 notes this is quick and cheap but only as good as the judgment behind it, and trend analysis is not possible without sales history. As a reality check, it means about {perBarWeek} cans a week in each of {fc.exampleBars} bars, {ordersWeek} online orders a week, and {perStoreWeek} cans a week in each of {fc.exampleStores} stores.</li>
+          <li><strong>Test market:</strong> the <a href={at(`${base}/bars#trial`, 'Start with a 90-day trial')}>90-day bar trial</a> measures real orders at our price before a wider launch, and its results will replace the forecast.</li>
         </ul>
       </section>
 
       <section class="rs__section">
         <h2 class="rs-h2">Perceived value</h2>
-        <p class="rs-p">Buyers read price as a sign of quality. At {money(Math.round(perCan4))} a can, Ar0und sits inside the range competitors set, from <a href={S.mingle.url}>{money(350)}</a> to <a href={S.ghia.url}>{money(425)}</a>, so it does not look cheap. The value is the recipe: each drink is credited to a bartender from its country, who earns a <a href={`${base}/bars`}>{pricing.bartenderRoyaltyPercent}% royalty</a> on every can (<a href={`${base}/research/ethics-and-social-responsibility`}>how we work with partners</a>).</p>
+        <p class="rs-p">Buyers read price as a sign of quality. At {money(Math.round(perCan4))} a can, Ar0und sits inside the range competitors set, from <a href={S.mingle.url}>{money(350)}</a> to <a href={S.ghia.url}>{money(425)}</a>, so it does not look cheap. The value is the recipe: each drink is credited to a bartender from its country, who earns a <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% royalty</a> on every can (<a href={`${base}/research/ethics-and-social-responsibility`}>how we work with partners</a>).</p>
       </section>
 
       <section class="rs__section">
         <h2 class="rs-h2">Strategic consideration</h2>
-        <p class="rs-p">We give customers a fair price for an authentic drink, match the brand we compete with most closely, and stay under the premium leader. Every channel earns a positive contribution, and the plan clears break-even in Year 1 with a <a href="#break-even">{pct(be.safetyPercent, 0)} margin of safety</a>.</p>
+        <p class="rs-p">We give customers a fair price for an authentic drink, match the brand we compete with most closely, and stay under the premium leader. Every channel earns a positive contribution, and the plan clears break-even in Year 1 with a <a href="#safety">{pct(be.safetyPercent, 0)} margin of safety</a>.</p>
       </section>
 
       <section class="rs__section" id="assumptions">
         <h2 class="rs-h2">Projections and assumptions</h2>
         <ul class="rs-list">
-          <li><strong>Target margin (ours):</strong> {margin}%, the gross margin we set as our goal. It is used only to check the price floor in the margin method.</li>
-          <li><strong>Projections (ours):</strong> {pricing.projections.year1Cans.toLocaleString('en-US')} cans in Year 1 and {pricing.channels.bars.sharePercent}% of them to bars. Leading with bars comes from our <a href={`${base}/research/target-market-decision`}>target market decision</a>. The {fc.exampleBars} bars and {fc.exampleStores} stores in the forecast check are illustrative.</li>
-          <li><strong>Fixed costs:</strong> {money(pricing.projections.fixedCostsCents, { whole: true })} in Year 1. Lines with a source use published prices; the {money(pricing.projections.launchPromotionCents, { whole: true })} launch promotion, recipe fees, trial samples, website, storage and trademark are our estimates, and the contingency is what remains of the budget.</li>
-          <li><strong>Channel split:</strong> the rest is split 50/50 online and grocery, as <a href={S.athleticSplit.url}>Athletic Brewing's revenue was at launch</a>. For comparison, bars are only <a href={S.athleticOnPremise.url}>about 10% of Athletic's sales</a> today, so 47% is ambitious.</li>
-          <li><strong>Grocery margin:</strong> the store keeps <a href={S.villageMargin.url}>{pct(pricing.channels.grocery.retailerMarginPercent, 2)}</a>, the gross margin of Village Super Market, which runs stores in New York City. We sell to stores directly, without a distributor.</li>
-          <li><strong>Online:</strong> modelled as one free-shipping 12-pack order, with rewards counted as if every online customer redeems them.</li>
-          <li><strong>Bars:</strong> contribution uses the full case price; the <a href={`${base}/bars`}>{pricing.barVolumeDiscount.percentOff}% discount</a> on large orders would lower it.</li>
-          <li><strong>Costs without a public source:</strong> the <a href="#costs">{money(5)} label</a> and <a href="#costs">{money(35)} freight</a> are our estimates. The can lid price is for a 202 lid, the nearest size listed. Liquid and co-packing come from an illustrative industry model, not a quote.</li>
+          <li id="a-target-margin"><strong>Target margin (ours):</strong> {margin}%, the gross margin we set as our goal. It is used only to check the price floor in the margin method.</li>
+          <li id="a-projections"><strong>Projections (ours):</strong> {pricing.projections.year1Cans.toLocaleString('en-US')} cans in Year 1 and {pricing.channels.bars.sharePercent}% of them to bars. Leading with bars comes from our <a href={`${base}/research/target-market-decision`}>target market decision</a>. The {fc.exampleBars} bars and {fc.exampleStores} stores in the forecast check are illustrative.</li>
+          <li id="a-fixed"><strong>Fixed costs:</strong> {money(pricing.projections.fixedCostsCents, { whole: true })} in Year 1. Lines with a source use published prices; the {money(pricing.projections.launchPromotionCents, { whole: true })} launch promotion, recipe fees, trial samples, website, storage and trademark are our estimates, and the contingency is what remains of the budget.</li>
+          <li id="a-split"><strong>Channel split:</strong> the rest is split 50/50 online and grocery, as <a href={S.athleticSplit.url}>Athletic Brewing's revenue was at launch</a>. For comparison, bars are only <a href={S.athleticOnPremise.url}>about 10% of Athletic's sales</a> today, so 47% is ambitious.</li>
+          <li id="a-grocery"><strong>Grocery margin:</strong> the store keeps <a href={S.villageMargin.url}>{pct(pricing.channels.grocery.retailerMarginPercent, 2)}</a>, the gross margin of Village Super Market, which runs stores in New York City. We sell to stores directly, without a distributor.</li>
+          <li id="a-online"><strong>Online:</strong> modelled as one free-shipping 12-pack order, with rewards counted as if every online customer redeems them.</li>
+          <li id="a-bars"><strong>Bars:</strong> contribution uses the full case price; the <a href={ours.barDiscount}>{pricing.barVolumeDiscount.percentOff}% discount</a> on large orders would lower it.</li>
+          <li id="a-estimates"><strong>Costs without a public source:</strong> the <a href="#cost-label">{money(5)} label</a> and <a href="#cost-freight">{money(35)} freight</a> are our estimates. The can lid price is for a 202 lid, the nearest size listed. Liquid and co-packing come from an illustrative industry model, not a quote.</li>
         </ul>
       </section>
 
