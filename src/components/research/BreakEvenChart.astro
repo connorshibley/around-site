@@ -12,8 +12,8 @@ const loss = profitWhole < 0;
 const profit = money(Math.abs(profitWhole), { whole: true });
 const gapText = loss ? `−${profit} loss` : `+${profit} profit`;
 const sizes = [
-  { key: 'wide', W: 640, H: 360, L: 62, R: 12, T: 12, B: 46, f: 14, profitText: gapText },
-  { key: 'narrow', W: 360, H: 300, L: 50, R: 10, T: 10, B: 44, f: 14, profitText: loss ? `−${profit}` : `+${profit}` },
+  { key: 'wide', W: 640, H: 360, L: 62, R: 12, T: 12, B: 46, f: 14, profitText: gapText, beText: `Break-even: ${n(l.units)} cans` },
+  { key: 'narrow', W: 360, H: 300, L: 50, R: 10, T: 10, B: 44, f: 14, profitText: loss ? `−${profit}` : `+${profit}`, beText: `Break-even ${n(l.units)}` },
 ].map((s) => {
   const x = (c) => s.L + (c / X_MAX) * (s.W - s.L - s.R);
   const y = (c) => s.T + (1 - c / Y_MAX) * (s.H - s.T - s.B);
@@ -28,7 +28,7 @@ const desc = `Revenue rises ${money(Math.round(l.revenuePerCanCents))} a can fro
     <li><span class="rs-chart__key rs-chart__key--line rs-chart__key--ink" aria-hidden="true"></span>Total cost</li>
     <li><span class="rs-chart__key rs-chart__key--dash" aria-hidden="true"></span>Fixed costs</li>
   </ul>
-  {sizes.map(({ key, W, H, L, R, B, f, x, y, profitText }) => {
+  {sizes.map(({ key, W, H, L, R, B, f, x, y, profitText, beText }) => {
     const bx = x(l.units), by = y(rev(l.units)), fx = x(l.forecast);
     const top = y(rev(l.forecast)), bot = y(cost(l.forecast));
     return (
@@ -48,13 +48,14 @@ const desc = `Revenue rises ${money(Math.round(l.revenuePerCanCents))} a can fro
           <text x={fx - 6} y={y(0) - 8} text-anchor="end">Forecast {n(l.forecast)}</text>
         </g>
         <line x1={fx} x2={fx} y1={y(0)} y2={bot} stroke="#b9a99b" stroke-opacity="0.5" stroke-dasharray="2 4" />
+        <line x1={bx} x2={bx} y1={y(0)} y2={by} stroke="#f4ede0" stroke-opacity="0.6" stroke-dasharray="4 4" />
         <line x1={x(0)} x2={x(X_MAX)} y1={y(l.fixedCents)} y2={y(l.fixedCents)} stroke="#b9a99b" stroke-width="2" stroke-dasharray="6 5" />
         <line x1={x(0)} x2={x(X_MAX)} y1={y(cost(0))} y2={y(cost(X_MAX))} stroke="#f4ede0" stroke-width="2" />
         <line x1={x(0)} x2={x(X_MAX)} y1={y(0)} y2={y(rev(X_MAX))} stroke="#d9673f" stroke-width="2" />
         <line x1={fx} x2={fx} y1={bot} y2={top} stroke="#d9673f" stroke-width="4"><title>{loss ? 'Loss' : 'Profit'} at the forecast: {profit}</title></line>
         <circle cx={bx} cy={by} r="5" fill="#f4ede0" stroke="#211713" stroke-width="2"><title>Break-even: {n(l.units)} cans</title></circle>
         <g font-size={f} fill="#f4ede0">
-          <text x={bx - 10} y={by - 12} text-anchor="end">Break-even {n(l.units)}</text>
+          <text x={bx - 10} y={by - 12} text-anchor="end">{beText}</text>
           {/* A loss sits just left of break-even, so its label goes below the lines, clear of the break-even label. */}
           <text x={fx - 8} y={loss ? top + 4 * f + 4 : top - 8} text-anchor="end">{profitText}</text>
         </g>
