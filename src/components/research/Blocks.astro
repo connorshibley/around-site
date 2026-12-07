@@ -4,6 +4,8 @@
 // <br> and <a>, written by the one-off conversion script.
 const { blocks } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Site-internal links in the data start with "/"; add the deploy base path.
+const html = (s) => s.replaceAll('href="/', `href="${base}/`);
 const figStyle = (b) => {
   if (b.narrow) return `max-width:${Math.round(Math.max((b.shown || b.w) * 1.25, 220))}px`;
   if (b.h > b.w * 1.15) return `max-width:min(100%, ${Math.min(b.w, 520)}px)`;
@@ -14,9 +16,9 @@ const figStyle = (b) => {
   <>
     {b.t === 'h2' && <h2 class="rs-h2">{b.text}</h2>}
     {b.t === 'h3' && <h3 class="rs-h3">{b.text}</h3>}
-    {b.t === 'p' && <p class:list={['rs-p', { 'rs-p--center': b.center, 'rs-p--emoji': b.emoji }]} set:html={b.html} />}
-    {b.t === 'ul' && <ul class="rs-list">{b.items.map((i) => <li set:html={i} />)}</ul>}
-    {b.t === 'ol' && <ol class="rs-list">{b.items.map((i) => <li set:html={i} />)}</ol>}
+    {b.t === 'p' && <p class:list={['rs-p', { 'rs-p--center': b.center, 'rs-p--emoji': b.emoji }]} set:html={html(b.html)} />}
+    {b.t === 'ul' && <ul class="rs-list">{b.items.map((i) => <li set:html={html(i)} />)}</ul>}
+    {b.t === 'ol' && <ol class="rs-list">{b.items.map((i) => <li set:html={html(i)} />)}</ol>}
     {b.t === 'img' && (
       <figure class:list={['rs-fig', { 'rs-fig--narrow': b.narrow }]} style={figStyle(b)}>
         {b.href ? (
@@ -64,7 +66,7 @@ const figStyle = (b) => {
       <table class="rs-table rs-table--stack">
         <thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
         <tbody>
-          {b.rows.map((r) => <tr>{r.map((c, i) => <td data-label={b.head[i]} set:html={c} />)}</tr>)}
+          {b.rows.map((r) => <tr>{r.map((c, i) => <td data-label={b.head[i]} set:html={html(c)} />)}</tr>)}
         </tbody>
       </table>
     )}
