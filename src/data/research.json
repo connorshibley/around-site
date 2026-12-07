@@ -216,7 +216,7 @@
         "blocks": [
          {
           "t": "p",
-          "html": "<em><strong>Weakness to Exploit:</strong></em> Not many companies own true alcohol free drinks or authentic global drinks. Lyre's is 0.5% ABV, not alcohol free, Ritual is American classics only."
+          "html": "<em><strong>Weakness to Exploit:</strong></em> Not many companies own true alcohol free drinks or authentic global drinks. Lyre's is under 0.5% ABV, not alcohol free, and Ritual copies mainstream Western spirits."
          }
         ]
        }
@@ -325,7 +325,7 @@
         "Build Ar0ound's flagship around globally inspired canned RTD cocktails."
        ],
        [
-        "Lyre's, the most awarded brand in the group, is 0.5% ABV (not truly alcohol free).",
+        "Lyre's, the most awarded brand in the group, is under 0.5% ABV (not truly alcohol free).",
         "Moderation AND fully-abstinent buyers are underserved by \"non-alcoholic\" claims.",
         "Formulate &amp; market Ar0und as strictly 0.0% ABV"
        ],
@@ -2134,7 +2134,7 @@
          },
          {
           "t": "p",
-          "html": "Adults 21-34 who drink once a week or less, still go out with friends to bars and restaurants, and live in or near an active bar/restaurant scene. We launch first in states where a 0.0% canned cocktail is easy to sell and stock: 39 states had no statewide policy on selling NA drinks to minors <a href=\"https://www.kunc.org/npr-news/2024-07-09/id-please-should-kids-be-able-to-buy-nonalcoholic-beer-wine-and-mocktails\">(NPR, 2024)</a>."
+          "html": "Adults 21-34 who drink once a week or less, still go out with friends to bars and restaurants, and live in or near an active bar/restaurant scene. We launch first in states where a 0.0% canned cocktail is easy to sell and stock. Rules vary: 39 states had no statewide policy on selling NA drinks to minors <a href=\"https://www.kunc.org/npr-news/2024-07-09/id-please-should-kids-be-able-to-buy-nonalcoholic-beer-wine-and-mocktails\">(NPR, 2024)</a>."
          }
         ]
        },
@@ -2194,7 +2194,7 @@
       "blocks": [
        {
         "t": "p",
-        "html": "About 64.4 million Americans are aged 21-34 <a href=\"https://www.census.gov/data/tables/time-series/demo/popest/2020s-national-detail.html\">(U.S. Census Bureau, July 2024 estimates)</a>. Nationally, the drinking rate hit a record low of 54% <a href=\"https://www.michiganpublic.org/2025-08-13/percentage-of-americans-who-say-they-drink-alcohol-hits-record-low-gallup-says\">(Gallup, 2025)</a>."
+        "html": "About 64.4 million Americans are aged 21-34 <a href=\"https://www.census.gov/data/tables/time-series/demo/popest/2020s-national-detail.html\">(U.S. Census Bureau, Vintage 2024 estimates for July 2024)</a>. Nationally, the drinking rate hit a record low of 54% <a href=\"https://www.michiganpublic.org/2025-08-13/percentage-of-americans-who-say-they-drink-alcohol-hits-record-low-gallup-says\">(Gallup, 2025)</a>."
        }
       ]
      }
@@ -2408,7 +2408,7 @@
      },
      {
       "t": "p",
-      "html": "State laws differ. <a href=\"https://www.dailyintakeblog.com/2026/03/ttb-releases-low-and-no-alcohol-beverage-guidance/\">Under federal rules</a>, drinks under 0.5% ABV are not alcoholic beverages and can be labeled \"non-alcoholic\" or \"alcohol free,\" so many NA drinks contain trace alcohol. Ar0und is a true 0.0%. There is no national rule on who can buy NA drinks: 39 states had no statewide policy on selling them to minors <a href=\"https://www.kunc.org/npr-news/2024-07-09/id-please-should-kids-be-able-to-buy-nonalcoholic-beer-wine-and-mocktails\">(NPR, 2024)</a>. Michigan sells NA beer only to people 18 and older but requires no license for NA wine and spirits under 0.5% <a href=\"https://www.michigan.gov/lara/bureau-list/lcc/faq/nonalcoholic-beverage-products\">(Michigan Liquor Control Commission)</a>. In New York, <a href=\"https://legislation.nysenate.gov/pdf/bills/2025/S3836\">bill S3836</a> would let licensed liquor stores sell NA versions of alcoholic drinks. For Ar0und, that means checking the rules in each launch state, selling 21+ only, and leaning on bars and grocery stores before liquor stores in New York."
+      "html": "State laws differ. <a href=\"https://www.dailyintakeblog.com/2026/03/ttb-releases-low-and-no-alcohol-beverage-guidance/\">Under federal rules</a>, drinks under 0.5% ABV are not alcoholic beverages and can be labeled \"non-alcoholic\" or \"alcohol free,\" so many NA drinks contain trace alcohol. Ar0und is a true 0.0%. There is no national rule on who can buy NA drinks: 39 states had no statewide policy on selling them to minors <a href=\"https://www.kunc.org/npr-news/2024-07-09/id-please-should-kids-be-able-to-buy-nonalcoholic-beer-wine-and-mocktails\">(NPR, 2024)</a>. Michigan sells cereal-based NA beer only to people 18 and older but requires no license for NA wine and spirits under 0.5% <a href=\"https://www.michigan.gov/lara/bureau-list/lcc/faq/nonalcoholic-beverage-products\">(Michigan Liquor Control Commission)</a>. In New York, <a href=\"https://legislation.nysenate.gov/pdf/bills/2025/S3836\">bill S3836</a> would let licensed liquor stores sell NA versions of alcoholic drinks. For Ar0und, that means checking the rules in each launch state, selling 21+ only, and leaning on bars and grocery stores before liquor stores in New York."
      },
      {
       "t": "p",
@@ -2457,7 +2457,7 @@
          },
          {
           "t": "p",
-          "html": "<strong>2. Reach: </strong>our target goes out often enough to meet a bartender ."
+          "html": "<strong>2. Reach: </strong>our target goes out often enough to meet a bartender."
          },
          {
           "t": "p",

@@ -32,7 +32,7 @@ Contribution subtracts every variable cost. Bars are 47 percent of our cans. I s
 
 ## 8. Break-even analysis (3:15–3:55)
 
-Weighted by share, the average is $1.46 a can. $88,500 divided by $1.46 is 60,750 cans, or 5,063 cases. Our forecast is 76,200 cans, set by jury of executive opinion, our team's combined estimate, because we have no sales history for trend analysis. As a check, that's about 28 cans a week in each of 25 bars, 32 online orders a week, and 26 cans a week in each of 15 stores. That gives a $22,508 profit and a 20 percent margin of safety, and every can past break-even adds $1.46.
+Weighted by share, the average is $1.46 a can. $88,500 divided by $1.46 is 60,617 cans, or 5,052 cases. Our forecast is 76,200 cans, set by jury of executive opinion, our team's combined estimate, because we have no sales history for trend analysis. As a check, that's about 28 cans a week in each of 25 bars, 32 online orders a week, and 26 cans a week in each of 15 stores. That gives a $22,752 profit and a 20 percent margin of safety, and every can past break-even adds $1.46.
 
 ## 9. Competitive pricing (3:55–4:10)
 
@@ -40,7 +40,7 @@ Since can sizes differ, I compared per can and per ounce: we match Lyre's at $4.
 
 ## 10. Consumer demand (4:10–4:40)
 
-With many substitutes, demand is likely elastic, so we price at the market. A New Consumer survey found 45 percent think non-alcoholic drinks should cost less, and 23 percent would pay the same. But a Veylinx study found drinkers, our target, showed 71 percent higher demand at $20 a 4-pack, above our price. Our own survey had likelihood to order at 2.47 out of 5 with a bartender versus 1.67 on a shelf. The 90-day bar trial is our test market, and its results will replace the forecast.
+With many substitutes, demand is likely elastic, so we price at the market. A New Consumer survey found 45 percent think non-alcoholic drinks should cost less, and 23 percent would pay the same. But a Veylinx study found people trying to drink less, our target, showed 71 percent higher demand than the general population at $20 a 4-pack, above our price. Our own survey had likelihood to order at 2.47 out of 5 with a bartender versus 1.67 on a shelf. The 90-day bar trial is our test market, and its results will replace the forecast.
 
 ## 11. Perceived value (4:40–4:50)
 

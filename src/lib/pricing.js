@@ -139,7 +139,8 @@ export function channelRows(pricing, skus = pricing.skus) {
 // weighted by each channel's share of Year 1 cans.
 export function breakEven(pricing, skus = pricing.skus) {
   const { fixedCostsCents, year1Cans } = pricing.projections;
-  const avgContributionCents = channelRows(pricing, skus).reduce((s, r) => s + (r.sharePercent / 100) * r.contributionCents, 0);
+  // Rounded to the cent the page prints, so its formulas check out on a calculator.
+  const avgContributionCents = Math.round(channelRows(pricing, skus).reduce((s, r) => s + (r.sharePercent / 100) * r.contributionCents, 0));
   const units = Math.ceil(fixedCostsCents / avgContributionCents);
   return {
     avgContributionCents,

@@ -101,12 +101,13 @@ describe('the cost and break-even model', () => {
     expect(Math.round(rows.grocery.revenueCents)).toBe(287);
     expect(Math.round(rows.grocery.contributionCents)).toBe(144);
   });
-  it('finds the break-even point, profit and margin of safety', () => {
+  it('finds the break-even point, profit and margin of safety from the average the page prints', () => {
     const be = breakEven(pricing);
-    expect(Math.round(be.avgContributionCents)).toBe(146);
-    expect(be.units).toBe(60750);
-    expect(be.cases).toBe(5063);
-    expect(Math.round(be.profitCents / 100)).toBe(22508);
+    expect(be.avgContributionCents).toBe(146);
+    // $88,500 ÷ $1.46 = 60,616.4, so 60,617 cans; 76,200 × $1.46 − $88,500 = $22,752.
+    expect(be.units).toBe(60617);
+    expect(be.cases).toBe(5052);
+    expect(Math.round(be.profitCents / 100)).toBe(22752);
     expect(Math.round(be.safetyPercent)).toBe(20);
   });
 });
