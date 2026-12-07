@@ -1,51 +1,97 @@
-# Pricing Strategy: presentation script (about 5 minutes)
+# Pricing Strategy: presentation script (about 6½–7 minutes)
 
-Each part matches a section of the Pricing Strategy page. The presenter guide (`pricing-presenter-guide.html`) puts a screenshot of each section next to its lines.
+Each part follows a section of the Pricing Strategy page, in order. Times assume a calm pace of about 150 words a minute (1,030 spoken words); at a brisker 160 it runs about 6½ minutes. Lines in *[brackets]* are stage directions, not spoken. Every figure here matches the live page and was rechecked on December 6, 2026; the companion guide says where each one comes from.
 
-## 1. Price (0:00–0:25)
+## 1. Price (0:00–0:37)
 
-I'm covering our pricing. Every can is the standard 250 milliliter size. Online, the 4-, 8- and 12-packs are $15.99, $31.99 and $47.99, all $4.00 a can, and the World Tour starter pack is $21.99. Bars buy a case of 12 for $36. For grocery we suggest $4.99 a can and $15.99 a 4-pack, the same as our site.
+*[Page open at the top: the price table.]*
 
-## 2. Pricing objectives (0:25–0:45)
+I'm covering pricing: what we charge, why, and whether it makes money.
 
-Our Chapter 13 objectives: volume, winning share in bars. The 47 percent bar share comes from our Unit 3 decision to launch bar-first. Competition, through value pricing on an authentic recipe. And covering costs in every channel, which I'll prove with contribution.
+Every Ar0und can is the standard 250 milliliter size. Online, you can buy a 4-pack for $15.99, an 8-pack for $31.99 or a 12-pack for $47.99. Those all work out to $4.00 a can. There's also the World Tour starter pack, two of each drink, for $21.99.
 
-## 3. Pricing strategy (0:45–1:15)
+Bars buy a case of 12 for $36, so $3.00 a can. And for grocery stores, we suggest $4.99 for a single can and $15.99 for a 4-pack, the same as our own site.
 
-To set the price, I looked up our closest competitors' shelf prices: Lyre's Amalfi Spritz is $15.99 at Total Wine, Ghia Le Spritz $16.99 at Target, and Mingle $13.99 at H-E-B. Pricing above Ghia would be skimming, and near Mingle would be penetration, so we chose competitive pricing and matched Lyre's. Then I checked it with the margin method. At a 65 percent target margin, $1.34 divided by 0.35 is a $3.83 floor. Our $4.00 clears it at a 66.5 percent margin.
+## 2. Pricing objectives (0:37–1:08)
 
-## 4. Pricing tactics (1:15–1:35)
+We set three objectives from Chapter 13.
 
-Charm pricing ending in .99. Product-line pricing, so every pack is $4.00 a can. Promotional pricing: free shipping from $40 and a one-per-customer starter pack. A 5 percent discount on 10 or more bar cases, the same for every bar to stay within the Robinson–Patman Act. And loyalty: 1 point per dollar, with 100 points taking $5 off, about 5 percent back.
+The first is volume: win share in bars first. We project 47 percent of our Year 1 cans go to bars. That number is our own projection, and leading with bars comes from our Unit 3 target market decision.
 
-## 5. Cost structure (1:35–2:15)
+The second is competition: value pricing. We charge what the market charges, and we win on the authentic recipe.
 
-I built the $1.34 unit cost line by line. The can body is 28 cents, TricorBraun's pallet price for a Ball slim can. The lid is 6 cents, also TricorBraun. The PakTech 4-pack carrier is 19 cents at WebstaurantStore, so 5 cents a can. Liquid at 30 cents and co-packing at 25 cents come from Eightx's illustrative beverage unit-economics model, not a quote. Label at 5 cents and freight at 35 cents are our estimates, because I found no public price. Fixed costs are $88,500. Shopify, barcodes, insurance and co-packer setup are published prices; the $50,000 launch promotion and the rest are estimates.
+The third is covering our costs in every channel, which contribution will prove.
 
-## 6. Markup and gross margin (2:15–2:35)
+## 3. Pricing strategy (1:08–1:53)
 
-Markup is price minus cost over cost; gross margin is price minus cost over price. Online, that's 198 percent markup and a 66.5 percent margin. For grocery, I used what we actually get paid. Since we launch in New York, the store keeps Village Super Market's 28.21 percent gross margin; it runs Gourmet Garage in New York City. Then the distributor keeps 13 percent of what the store pays, UNFI's reported rate in Eightx's model. That leaves us $9.99 on a $15.99 4-pack, or $2.50 a can.
+I started with our closest competitors' shelf prices. Lyre's Amalfi Spritz is $15.99 a 4-pack at Total Wine. Ghia Le Spritz is $16.99 at Target. And Mingle is $13.99 at H-E-B.
 
-## 7. Contribution by channel (2:35–3:15)
+Pricing above Ghia would be skimming, and pricing down near Mingle would be penetration. Instead, we chose competitive pricing: we match Lyre's at $15.99, and we stand out on authenticity instead of price.
 
-Contribution subtracts every variable cost. Bars are 47 percent of our cans. I split the rest evenly between online and grocery, copying Athletic Brewing's 50-50 split at launch. For online, I priced a free-shipping 12-pack: $9.99 FedEx Ground, which is Boylan's case rate; a $1.16 Uline box; Stripe's 2.9 percent plus 30 cents; and 5 percent rewards. Those online costs come to $1.27 a can. Every channel pays the 3 percent bartender royalty. That leaves $1.57 a can in bars, $1.27 online and $1.08 in grocery.
+Then I checked that price with the margin method. Our target gross margin is 65 percent; that's a goal we set. Our cost is $1.34 a can, and $1.34 divided by 0.35 gives a floor of $3.83 a can. Our $4.00 clears it, at a 66.5 percent margin.
 
-## 8. Break-even analysis (3:15–3:55)
+## 4. Pricing tactics (1:53–2:24)
 
-Weighted by share, the average is $1.36 a can. $88,500 divided by $1.36 is 65,074 cans, or 5,423 cases. Our forecast is 76,200 cans, set by jury of executive opinion, our team's combined estimate, because we have no sales history for trend analysis. As a check, that's about 28 cans a week in each of 25 bars, 32 online orders a week, and 26 cans a week in each of 15 stores. That gives a $15,132 profit and a 15 percent margin of safety, and every can past break-even adds $1.36.
+Charm pricing: our prices end in .99. Product-line pricing: every online pack is the same $4.00 a can. Promotional pricing: free shipping on orders from $40, plus the starter pack, one per customer.
 
-## 9. Competitive pricing (3:55–4:10)
+For bars, a 5 percent discount on orders of 10 or more cases. Every bar gets the same discount, which keeps us within the Robinson–Patman Act.
 
-Since can sizes differ, I compared per can and per ounce. Per can, we match Lyre's at $4.00, and Ghia is $4.25. Per ounce, we're 47 cents, Lyre's 48 and Ghia 51. Mingle is $3.50 a can, but it's a 12-ounce can, so it's cheapest per ounce at 29 cents.
+And loyalty: customers earn 1 point per dollar, and 100 points takes $5 off, so about 5 percent back.
 
-## 10. Consumer demand (4:10–4:40)
+## 5. Cost structure (2:24–3:12)
 
-With many substitutes, demand is likely elastic, so we price at the market. A New Consumer survey found 45 percent think non-alcoholic drinks should cost less, and 23 percent would pay the same. But a Veylinx study found people trying to drink less, our target, showed 71 percent higher demand than the general population at $20 a 4-pack, above our price. In our own survey, our target rated likelihood to order 2.47 out of 5 when a bartender recommends it, versus 1.67 on a store shelf. The 90-day bar trial is our test market, and its results will replace the forecast.
+*[Scroll to the cost table.]*
 
-## 11. Perceived value (4:40–4:50)
+I built the $1.34 unit cost line by line.
 
-At $4.00 we sit inside the $3.50 to $4.25 range competitors set, so we don't look cheap.
+The can body is 28 cents: TricorBraun's pallet price for a Ball slim can. The lid is 6 cents, also from TricorBraun. The PakTech 4-pack carrier is 19 cents at WebstaurantStore, which is about 5 cents a can.
 
-## 12. Strategic consideration (4:50–5:00)
+The liquid, at 30 cents, and co-packing, at 25 cents, come from Eightx's beverage unit-economics model. That's an illustrative industry model, not a quote. The label, at 5 cents, and freight, at 35 cents, are our own estimates, because I couldn't find a public price.
 
-A fair price for an authentic drink, matched to our closest competitor, positive in every channel, and break-even in Year 1 with a 15 percent cushion.
+Fixed costs for Year 1 are $88,500. Shopify, barcodes, insurance and co-packer setup are published prices. The $50,000 launch promotion and most of the rest are our estimates.
+
+## 6. Markup and gross margin (3:12–3:55)
+
+*[Point to the grocery waterfall.]*
+
+Markup is price minus cost, divided by cost. Gross margin is price minus cost, divided by price. Online, that's a 198 percent markup and a 66.5 percent margin.
+
+For grocery, we don't get the shelf price. This is the grocery waterfall for one $15.99 4-pack. We launch in New York, so I used Village Super Market's gross margin of 28.21 percent; Village runs Gourmet Garage in New York City. The store keeps $4.51 and pays the distributor $11.48. The distributor then keeps 13 percent, which is UNFI's reported rate, used in Eightx's model. That's another $1.49. So we're paid $9.99 for the 4-pack, or $2.50 a can.
+
+## 7. Contribution by channel (3:55–4:39)
+
+Contribution is what a can leaves us after every variable cost. Bars are 47 percent of our cans. I split the rest evenly between online and grocery, copying Athletic Brewing's 50–50 split between its website and stores at launch.
+
+Online, I priced a free-shipping 12-pack order. Shipping is $9.99, Boylan's FedEx Ground case rate. The box is $1.16 from Uline. Stripe takes 2.9 percent plus 30 cents. And rewards are 5 percent. That comes to $1.27 a can.
+
+Every channel also pays the 3 percent royalty to the bartender behind each drink.
+
+So each can leaves us $1.57 in bars, $1.27 online and $1.08 in grocery. Every channel is positive.
+
+## 8. Break-even analysis (4:39–5:24)
+
+*[Scroll to the break-even table.]*
+
+Weighted by each channel's share, the average contribution is $1.36 a can. Our fixed costs of $88,500 divided by $1.36 gives a break-even point of 65,074 cans, or 5,423 cases.
+
+Our forecast is 76,200 cans in Year 1. We set it by jury of executive opinion, our team's combined estimate, because we don't have sales history to run a trend analysis. As a check, that's about 28 cans a week in each of 25 bars, 32 online orders a week, and 26 cans a week in each of 15 stores.
+
+At that forecast, we make a $15,132 profit, with a margin of safety of about 15 percent. Every can past break-even adds $1.36.
+
+## 9. Competitive pricing (5:24–5:45)
+
+Can sizes differ, so I compared per can and per ounce. Per can, we match Lyre's at $4.00, and Ghia is $4.25. Per ounce, we're 47 cents, Lyre's is 48 and Ghia is 51. Mingle looks cheapest at $3.50 a can, but that's a 12-ounce can, so it's 29 cents an ounce.
+
+## 10. Consumer demand (5:45–6:31)
+
+With this many substitutes, demand is probably elastic, so we price at the market. A survey by The New Consumer found 45 percent think a non-alcoholic drink should cost less, and 23 percent would pay the same. But a Veylinx study found people trying to drink less, which is our target, showed 71 percent higher demand than the general population at $20 a 4-pack, above our price.
+
+In our own survey, our target rated their likelihood to order 2.47 out of 5 when a bartender recommends it, versus 1.67 on a store shelf. That's why bars come first. The 90-day bar trial is our test market, and its real orders will replace the forecast.
+
+## 11. Perceived value (6:31–6:39)
+
+At $4.00 a can, we sit inside the $3.50 to $4.25 range our competitors set, so we don't look cheap.
+
+## 12. Strategic consideration (6:39–6:52)
+
+To sum up: a fair price for an authentic drink, matched to our closest competitor, positive contribution in every channel, and break-even in Year 1 with about a 15 percent cushion. Thank you.
