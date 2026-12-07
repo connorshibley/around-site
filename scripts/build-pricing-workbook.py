@@ -127,8 +127,8 @@ INPUTS = [
     ('Price_12pack', '12-pack, online (ships free)', 45.99, USD, '$ per pack', 'Ours', '', 'Quantity discount: $3.83 a can, about 4% off; still meets the 65% target margin'),
     ('Price_Starter', 'World Tour starter pack (6 cans), one per customer, ships free', 21.99, USD, '$ per pack', 'Ours', '', 'Trial offer: two of each drink'),
     ('Price_BarCase', 'Bar case of 12', 36.00, USD, '$ per case', 'Ours', '', 'Wholesale price to bars (For bars page)'),
-    ('Price_GrocSingle', 'Grocery single can, suggested shelf price', 4.99, USD, '$ per can', 'Ours', '', 'Stores set their own shelf prices; ours are suggestions'),
-    ('Price_Groc4', 'Grocery 4-pack, suggested shelf price', 15.99, USD, '$ per pack', 'Ours', '', 'Same as our online 4-pack'),
+    ('Price_GrocSingle', 'Grocery single can', 4.99, USD, '$ per can', 'Ours', '', 'Stores set their own shelf prices; ours are suggestions'),
+    ('Price_Groc4', 'Grocery 4-pack', 15.99, USD, '$ per pack', 'Ours', '', 'Same as our online 4-pack'),
     ('Pricing rules (decisions)', None),
     ('Target_Margin', 'Target gross margin (margin-method check only)', 0.65, PCT0, '%', 'Ours', '', 'A goal we set; used only to find the price floor'),
     ('Free_Ship_From', 'Free shipping from', 40, USD0, '$ order', 'Ours', '', 'Promotional pricing'),
@@ -311,7 +311,7 @@ wb.defined_names['Bar_Disc_Per_Can'] = DefinedName('Bar_Disc_Per_Can', attr_text
 # Grocery waterfall
 gw = sheet('Grocery waterfall', 'Grocery price waterfall, one 4-pack', 'Each cut is rounded to the cent, as on the website.', CALC_COLS, CALC_W)
 r = 5
-r = calc(gw, r, 'Shelf price', '=Price_Groc4', USD, 'Our suggested shelf price', 'Ours', '', link=True)
+r = calc(gw, r, 'Shelf price', '=Price_Groc4', USD, 'Our shelf price', 'Ours', '', link=True)
 r = calc(gw, r, 'Store keeps 28.21%', f'=ROUND(B{r-1}*Retailer_Margin,2)', USD, '$15.99 × 28.21%', 'Calculated', 'S14')
 r = calc(gw, r, 'Store pays the distributor', f'=B{r-2}-B{r-1}', USD, '$15.99 − $4.51')
 r = calc(gw, r, 'Distributor keeps 13%', f'=ROUND(B{r-1}*Distributor_Margin,2)', USD, '$11.48 × 13%', 'Calculated', 'S13')

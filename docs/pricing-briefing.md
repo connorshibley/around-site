@@ -35,8 +35,8 @@ The story in one breath: we match the closest competitor's price, every channel 
 | 12-pack, online | $45.99 | $3.83 | Ours | $45.99 ÷ 12 = $3.8325: about 4% off. Ships free. Still meets the 65% target margin (section 3) |
 | World Tour starter pack (6 cans, two of each drink) | $21.99 | $3.67 | Ours | $21.99 ÷ 6 = $3.665. One per customer, ships free |
 | Bar case of 12 | $36.00 | $3.00 | Ours | $36.00 ÷ 12. The For bars page suggests a $10–$14 menu price; at $12 a drink, a $3.00 can is a 25% pour cost |
-| Single can, grocery (suggested shelf price) | $4.99 | $4.99 | Ours | A single can costs more than one bought in a pack |
-| 4-pack, grocery (suggested shelf price) | $15.99 | $4.00 | Ours | Same as online, so the price is the same everywhere |
+| Single can, grocery | $4.99 | $4.99 | Ours | A single can costs more than one bought in a pack |
+| 4-pack, grocery | $15.99 | $4.00 | Ours | Same as online, so the price is the same everywhere |
 
 - **Stores set their own shelf prices.** Ours are suggestions. Ar0und is paid the shelf price minus the store's and the distributor's cuts (section 6).
 - **Can size: 250 ml (8.45 fl oz).**
