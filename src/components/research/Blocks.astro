@@ -20,7 +20,7 @@ const figStyle = (b) => {
     {b.t === 'ul' && <ul class="rs-list">{b.items.map((i) => <li set:html={html(i)} />)}</ul>}
     {b.t === 'ol' && <ol class="rs-list">{b.items.map((i) => <li set:html={html(i)} />)}</ol>}
     {b.t === 'img' && (
-      <figure class:list={['rs-fig', { 'rs-fig--narrow': b.narrow }]} style={figStyle(b)}>
+      <figure id={b.id} class:list={['rs-fig', { 'rs-fig--narrow': b.narrow }]} style={figStyle(b)}>
         {b.href ? (
           <a href={b.href}><img src={`${base}/research/${b.file}`} alt={b.alt} width={b.w} height={b.h} loading="lazy" decoding="async" /></a>
         ) : (

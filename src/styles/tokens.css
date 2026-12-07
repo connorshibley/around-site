@@ -212,4 +212,5 @@ body { min-height: 100vh; }
 /* Number links land on the exact figure: below the sticky bar, highlighted. */
 :target { scroll-margin-top: calc(var(--ar-bar-h) + var(--sc-5)); }
 li:target, tr:target { background: color-mix(in oklab, var(--sc-accent) 22%, transparent); }
+figure:target img { outline: 3px solid var(--sc-accent); outline-offset: 4px; }
 ::target-text { background: var(--sc-accent); color: var(--sc-accent-ink); }
