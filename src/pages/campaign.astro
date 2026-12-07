@@ -6,8 +6,9 @@ import Base from '../layouts/Base.astro';
 import Pager from '../components/research/Pager.astro';
 import Wordmark from '../components/Wordmark.astro';
 import { drinks } from '../data/drinks.js';
+import QRCode from 'qrcode';
 import pricing from '../data/pricing.json';
-import { fill, breakEven } from '../lib/pricing.js';
+import { fill, breakEven, weeklyForecast } from '../lib/pricing.js';
 import { at } from '../lib/links.js';
 import '../styles/inner.css';
 import '../styles/research.css';
@@ -18,6 +19,13 @@ const md = r('marketing-decisions-and-measurement');
 const f = (t) => fill(t, pricing);
 const be = breakEven(pricing);
 const cans = (n) => n.toLocaleString('en-US');
+const wk = weeklyForecast(pricing);
+const fc = pricing.projections.forecast;
+const share = (k) => `${pricing.channels[k].sharePercent}%`;
+const check = at(r('pricing-strategy'), 'As a reality check');
+// The printed tent must open the published site, whatever base this build uses.
+const starterUrl = 'https://connorshibley.github.io/around-site/shop#starter-title';
+const qr = await QRCode.toString(starterUrl, { type: 'svg', margin: 1, color: { dark: '#140e0c', light: '#f4ede0' } });
 ---
 <Base
   title="Campaign. Ar0und research."
@@ -97,9 +105,12 @@ const cans = (n) => n.toLocaleString('en-US');
             </ul>
             <p class="tent__credit">Each recipe is credited to a bartender from its country.</p>
             <p class="tent__cta">Ask your bartender for an Ar0und.</p>
-            <p class="tent__foot">Take it home: the <a href={`${base}/shop#starter-title`}>World Tour starter pack</a> ships free. #SipTheWorld</p>
+            <div class="tent__foot">
+              <span class="tent__qr" role="img" aria-label="QR code to the World Tour starter pack" set:html={qr} />
+              <p>Scan to take it home: the <a href={`${base}/shop#starter-title`}>World Tour starter pack</a> ships free.<br />#SipTheWorld</p>
+            </div>
           </div>
-          <figcaption class="rs-p">Printed 4 × 6 in for partner-bar tables during the 90-day trial. The bartender's recommendation does the selling; the tent starts the conversation and points the next purchase to the starter pack. Measured by trial orders at each partner bar and starter-pack orders after a bar visit.</figcaption>
+          <figcaption class="rs-p">Printed 4 × 6 in for partner-bar tables during the 90-day trial. The bartender's recommendation does the selling; the tent starts the conversation and points the next purchase to the starter pack. Measured by trial orders at each partner bar and starter-pack orders after a bar visit, and by scans of its QR code. <a href={`${base}/campaign/table-tent.pdf`}>Download the print version (PDF, 4 × 6 in)</a>.</figcaption>
         </figure>
 
         <p class="rs-p">Next: the bartender pour-story social series, a partner bartender telling a drink's origin while pouring it, filmed with partner bartenders during the trial. Other assets already on the site (can renders, the home-page experience, the <a href={`${base}/brand`}>brand mark</a>) keep the look consistent.</p>
@@ -107,14 +118,21 @@ const cans = (n) => n.toLocaleString('en-US');
 
       <section class="rs__section">
         <h2 class="rs-h2">Measurement and evaluation</h2>
-        <p class="rs-p">KPIs drawn from <a href={r('strategy-and-measurement')}>Unit 1 Strategy &amp; Measurement</a> and <a href={md}>Unit 3 findings</a>:</p>
-        <ul class="rs-list">
-          <li>Bartender Lift and on-premise trial rate (orders during 90-day trials)</li>
-          <li>Engagement rate per post and #SipTheWorld mentions</li>
-          <li>Clicks from social to the store, and store conversion rate</li>
-          <li>Repeat-purchase rate (online and grocery) and rewards redemptions</li>
-          <li>New partner bars signed, and reorder rate after the trial</li>
-        </ul>
+        <p class="rs-p">KPIs drawn from <a href={r('strategy-and-measurement')}>Unit 1 Strategy &amp; Measurement</a> and <a href={md}>Unit 3 findings</a>. Sales targets come from the <a href={`${r('pricing-strategy')}#a-projections`}>Year 1 forecast</a>, split by channel share over 52 weeks. Where we have no history yet, the trial sets the baseline instead of a guessed number.</p>
+        <table class="rs-table rs-table--stack">
+          <thead><tr><th scope="col">KPI</th><th scope="col">Year 1 target</th><th scope="col">Where the target comes from</th></tr></thead>
+          <tbody>
+            <tr><td data-label="KPI">Partner bars signed</td><td data-label="Year 1 target">{fc.exampleBars}</td><td data-label="Where the target comes from">The number of bars in the <a href={check}>forecast check</a></td></tr>
+            <tr><td data-label="KPI">On-premise orders (trial and reorders)</td><td data-label="Year 1 target">About {wk.perBarWeek} cans a week per bar (2 to 3 cases)</td><td data-label="Where the target comes from">Bars' {share('bars')} of {cans(pricing.projections.year1Cans)} cans, over {fc.exampleBars} bars (<a href={check}>forecast check</a>)</td></tr>
+            <tr><td data-label="KPI">Bartender Lift</td><td data-label="Year 1 target">+0.80 or higher</td><td data-label="Where the target comes from"><a href={at(md, 'Bartender Lift of +0.80')}>Unit 3 survey baseline</a> (2.47 vs 1.67 out of 5); measured again after the trial</td></tr>
+            <tr><td data-label="KPI">Online orders (from social clicks and store visits)</td><td data-label="Year 1 target">About {wk.ordersWeek} orders a week</td><td data-label="Where the target comes from">Online's {share('online')} of the forecast, shipped as 12-packs (<a href={check}>forecast check</a>)</td></tr>
+            <tr><td data-label="KPI">Grocery sell-through</td><td data-label="Year 1 target">About {wk.perStoreWeek} cans a week in each of {fc.exampleStores} stores</td><td data-label="Where the target comes from">Grocery's {share('grocery')} of the forecast (<a href={check}>forecast check</a>)</td></tr>
+            <tr><td data-label="KPI">Total cans sold</td><td data-label="Year 1 target">{cans(be.units)} to break even; {cans(pricing.projections.year1Cans)} forecast</td><td data-label="Where the target comes from"><a href={`${r('pricing-strategy')}#break-even-point`}>Break-even analysis</a></td></tr>
+            <tr><td data-label="KPI">Engagement rate per post, #SipTheWorld mentions, social clicks, store conversion rate</td><td data-label="Year 1 target">Baseline in the first 30 days, then a growth goal</td><td data-label="Where the target comes from">No history yet</td></tr>
+            <tr><td data-label="KPI">Repeat-purchase rate, rewards redemptions, bar reorder rate after the trial</td><td data-label="Year 1 target">Baseline during the 90-day trial</td><td data-label="Where the target comes from">No history yet</td></tr>
+            <tr><td data-label="KPI">Table-tent QR scans</td><td data-label="Year 1 target">Baseline during the 90-day trial</td><td data-label="Where the target comes from">New asset</td></tr>
+          </tbody>
+        </table>
         <p class="rs-p">Evaluation: compare actual trial and reorder numbers against the <a href={`${r('pricing-strategy')}#a-projections`}>Year 1 forecast ({cans(pricing.projections.year1Cans)} cans)</a> and the <a href={`${r('pricing-strategy')}#break-even-point`}>break-even point ({cans(be.units)} cans)</a>. A survey or simple in-bar feedback can track whether the authenticity message is landing.</p>
       </section>
 
@@ -161,7 +179,9 @@ const cans = (n) => n.toLocaleString('en-US');
   .tent__drink { font-size: 0.66rem; line-height: 1.25; color: var(--sc-ink-soft); }
   .tent__credit { font-size: 0.74rem; color: var(--sc-ink-soft); }
   .tent__cta { width: 100%; padding: var(--sc-3); border-radius: var(--sc-r-sm); background: var(--sc-accent); color: var(--sc-accent-ink); font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
-  .tent__foot { font-size: 0.68rem; color: var(--sc-ink-soft); }
+  .tent__foot { display: flex; align-items: center; gap: var(--sc-3); width: 100%; font-size: 0.68rem; line-height: 1.35; text-align: left; color: var(--sc-ink-soft); }
+  .tent__qr { flex: none; width: 3.6rem; line-height: 0; }
+  .tent__qr :global(svg) { width: 100%; height: auto; border-radius: 3px; }
   .tent__foot a { color: var(--sc-ink); }
 
   @media (max-width: 720px) {

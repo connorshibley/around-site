@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import pricing from '../src/data/pricing.json';
-import { money, priceCents, withOverrides, parseOverrides, ladderRows, fill, ruleRows } from '../src/lib/pricing.js';
+import { money, priceCents, withOverrides, parseOverrides, ladderRows, fill, ruleRows, weeklyForecast } from '../src/lib/pricing.js';
 
 describe('money', () => {
   it('shows cents as dollars', () => {
@@ -117,5 +117,12 @@ describe('fixed costs', () => {
     const items = pricing.projections.fixedCostItems;
     expect(items.reduce((s, i) => s + i.cents, 0)).toBe(pricing.projections.fixedCostsCents);
     expect(items.find((i) => i.item === 'Launch promotion').cents).toBe(pricing.projections.launchPromotionCents);
+  });
+});
+
+describe('weeklyForecast', () => {
+  it('turns the Year 1 forecast into weekly targets per bar, online and per store', () => {
+    // 76,200 cans: 47% over 25 bars, 26.5% as 12-packs, 26.5% over 15 stores, each over 52 weeks.
+    expect(weeklyForecast(pricing)).toEqual({ perBarWeek: 28, ordersWeek: 32, perStoreWeek: 26 });
   });
 });

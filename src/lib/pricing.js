@@ -150,3 +150,14 @@ export function breakEven(pricing, skus = pricing.skus) {
     safetyPercent: ((year1Cans - units) / year1Cans) * 100,
   };
 }
+
+// The Year 1 forecast as weekly numbers per channel: a reality check on pricing, and the Campaign's KPI targets.
+export function weeklyForecast(pricing, skus = pricing.skus) {
+  const { year1Cans, forecast } = pricing.projections;
+  const cans = (key) => (year1Cans * pricing.channels[key].sharePercent) / 100 / 52;
+  return {
+    perBarWeek: Math.round(cans('bars') / forecast.exampleBars),
+    ordersWeek: Math.round(cans('online') / skus[pricing.channels.online.sku].cans),
+    perStoreWeek: Math.round(cans('grocery') / forecast.exampleStores),
+  };
+}
