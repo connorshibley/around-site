@@ -329,6 +329,11 @@ If you change a price, every one of these pages updates from the same file, so t
 - $0.39 is published supplier prices, $0.55 an industry planning model and $0.40 our estimates.
 - A real co-packer quote would replace the model and estimate lines.
 
+**"Where are the drinks made?"**
+- At a contract co-packer. Our pick is Ninth Planet Beverage Solutions in Saratoga Springs, New York.
+- Its own site lists 250 mL slim cans, carbonation up to 4.0 volumes and blending "batches as small as a few cans", and says it serves "all Northeastern distribution centers". That fits a New York launch and small runs for the 90-day bar trials.
+- We have no quote from them. The $0.25 co-packing cost is still Eightx's illustrative figure, and Ninth Planet doesn't publish prices. The one published price we found, Micropackers on Long Island, is $0.50 a can plus $500 setup per flavor, and it doesn't run slim cans yet.
+
 **"Is 47% bars realistic?"**
 - It's ambitious. The Food Institute (January 26, 2024) says Athletic Brewing sells only about 10% on-premise, against a beer-category average of 41%.
 - Our whole strategy leads with bartenders, and the 90-day bar trial will tell us.
@@ -398,6 +403,8 @@ All rechecked on December 6, 2026 unless noted.
 | H-E-B, Mingle Cranberry Cosmo | $13.99 | page |
 | Target, Ghia Le Spritz | $16.99 | **Not rechecked today.** Target's site blocked the price from loading. Confirmed earlier in this project; open it in your own browser before presenting |
 | NIQ, Non-Alcohol Beer, Wine and Spirits | 123%, 64% | August 2025, slide 24 |
+| Ninth Planet Beverage Solutions, home page | Co-packer: Saratoga Springs, NY; 250 mL slim cans; small batches | December 7, 2026 |
+| Micropackers, home page | $0.50 a can plus $500 per flavor; standard-width cans only | December 7, 2026 |
 | BeverageDaily (NIQ) | $1 billion | April 17, 2026 |
 | Beverage Industry (Veylinx) | 71% at $20 | December 15, 2022 |
 | FoodNavigator (The New Consumer and Coefficient Capital) | 45% and 23% | August 17, 2023 |
