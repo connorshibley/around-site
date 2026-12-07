@@ -289,10 +289,6 @@
     "warpStorage": {
       "label": "Warp pallet storage, rates effective November 2026: receiving $31.00, storage $23.00 a month, outbound $10.50, per pallet",
       "url": "https://www.wearewarp.com/pallet-storage"
-    },
-    "zeviaMargin": {
-      "label": "Zevia, fourth quarter and full year 2025 results (SEC Exhibit 99.1, Feb 25, 2026): \"Gross profit margin was 48.0%\" ($77.4 million gross profit on $161.3 million net sales)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926005599/ex_888235.htm"
     }
   }
 }
