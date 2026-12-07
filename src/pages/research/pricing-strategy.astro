@@ -85,18 +85,6 @@ const waterfallRows = [
   { label: `Distributor keeps ${grocery.distributorMarginPercent}%`, valueText: `− ${money(distCut)}`, offset: g4Paid, segments: [{ value: distCut, tone: 'gray2', title: `Distributor keeps ${money(distCut)}` }] },
   { label: 'Ar0und is paid', valueText: money(g4Paid), segments: [{ value: g4Paid, tone: 'accent', title: `Ar0und is paid ${money(g4Paid)}` }] },
 ];
-const contributionRows = channels.map((c) => {
-  const other = c.channelCostsCents + c.royaltyCents;
-  return {
-    label: `${c.name} (paid ${money(Math.round(c.revenueCents))})`,
-    valueText: money(Math.round(c.contributionCents)),
-    segments: [
-      { value: c.unitCostCents, tone: 'gray2', title: `Unit cost: ${money(c.unitCostCents)}` },
-      { value: other, tone: 'gray', title: `Channel costs and commission: ${money(Math.round(other))}` },
-      { value: c.contributionCents, tone: 'accent', title: `Contribution: ${money(Math.round(c.contributionCents))}` },
-    ],
-  };
-});
 const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) => {
   const v = Math.round(c.cents / 4);
   return { label: c.brand, valueText: money(v), segments: [{ value: v, tone: c.brand === 'Ar0und' ? 'accent' : 'gray', title: `${c.brand}: ${money(v)} a can` }] };
@@ -215,7 +203,6 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
       <section class="rs__section" id="contribution">
         <h2 class="rs-h2">Contribution by channel</h2>
         <p class="rs-p" id="contribution-formula">Contribution = what Ar0und is paid − unit cost − channel costs − the <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% bartender commission</a>, paid on bar sales only.</p>
-        <BarChart caption="What each channel is paid for a can, and what it leaves us" rows={contributionRows} max={Math.max(...channels.map((c) => c.revenueCents))} legend={[{ tone: 'gray2', label: 'Unit cost' }, { tone: 'gray', label: 'Channel costs and commission' }, { tone: 'accent', label: 'Contribution' }]} />
         <table class="rs-table rs-table--stack" id="contribution-table">
           <thead><tr><th scope="col">Channel</th><th scope="col">Share of Year 1 cans</th><th scope="col">Paid per can</th><th scope="col">Unit cost</th><th scope="col">Channel costs</th><th scope="col">Commission</th><th scope="col">Contribution per can</th></tr></thead>
           <tbody>
