@@ -102,23 +102,23 @@ describe('the cost and break-even model', () => {
   });
   it('works out contribution per can for each channel', () => {
     const rows = Object.fromEntries(channelRows(pricing).map((r) => [r.key, r]));
-    // Bars: $3.00 a can, less $1.34 cost and a 3% royalty.
-    expect(Math.round(rows.bars.contributionCents)).toBe(157);
+    // Bars: $3.00 a can, less $1.30 cost and a 3% royalty.
+    expect(Math.round(rows.bars.contributionCents)).toBe(161);
     // Online: a free-shipping $45.99 12-pack, less shipping, box, card fee, 5% rewards and royalty.
     expect(Math.round(rows.online.channelCostsCents)).toBe(126);
-    expect(Math.round(rows.online.contributionCents)).toBe(112);
+    expect(Math.round(rows.online.contributionCents)).toBe(116);
     // Grocery: the store keeps 28.21% of the $15.99 shelf price, then the distributor 13% of what the store pays.
     expect(Math.round(rows.grocery.revenueCents)).toBe(250);
-    expect(Math.round(rows.grocery.contributionCents)).toBe(108);
+    expect(Math.round(rows.grocery.contributionCents)).toBe(112);
   });
   it('finds the break-even point, profit and margin of safety from the average the page prints', () => {
     const be = breakEven(pricing);
-    expect(be.avgContributionCents).toBe(132);
-    // $88,500 ÷ $1.32 = 67,045.5, so 67,046 cans; 76,200 × $1.32 − $88,500 = $12,084.
-    expect(be.units).toBe(67046);
-    expect(be.cases).toBe(5588);
-    expect(Math.round(be.profitCents / 100)).toBe(12084);
-    expect(Math.round(be.safetyPercent)).toBe(12);
+    expect(be.avgContributionCents).toBe(136);
+    // $88,500 ÷ $1.36 = 65,073.5, so 65,074 cans; 76,200 × $1.36 − $88,500 = $15,132.
+    expect(be.units).toBe(65074);
+    expect(be.cases).toBe(5423);
+    expect(Math.round(be.profitCents / 100)).toBe(15132);
+    expect(Math.round(be.safetyPercent)).toBe(15);
   });
   it('online still earns more per can than grocery (Where to Buy says so)', () => {
     const rows = Object.fromEntries(channelRows(pricing).map((r) => [r.key, r]));

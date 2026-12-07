@@ -1,6 +1,6 @@
 {
   "_about": "Every price, pricing rule, cost and projection on the site, in cents. Edit here and rebuild; the Shop, Cart, For bars, Map, Rewards, Pricing Strategy and pricing back-end pages all read from this file. unitCostCents must equal the sum of variableCosts (a test checks it).",
-  "unitCostCents": 134,
+  "unitCostCents": 130,
   "targetMarginPercent": 65,
   "skus": {
     "4pack": {
@@ -84,8 +84,8 @@
     },
     {
       "item": "Label",
-      "cents": 5,
-      "source": null
+      "cents": 18,
+      "source": "labelPrice"
     },
     {
       "item": "Co-packing",
@@ -99,8 +99,8 @@
     },
     {
       "item": "Freight to warehouse",
-      "cents": 35,
-      "source": null
+      "cents": 18,
+      "source": "freightRate"
     }
   ],
   "projections": {
@@ -205,6 +205,14 @@
     "tricorbraunEnd": {
       "label": "TricorBraun, 202 aluminum can end: $0.06 each (a 202 lid, used as a stand-in for the 200 lid)",
       "url": "https://www.tricorbraun.com/202-diameter-silver-aluminum-can-end-6-864-case.html"
+    },
+    "labelPrice": {
+      "label": "4OVER4, Roll Beverage Labels: a 4 x 6 in. waterproof White BOPP label, 25,000 for $4,212.19 after a $250 promotional discount, $4,462.19 without it, about $0.18 each (Dec 7, 2026)",
+      "url": "https://www.4over4.com/product/roll-beverage-labels"
+    },
+    "freightRate": {
+      "label": "Red Stag Fulfillment: LTL freight costs $0.20-$0.45 a pound (Jul 22, 2026). A 250 ml can holds about 0.55 lb of drink, so about $0.18 a can at the $0.325 midpoint",
+      "url": "https://redstagfulfillment.com/how-much-does-freight-delivery-cost/"
     },
     "paktech": {
       "label": "WebstaurantStore, PakTech 4-pack can carrier: $0.19 each, about $0.05 a can",

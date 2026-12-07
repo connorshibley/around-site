@@ -65,11 +65,11 @@ lines = [
     ('', BLACK),
     ('Three kinds of number', BOLD),
     ('Sourced: a published price or statistic, with the link and date on the Sources sheet. Every source was reopened and its figure confirmed on December 6, 2026.', BLACK),
-    ('Ours: a decision, estimate or projection by our team (prices, 47% bar share, 76,200-can forecast, label and freight costs, most fixed costs). These are labelled as ours on the website too.', BLACK),
+    ('Ours: a decision, estimate or projection by our team (prices, 47% bar share, 76,200-can forecast, most fixed costs). These are labelled as ours on the website too.', BLACK),
     ('Calculated: worked out from the inputs. Nothing calculated is typed in by hand.', BLACK),
     ('', BLACK),
     ('Rounding (so the numbers match the website exactly)', BOLD),
-    ('Each unit-cost line is rounded to the cent before adding, giving $1.34. The waterfall rounds each cut to the cent. The average contribution is rounded to $1.36 before break-even, so every formula checks on a calculator. Unrounded versions are shown beside them.', BLACK),
+    ('Each unit-cost line is rounded to the cent before adding, giving $1.30. The waterfall rounds each cut to the cent. The average contribution is rounded to $1.36 before break-even, so every formula checks on a calculator. Unrounded versions are shown beside them.', BLACK),
     ('', BLACK),
     ('One item not rechecked on December 6, 2026', BOLD),
     ("Ghia Le Spritz at $16.99 (Target): Target's site would not load the price that day. It was confirmed earlier in the project; open the Target link on the Sources sheet before presenting.", BLACK),
@@ -112,7 +112,7 @@ SOURCES = [
     ('S27', 'Eightx, Marketing Spend % by DTC Vertical 2026', 'Suggested marketing spend 10-20% of revenue for food and beverage brands under $5M', 'May 24, 2026', 'Checked Dec 7, 2026', 'https://eightx.co/blog/marketing-spend-by-dtc-vertical-2026'),
     ('S28', 'Resource Label Group, shrink sleeve label costs', 'Sleeves average 25% more expensive than pressure-sensitive labels', 'Aug 6, 2018', 'Checked Dec 7, 2026', 'https://www.resourcelabel.com/blog/2018/08/06/a-comprehensive-look-at-shrink-sleeve-label-costs-price-brand-equity-and-total-package-value/'),
     ('S29', 'Nations Brewing, industry education', 'Shrink-sleeve cans 2-2.5x the cost of printed cans (minimum ~7,000); digital print 3x or higher', 'page', 'Checked Dec 7, 2026', 'https://thenationsbrewing.squarespace.com/industry-education'),
-    ('S30', 'Red Stag Fulfillment, freight delivery cost', 'LTL freight averages $120-$250 a pallet', 'Jul 22, 2026', 'Checked Dec 7, 2026', 'https://redstagfulfillment.com/how-much-does-freight-delivery-cost/'),
+    ('S30', 'Red Stag Fulfillment, freight delivery cost', 'LTL freight costs $0.20-$0.45 a pound; $120-$250 a pallet', 'Jul 22, 2026', 'Checked Dec 7, 2026', 'https://redstagfulfillment.com/how-much-does-freight-delivery-cost/'),
     ('S31', 'Cart.com, 3PL storage rates', 'Pallet storage ~$22.50 a month (small, ~50 pallets), ~$17.50 (mid), ~$14 (enterprise)', 'Jul 25, 2025', 'Checked Dec 7, 2026', 'https://cart.com/blog/3pl-storage-rates'),
     ('S32', 'WareMatch, Dayton NJ food-grade 3PL listing', 'Starting from $22.00 per standard pallet a month', 'listing', 'Checked Dec 7, 2026', 'https://www.warematch.com/warehouse/detail/dayton-nj-100k-sqft-3pl-food-grade-c-tpat'),
     ('S33', 'USPTO, Summary of 2025 trademark fee changes', 'Base application $350 per class; $100 insufficient information; $200 free-form description', 'effective Jan 18, 2025', 'Checked Dec 7, 2026', 'https://www.uspto.gov/trademarks/fees-payment-information/summary-2025-trademark-fee-changes'),
@@ -121,6 +121,7 @@ SOURCES = [
     ('S36', 'T-ROC Global, in-store demo services', 'Standard sampling demo $300-700 per 4-8 hour shift', '2026', 'Checked Dec 7, 2026', 'https://trocglobal.com/in-store-demo-services/'),
     ('S37', 'Shogun, Food & Beverage ecommerce benchmarks', '2.99% median conversion rate; $174 median order (Jan-Sep 2026)', 'Oct 23, 2026', 'Checked Dec 7, 2026', 'https://getshogun.com/learn/food-beverage-ecommerce-benchmarks'),
     ('S38', 'Entrepreneur, Athletic Brewing', 'Athletic Brewing sold 875 barrels in its first year', 'Feb 4, 2026', 'Checked Dec 7, 2026', 'https://www.entrepreneur.com/starting-a-business/how-this-founder-made-dry-january-a-yearly-movement/502331'),
+    ('S39', '4OVER4, Roll Beverage Labels', '4 x 6 in. White BOPP, 25,000 labels: $4,212.19 after a $250 promotional discount ($4,462.19 without it), about $0.18 each', 'Dec 7, 2026', 'Checked Dec 7, 2026', 'https://www.4over4.com/product/roll-beverage-labels'),
 ]
 for i, s in enumerate(SOURCES, 5):
     put(src, i, s)
@@ -161,8 +162,11 @@ INPUTS = [
     ('Cans_Per_Carrier', 'Cans per carrier', 4, NUM, 'cans', 'Ours', '', 'A 4-pack'),
     ('Liquid_Cost', 'Liquid per can', 0.30, USD, '$ per can', 'Sourced (illustrative)', 'S1', 'Eightx illustrative model, not a quote'),
     ('CoPack_Cost', 'Co-packing per can', 0.25, USD, '$ per can', 'Sourced (illustrative)', 'S1', 'Eightx illustrative model; low end of its $0.20-$0.60 range (S12)'),
-    ('Label_Cost', 'Label per can', 0.05, USD, '$ per can', 'Ours (estimate)', 'S28', 'No seller publishes small-run prices. Assumes a pressure-sensitive label; sleeves cost ~25% more (S28) and sleeved cans 2-2.5x printed cans (S29). Probably low'),
-    ('Freight_Cost', 'Freight to warehouse per can', 0.35, USD, '$ per can', 'Ours (estimate)', 'S1', 'Eightx uses $0.35 for freight AND warehousing together. LTL trucking alone is $120-$250 a pallet (S30), so this is generous; read it as freight plus handling'),
+    ('Label_Roll_Price', 'Label roll: 25,000 labels, 4 x 6 in. waterproof White BOPP', 4462.19, USD, '$ per roll', 'Sourced', 'S39', '4OVER4 shows $4,212.19 after a $250 promotional discount; we use the price without it. Size is our choice: covers ~4 in. of the 5.17 in. can'),
+    ('Labels_Per_Roll', 'Labels in that order', 25000, NUM, 'labels', 'Sourced', 'S39', 'About one flavor\'s Year 1 labels (76,200 / 3 = 25,400)'),
+    ('Freight_Rate_Low', 'LTL freight rate, low end', 0.20, USD, '$ per lb', 'Sourced', 'S30', 'Red Stag: LTL freight costs $0.20-$0.45 per pound'),
+    ('Freight_Rate_High', 'LTL freight rate, high end', 0.45, USD, '$ per lb', 'Sourced', 'S30', ''),
+    ('Drink_Weight_Lb', 'Weight of the drink in one can', 0.55, '0.00', 'lb', 'Ours (calculated)', '', '250 ml at about the weight of water = 250 g = 0.55 lb. The can, carrier and case are not counted'),
     ('Fixed cost inputs (Year 1)', None),
     ('Launch_Promo', 'Launch promotion', 50000, USD0, '$', 'Ours (estimate)', 'S27', 'About 21% of Year 1 revenue (~$235,000). Eightx suggests 10-20% for food and beverage under $5M (S27); ours also covers store promotions (trade spend)'),
     ('Shopify_Monthly', 'Shopify Basic, per month billed yearly', 29, USD0, '$ a month', 'Sourced', 'S9', 'Shopify pricing'),
@@ -173,7 +177,7 @@ INPUTS = [
     ('Drinks', 'Number of drinks', 3, NUM, 'drinks', 'Ours', '', 'Paloma, Summer Spritz, Yuzu Gin Fizz'),
     ('Trademark', 'Trademark application', 350, USD0, '$', 'Ours (estimate)', 'S33', 'USPTO base fee, $350 per class; one class (32, non-alcoholic beverages). Surcharges of $100-$200 possible; no lawyer'),
     ('Recipe_Fee', 'Bartender recipe fee per drink', 2500, USD0, '$', 'Ours (estimate)', '', 'No published rate found. About one year of each bartender\'s 3% royalty (~$2,350 each in Year 1)'),
-    ('Trial_Samples', '90-day bar trial samples and tastings', 9000, USD0, '$', 'Ours (estimate)', 'S36', 'One tasting shift per bar at $300 (agency range $300-$700, S36) x 25 bars = $7,500, plus a free case each at cost ($402)'),
+    ('Trial_Samples', '90-day bar trial samples and tastings', 9000, USD0, '$', 'Ours (estimate)', 'S36', 'One tasting shift per bar at $300 (agency range $300-$700, S36) x 25 bars = $7,500, plus a free case each at cost ($390)'),
     ('Website', 'Website build and product photography', 5000, USD0, '$', 'Ours (estimate)', 'S34', 'Paid Shopify theme $100-$500 (S34) plus a photographer at $500-$3,000 a day (S35)'),
     ('Storage_Monthly', 'Warehouse storage per month', 500, USD0, '$ a month', 'Ours (estimate)', 'S31', 'About 22 pallets at ~$22.50 a pallet a month (S31); a Dayton, NJ food-grade 3PL lists from $22.00 (S32)'),
     ('Fixed_Budget', 'Year 1 fixed-cost budget', 88500, USD0, '$', 'Ours', '', 'Contingency is what is left of this'),
@@ -224,16 +228,16 @@ def calc(ws, r, label, formula, fmt, words, kind='Calculated', note='', name=Non
     return r + 1
 
 # Unit cost
-uc = sheet('Unit cost', 'Variable cost per can: $1.34', 'Each line is rounded to the cent (as on the website), then added.',
+uc = sheet('Unit cost', 'Variable cost per can: $1.30', 'Each line is rounded to the cent (as on the website), then added.',
            ['Item', 'Exact', 'Per can (rounded)', 'How it is calculated', 'Kind', 'Source'], [30, 12, 16, 50, 20, 8])
 LINES = [
     ('Liquid', '=Liquid_Cost', 'Eightx illustrative model', 'Sourced (illustrative)', 'S1', 'UC_Liquid'),
     ('Can body (250 ml slim can)', '=Can_Pallet_Price/Cans_Per_Pallet', 'Pallet price ÷ cans per pallet', 'Sourced', 'S2', 'UC_Can'),
     ('Can end (lid)', '=Lid_Case_Price/Lids_Per_Case', 'Case price ÷ lids per case', 'Sourced (stand-in)', 'S3', 'UC_Lid'),
-    ('Label', '=Label_Cost', 'Our estimate', 'Ours (estimate)', '', 'UC_Label'),
+    ('Label', '=Label_Roll_Price/Labels_Per_Roll', 'Roll price ÷ labels in the order', 'Sourced (list price)', 'S39', 'UC_Label'),
     ('Co-packing', '=CoPack_Cost', 'Eightx illustrative model', 'Sourced (illustrative)', 'S1', 'UC_CoPack'),
     ('4-pack carrier', '=Carrier_Case_Price/Carriers_Per_Case/Cans_Per_Carrier', 'Case price ÷ carriers per case ÷ 4 cans', 'Sourced', 'S4', 'UC_Carrier'),
-    ('Freight to warehouse', '=Freight_Cost', 'Our estimate', 'Ours (estimate)', '', 'UC_Freight'),
+    ('Freight to warehouse', '=Drink_Weight_Lb*(Freight_Rate_Low+Freight_Rate_High)/2', 'Drink weight × midpoint of the per-pound rate', 'Sourced rate (our weight)', 'S30', 'UC_Freight'),
 ]
 r = 5
 for label, f, words, kind, sid, nm in LINES:
@@ -244,10 +248,10 @@ put(uc, r, ['Unit cost per can', f'=SUM(B5:B{r-1})', f'=SUM(C5:C{r-1})', 'Sum of
 uc.cell(row=r, column=2).number_format = '$0.0000'; uc.cell(row=r, column=3).number_format = USD; uc.cell(row=r, column=3).fill = KEYFILL
 wb.defined_names['Unit_Cost'] = DefinedName('Unit_Cost', attr_text=f"'Unit cost'!$C${r}")
 r += 2
-r = section(uc, r, 'How solid is the $1.34?')
-put(uc, r, ['Published supplier prices (can, lid, carrier)', None, '=C6+C7+C10', '', '', '']); uc.cell(row=r, column=3).number_format = USD; r += 1
+r = section(uc, r, 'How solid is the $1.30?')
+put(uc, r, ['Published supplier prices (can, lid, label, carrier)', None, '=C6+C7+C8+C10', '', '', '']); uc.cell(row=r, column=3).number_format = USD; r += 1
+put(uc, r, ['Published freight rate × drink weight (freight)', None, '=C11', '', '', '']); uc.cell(row=r, column=3).number_format = USD; r += 1
 put(uc, r, ['Illustrative industry model (liquid, co-packing)', None, '=C5+C9', '', '', '']); uc.cell(row=r, column=3).number_format = USD; r += 1
-put(uc, r, ['Our estimates (label, freight)', None, '=C8+C11', '', '', '']); uc.cell(row=r, column=3).number_format = USD; r += 1
 
 # Fixed costs
 fx = sheet('Fixed costs', 'Fixed costs, Year 1: $88,500', 'Lines with a source use published prices; the rest are our estimates.', CALC_COLS, CALC_W)
@@ -298,7 +302,7 @@ r += 1
 r = section(pm, r, 'Margin method: is $15.99 high enough?')
 pm.column_dimensions['B'].width = 11
 for label, f, fmt, words in [
-    ('Price floor per can at our 65% target margin', '=ROUND(Unit_Cost/(1-Target_Margin),2)', USD, 'Unit cost ÷ (1 − target margin) = $1.34 ÷ 0.35'),
+    ('Price floor per can at our 65% target margin', '=ROUND(Unit_Cost/(1-Target_Margin),2)', USD, 'Unit cost ÷ (1 − target margin) = $1.30 ÷ 0.35'),
     ('Price floor for a 4-pack', f'=B{r}*4', USD, 'Floor per can × 4'),
     ('Our 4-pack clears the floor?', f'=Price_4pack>=B{r+1}', None, 'TRUE if $15.99 ≥ the floor'),
 ]:
@@ -371,7 +375,7 @@ for col, nm in zip('BCD', ['Bars', 'Online', 'Grocery']):
     wb.defined_names[f'Share_{nm}_Calc'] = DefinedName(f'Share_{nm}_Calc', attr_text=f"Contribution!${col}${S_}")
 wb.defined_names['Online_Costs_Can'] = DefinedName('Online_Costs_Can', attr_text=f"Contribution!$C${C_-2}")
 r += 1
-crow('Bar contribution after the 5% discount', '=Bar_Disc_Per_Can-Unit_Cost-Bar_Disc_Per_Can*Royalty_Pct', None, None, '$2.85 − $1.34 − 3% royalty: what a can earns on big bar orders')
+crow('Bar contribution after the 5% discount', '=Bar_Disc_Per_Can-Unit_Cost-Bar_Disc_Per_Can*Royalty_Pct', None, None, '$2.85 − $1.30 − 3% royalty: what a can earns on big bar orders')
 put(ct, r, ['Every channel positive?', f'=AND(B{C_}>0,C{C_}>0,D{C_}>0)', None, None, 'TRUE if all three contributions are above zero'])
 
 # Break-even
@@ -380,16 +384,16 @@ r = 5
 r = calc(be, r, 'Average contribution per can (exact)', '=SUMPRODUCT(Contribution!B{0}:D{0},Contribution!B{1}:D{1})'.format(S_, C_), '$0.0000', '47% × bars + 26.5% × online + 26.5% × grocery', name='Avg_Exact')
 r = calc(be, r, 'Average contribution per can (rounded)', '=ROUND(Avg_Exact,2)', USD, 'Rounded to the cent', name='Avg_Contrib', key=True)
 r = calc(be, r, 'Fixed costs', '=Fixed_Total', USD0, 'From the Fixed costs sheet', link=True)
-r = calc(be, r, 'Break-even point (cans)', '=ROUNDUP(Fixed_Total/Avg_Contrib,0)', NUM, '$88,500 ÷ $1.32 = 67,045.5, rounded up', name='BE_Cans', key=True)
-r = calc(be, r, 'Break-even point (cases of 12)', '=ROUNDUP(BE_Cans/Cans_Per_Case,0)', NUM, '67,046 ÷ 12, rounded up', name='BE_Cases')
+r = calc(be, r, 'Break-even point (cans)', '=ROUNDUP(Fixed_Total/Avg_Contrib,0)', NUM, '$88,500 ÷ $1.36 = 65,073.5, rounded up', name='BE_Cans', key=True)
+r = calc(be, r, 'Break-even point (cases of 12)', '=ROUNDUP(BE_Cans/Cans_Per_Case,0)', NUM, '65,074 ÷ 12, rounded up', name='BE_Cases')
 r = calc(be, r, 'Year 1 forecast (cans)', '=Year1_Cans', NUM, 'Jury of executive opinion', 'Ours (projection)', '', link=True)
-r = calc(be, r, 'Year 1 profit', '=Year1_Cans*Avg_Contrib-Fixed_Total', USD0, '76,200 × $1.32 − $88,500', name='Profit', key=True)
-r = calc(be, r, 'Margin of safety', '=(Year1_Cans-BE_Cans)/Year1_Cans', PCT, '(76,200 − 67,046) ÷ 76,200; shown as 12% on the site', name='Safety', key=True)
+r = calc(be, r, 'Year 1 profit', '=Year1_Cans*Avg_Contrib-Fixed_Total', USD0, '76,200 × $1.36 − $88,500', name='Profit', key=True)
+r = calc(be, r, 'Margin of safety', '=(Year1_Cans-BE_Cans)/Year1_Cans', PCT, '(76,200 − 65,074) ÷ 76,200; shown as 15% on the site', name='Safety', key=True)
 r = calc(be, r, 'Each can past break-even adds', '=Avg_Contrib', USD, 'Cost–volume–profit')
 r += 1
 r = section(be, r, 'Unrounded, for comparison')
 r = calc(be, r, 'Break-even with the exact average', '=ROUNDUP(Fixed_Total/Avg_Exact,0)', NUM, '$88,500 ÷ exact average')
-r = calc(be, r, 'Margin of safety with the exact average', f'=(Year1_Cans-B{r-1})/Year1_Cans', PCT, 'Still about 12%')
+r = calc(be, r, 'Margin of safety with the exact average', f'=(Year1_Cans-B{r-1})/Year1_Cans', PCT, 'Still about 15%')
 r += 1
 r = section(be, r, 'Reality check: the forecast per week')
 r = calc(be, r, 'Bars: cans a year', '=Year1_Cans*Share_Bars_Calc', NUM, '76,200 × 47%')
@@ -441,21 +445,21 @@ put(de, r, ['Go to a bar at least 1 to 3 times a month', f'=(B{r-4}+B{r-3}+B{r-2
 ck = sheet('Checks', 'Checks: every result against the live website', 'On the website = the figure printed on the Pricing Strategy page. Match is TRUE when this workbook gives the same number.',
            ['Figure', 'This workbook', 'On the website', 'Match'], [44, 16, 16, 10])
 CHECKS = [
-    ('Unit cost per can', '=Unit_Cost', 1.34, USD, 2), ('Price floor per can', '=Floor_Per_Can', 3.83, USD, 2), ('Price floor per 4-pack', '=Floor_4pack', 15.32, USD, 2),
-    ('Online markup (4-pack)', '=Online_Markup', 1.98, PCT0, 2), ('Online gross margin (4-pack)', '=Online_Margin', 0.665, PCT, 3),
+    ('Unit cost per can', '=Unit_Cost', 1.30, USD, 2), ('Price floor per can', '=Floor_Per_Can', 3.71, USD, 2), ('Price floor per 4-pack', '=Floor_4pack', 14.84, USD, 2),
+    ('Online markup (4-pack)', '=Online_Markup', 2.075, PCT0, 3), ('Online gross margin (4-pack)', '=Online_Margin', 0.675, PCT, 3),
     ('Grocery: Ar0und paid per 4-pack', '=Groc_Paid_4pack', 9.99, USD, 2), ('Grocery: paid per can', '=Groc_Paid_Can', 2.50, USD, 2),
     ('Online channel costs per can', '=Online_Costs_Can', 1.26, USD, 2),
-    ('Contribution, bars', '=Contrib_Bars', 1.57, USD, 2), ('Contribution, online', '=Contrib_Online', 1.12, USD, 2), ('Contribution, grocery', '=Contrib_Grocery', 1.08, USD, 2),
-    ('Average contribution', '=Avg_Contrib', 1.32, USD, 2), ('Fixed costs', '=Fixed_Total', 88500, USD0, 0),
-    ('Break-even (cans)', '=BE_Cans', 67046, NUM, 0), ('Break-even (cases)', '=BE_Cases', 5588, NUM, 0),
-    ('Year 1 profit', '=Profit', 12084, USD0, 0), ('Margin of safety', '=Safety', 0.12, PCT0, 2),
+    ('Contribution, bars', '=Contrib_Bars', 1.61, USD, 2), ('Contribution, online', '=Contrib_Online', 1.16, USD, 2), ('Contribution, grocery', '=Contrib_Grocery', 1.12, USD, 2),
+    ('Average contribution', '=Avg_Contrib', 1.36, USD, 2), ('Fixed costs', '=Fixed_Total', 88500, USD0, 0),
+    ('Break-even (cans)', '=BE_Cans', 65074, NUM, 0), ('Break-even (cases)', '=BE_Cases', 5423, NUM, 0),
+    ('Year 1 profit', '=Profit', 15132, USD0, 0), ('Margin of safety', '=Safety', 0.15, PCT0, 2),
     ('Cans per bar per week', '=Wk_Bar', 28, NUM, 0), ('Online orders per week', '=Wk_Orders', 32, NUM, 0), ('Cans per store per week', '=Wk_Store', 26, NUM, 0),
     ('Ghia per can', '=Comp_Ghia_Can', 4.25, USD, 2), ('Mingle per can', '=Comp_Mingle_Can', 3.50, USD, 2),
     ('Ar0und per fl oz', '=Comp_Ours_Oz', 0.47, USD, 2), ("Lyre's per fl oz", '=Comp_Lyres_Oz', 0.48, USD, 2),
     ('Ghia per fl oz', '=Comp_Ghia_Oz', 0.51, USD, 2), ('Mingle per fl oz', '=Comp_Mingle_Oz', 0.29, USD, 2),
     ('Rewards back', '=Rewards_Back', 0.05, PCT0, 2),
     ('8-pack per can', "='Prices & margins'!D11", 3.87, USD, 2), ('12-pack per can', "='Prices & margins'!D12", 3.83, USD, 2),
-    ('12-pack gross margin', "='Prices & margins'!H12", 0.650, PCT, 3),
+    ('12-pack gross margin', "='Prices & margins'!H12", 0.661, PCT, 3),
 ]
 r = 5
 for label, f, site, fmt, dp in CHECKS:

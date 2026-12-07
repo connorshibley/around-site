@@ -1,6 +1,6 @@
 # Pricing Strategy: presentation script (about 5 minutes)
 
-Each part follows a section of the Pricing Strategy page, in order. Times assume a calm pace of about 150 words a minute: 754 spoken words, about 5 minutes. Lines in *[brackets]* are stage directions, not spoken. Every figure here matches the live page and was rechecked on December 6, 2026 (pack prices updated December 7); the companion guide says where each one comes from and has the detail this script leaves out.
+Each part follows a section of the Pricing Strategy page, in order. Times assume a calm pace of about 150 words a minute: 764 spoken words, about 5 minutes. Lines in *[brackets]* are stage directions, not spoken. Every figure here matches the live page and was rechecked on December 6, 2026 (pack prices, label and freight updated December 7); the companion guide says where each one comes from and has the detail this script leaves out.
 
 ## 1. Price (0:00–0:33)
 
@@ -18,7 +18,7 @@ We set three objectives. Volume: win share in bars first. We project 47 percent 
 
 Our closest competitors are Lyre's Amalfi Spritz at $15.99 a 4-pack at Total Wine, Ghia Le Spritz at $16.99 at Target, and Mingle at $13.99 at H-E-B. Above Ghia would be skimming; near Mingle would be penetration. We chose competitive pricing: we match Lyre's and stand out on authenticity.
 
-I checked it with the margin method. At our 65 percent target margin, $1.34 divided by 0.35 is a $3.83 floor. Our $4.00 clears it, at a 66.5 percent margin, and even the 12-pack at $3.83 still meets our 65 percent target.
+I checked it with the margin method. At our 65 percent target margin, $1.30 divided by 0.35 is a $3.71 floor. Our $4.00 clears it, at a 67.5 percent margin, and even the 12-pack at $3.83 still beats our 65 percent target, at 66.1 percent.
 
 ## 4. Pricing tactics (1:28–1:52)
 
@@ -28,23 +28,23 @@ Charm pricing ending in .99. Product-line pricing with a quantity discount, so b
 
 *[Scroll to the cost table.]*
 
-I built the $1.34 unit cost line by line. The can, lid and 4-pack carrier are published supplier prices. Liquid and co-packing come from Eightx's illustrative industry model, not a quote. The label and freight are our own estimates. Fixed costs are $88,500 for Year 1. Shopify, barcodes, insurance and co-packer setup are published prices; the $50,000 launch promotion and most of the rest are our estimates.
+I built the $1.30 unit cost line by line. The can, lid, label and 4-pack carrier are published supplier prices. Freight is a published per-pound truck rate applied to the weight of the drink. Liquid and co-packing come from Eightx's illustrative industry model, not a quote. Fixed costs are $88,500 for Year 1. Shopify, barcodes, insurance and co-packer setup are published prices; the $50,000 launch promotion and most of the rest are our estimates.
 
 ## 6. Markup and gross margin (2:18–2:43)
 
 *[Point to the grocery waterfall.]*
 
-Online, that's a 198 percent markup and a 66.5 percent margin. Grocery is different, because we don't get the shelf price. On a $15.99 4-pack, the store keeps 28.21 percent, Village Super Market's gross margin, since we launch in New York. Then the distributor keeps 13 percent, UNFI's reported rate in Eightx's model. That leaves us $9.99, or $2.50 a can.
+Online, that's a 208 percent markup and a 67.5 percent margin. Grocery is different, because we don't get the shelf price. On a $15.99 4-pack, the store keeps 28.21 percent, Village Super Market's gross margin, since we launch in New York. Then the distributor keeps 13 percent, UNFI's reported rate in Eightx's model. That leaves us $9.99, or $2.50 a can.
 
 ## 7. Contribution by channel (2:43–3:14)
 
-Contribution is what a can leaves us after every variable cost. Bars are 47 percent of cans; I split the rest evenly between online and grocery, copying Athletic Brewing's 50–50 split at launch. Online, I priced a free-shipping 12-pack at $45.99. Shipping, the box, card fees and rewards come to $1.26 a can, and every channel pays the 3 percent bartender royalty. That leaves $1.57 a can in bars, $1.12 online and $1.08 in grocery. Every channel is positive.
+Contribution is what a can leaves us after every variable cost. Bars are 47 percent of cans; I split the rest evenly between online and grocery, copying Athletic Brewing's 50–50 split at launch. Online, I priced a free-shipping 12-pack at $45.99. Shipping, the box, card fees and rewards come to $1.26 a can, and every channel pays the 3 percent bartender royalty. That leaves $1.61 a can in bars, $1.16 online and $1.12 in grocery. Every channel is positive.
 
 ## 8. Break-even analysis (3:14–3:46)
 
 *[Scroll to the break-even table.]*
 
-Weighted by share, the average is $1.32 a can. $88,500 divided by $1.32 is 67,046 cans, or 5,588 cases. Our forecast is 76,200 cans, set by jury of executive opinion, our team's combined estimate, since we have no sales history. That's about 28 cans a week in each of 25 bars, 32 online orders a week and 26 cans a week in each of 15 stores. It gives a $12,084 profit and a margin of safety of about 12 percent.
+Weighted by share, the average is $1.36 a can. $88,500 divided by $1.36 is 65,074 cans, or 5,423 cases. Our forecast is 76,200 cans, set by jury of executive opinion, our team's combined estimate, since we have no sales history. That's about 28 cans a week in each of 25 bars, 32 online orders a week and 26 cans a week in each of 15 stores. It gives a $15,132 profit and a margin of safety of about 15 percent.
 
 ## 9. Competitive pricing (3:46–4:01)
 
@@ -60,4 +60,4 @@ From $3.83 to $4.00 a can, we sit inside the $3.50 to $4.25 range competitors se
 
 ## 12. Strategic consideration (4:50–5:02)
 
-A fair price for an authentic drink, matched to our closest competitor, positive in every channel, and break-even in Year 1 with about a 12 percent cushion. Thank you.
+A fair price for an authentic drink, matched to our closest competitor, positive in every channel, and break-even in Year 1 with about a 15 percent cushion. Thank you.

@@ -17,12 +17,12 @@ If you remember nothing else:
 | Number | What it is | Kind |
 |---|---|---|
 | **$15.99 a 4-pack ($4.00 a can)** | Our price, matched to Lyre's Amalfi Spritz at Total Wine. Bigger packs cost less per can: $3.87 in an 8-pack, $3.83 in a 12-pack | Ours, matched to a sourced price |
-| **$1.34 a can** | Unit cost: what one can costs to make and pack | Calculated from sourced prices, an industry model and our estimates |
-| **$1.57 / $1.12 / $1.08** | What a can leaves us after every variable cost: bars, online, grocery | Calculated |
-| **67,046 cans (5,588 cases)** | Break-even point: $88,500 fixed costs ÷ $1.32 average contribution | Calculated |
-| **76,200 cans, $12,084 profit, about 12% margin of safety** | Year 1 forecast and what it earns | Forecast is ours; the rest is calculated |
+| **$1.30 a can** | Unit cost: what one can costs to make and pack | Calculated from published prices, a published freight rate and an industry model |
+| **$1.61 / $1.16 / $1.12** | What a can leaves us after every variable cost: bars, online, grocery | Calculated |
+| **65,074 cans (5,423 cases)** | Break-even point: $88,500 fixed costs ÷ $1.36 average contribution | Calculated |
+| **76,200 cans, $15,132 profit, about 15% margin of safety** | Year 1 forecast and what it earns | Forecast is ours; the rest is calculated |
 
-The story in one breath: we match the closest competitor's price, every channel makes money, and the forecast clears break-even with about a 12% cushion.
+The story in one breath: we match the closest competitor's price, every channel makes money, and the forecast clears break-even with about a 15% cushion.
 
 ---
 
@@ -62,9 +62,9 @@ The story in one breath: we match the closest competitor's price, every channel 
 
 **Margin method check.**
 - **Target margin: 65%.** Ours: a goal we set, used only for this check.
-- **Price floor:** price = cost ÷ (1 − target margin) = $1.34 ÷ 0.35 = $3.8286, so **$3.83 a can**, or $3.83 × 4 = **$15.32 a 4-pack**.
-- **Our $15.99:** clears the floor. Its margin is ($3.9975 − $1.34) ÷ $3.9975 = **66.5%**.
-- **The 12-pack, our lowest price per can:** $3.8325 is just above the $3.8286 floor, a margin of ($3.8325 − $1.34) ÷ $3.8325 = **65.0%**. That's why the discount stops there: any lower and the 12-pack would miss our target margin.
+- **Price floor:** price = cost ÷ (1 − target margin) = $1.30 ÷ 0.35 = $3.7143, so **$3.71 a can**, or $3.71 × 4 = **$14.84 a 4-pack**.
+- **Our $15.99:** clears the floor. Its margin is ($3.9975 − $1.30) ÷ $3.9975 = **67.5%**.
+- **The 12-pack, our lowest price per can:** $3.8325 is above the $3.71 floor, a margin of ($3.8325 − $1.30) ÷ $3.8325 = **66.1%**.
 
 ## 4. Pricing tactics
 
@@ -82,26 +82,26 @@ All five are our decisions. The tactic names are textbook terms.
 
 ## 5. Cost structure
 
-### Variable cost per can: $1.34
+### Variable cost per can: $1.30
 
 | Item | Per can | Kind | Source and math |
 |---|---|---|---|
 | Liquid | $0.30 | Sourced, illustrative | Eightx, "Beverage Brand Unit Economics" (Matt Putra, June 9, 2026). Its "illustrative per-unit build" lists liquid and ingredients at $0.30. A planning model, not a quote |
 | Can body | $0.28 | Sourced | TricorBraun, Ball 8.4 oz slim can: $2,750 a pallet of 9,962 cans. $2,750 ÷ 9,962 = $0.276 |
 | Can end (lid) | $0.06 | Sourced, stand-in | TricorBraun, 202-diameter can end: $385 a case of 6,864. $385 ÷ 6,864 = $0.056. Our slim can takes a 200 lid; the 202 was the nearest size listed |
-| Label | $0.05 | Our estimate | No public per-can label price found |
+| Label | $0.18 | Sourced (list price) | 4OVER4, Roll Beverage Labels: a 4 × 6 in. waterproof White BOPP label. It shows $4,212.19 for 25,000 after a $250 promotional discount, so $4,462.19 without it; $4,462.19 ÷ 25,000 = $0.178. Size is our choice: it covers about 4 in. of the can's 5.17 in. height and 6 in. of its 6.5 in. circumference |
 | Co-packing | $0.25 | Sourced, illustrative | Same Eightx model: "co-pack and fill", $0.25. Eightx's co-manufacturing article puts the conversion cost alone at about $0.20–$0.60 a unit at moderate volume, so $0.25 is at the low end |
 | 4-pack carrier | $0.05 | Sourced | WebstaurantStore, PakTech 4-pack carrier: $142.49 a case of 750, so $0.19 each. $0.19 ÷ 4 cans = $0.0475 |
-| Freight to warehouse | $0.35 | Our estimate | No public freight rate found. For comparison, the same Eightx model uses $0.35 for "freight and warehousing" |
-| **Unit cost** | **$1.34** | Calculated | 0.30 + 0.28 + 0.06 + 0.05 + 0.25 + 0.05 + 0.35 |
+| Freight to warehouse | $0.18 | Sourced rate, our weight | Red Stag Fulfillment: less-than-truckload freight costs $0.20–$0.45 a pound. A 250 ml can holds about 0.55 lb of drink (250 g, about the weight of water). 0.55 × $0.325 (the midpoint) = $0.179. The can, carrier and case add a little weight we don't count |
+| **Unit cost** | **$1.30** | Calculated | 0.30 + 0.28 + 0.06 + 0.18 + 0.25 + 0.05 + 0.18 |
 
-How solid the $1.34 is:
+How solid the $1.30 is:
 
 | Part | Lines | Amount |
 |---|---|---|
-| Published prices | can, lid, carrier | $0.39 |
+| Published prices | can, lid, label, carrier | $0.57 |
+| Published rate × the drink's weight | freight | $0.18 |
 | Illustrative industry model | liquid, co-packing | $0.55 |
-| Our estimates | label, freight | $0.40 |
 
 ### Fixed costs, Year 1: $88,500
 
@@ -130,19 +130,19 @@ How solid the $1.34 is:
 
 | Product | Paid per can | Math | Markup | Gross margin |
 |---|---|---|---|---|
-| 4-pack, online | $4.00 | $15.99 ÷ 4 = $3.9975 | 198% | 66.5% |
-| World Tour starter pack | $3.67 | $21.99 ÷ 6 = $3.665 | 174% | 63.4% |
-| 8-pack, online | $3.87 | $30.99 ÷ 8 = $3.874 | 189% | 65.4% |
-| 12-pack, online | $3.83 | $45.99 ÷ 12 = $3.8325 | 186% | 65.0% |
-| Bar case of 12 | $3.00 | $36.00 ÷ 12 | 124% | 55.3% |
-| Single can, grocery | $3.12 | $4.99 × 0.7179 × 0.87 = $3.1166 | 133% | 57.0% |
-| 4-pack, grocery | $2.50 | $15.99 × 0.7179 × 0.87 ÷ 4 = $2.4967 | 86% | 46.3% |
+| 4-pack, online | $4.00 | $15.99 ÷ 4 = $3.9975 | 208% | 67.5% |
+| World Tour starter pack | $3.67 | $21.99 ÷ 6 = $3.665 | 182% | 64.5% |
+| 8-pack, online | $3.87 | $30.99 ÷ 8 = $3.874 | 198% | 66.4% |
+| 12-pack, online | $3.83 | $45.99 ÷ 12 = $3.8325 | 195% | 66.1% |
+| Bar case of 12 | $3.00 | $36.00 ÷ 12 | 131% | 56.7% |
+| Single can, grocery | $3.12 | $4.99 × 0.7179 × 0.87 = $3.1166 | 140% | 58.3% |
+| 4-pack, grocery | $2.50 | $15.99 × 0.7179 × 0.87 ÷ 4 = $2.4967 | 92% | 47.9% |
 
 **Worked example, 4-pack online:**
-- Markup: ($3.9975 − $1.34) ÷ $1.34 = 1.983, so 198%.
-- Margin: ($3.9975 − $1.34) ÷ $3.9975 = 0.665, so 66.5%.
+- Markup: ($3.9975 − $1.30) ÷ $1.30 = 2.075, so 208%.
+- Margin: ($3.9975 − $1.30) ÷ $3.9975 = 0.675, so 67.5%.
 
-If someone uses exactly $4.00 they'll get 199% markup. The page uses the real $3.9975.
+The page uses the real $3.9975; exactly $4.00 also gives 208%.
 
 **The grocery waterfall, one $15.99 4-pack:**
 
@@ -169,9 +169,9 @@ Contribution = paid per can − unit cost − channel costs − 3% bartender roy
 
 | Channel | Share of Year 1 cans | Paid per can | Unit cost | Channel costs | Royalty (3%) | Contribution |
 |---|---|---|---|---|---|---|
-| Bars | 47% | $3.00 | $1.34 | $0.00 | $0.09 | **$1.57** |
-| Online | 26.5% | $3.83 | $1.34 | $1.26 | $0.11 | **$1.12** |
-| Grocery | 26.5% | $2.50 | $1.34 | $0.00 | $0.07 | **$1.08** |
+| Bars | 47% | $3.00 | $1.30 | $0.00 | $0.09 | **$1.61** |
+| Online | 26.5% | $3.83 | $1.30 | $1.26 | $0.11 | **$1.16** |
+| Grocery | 26.5% | $2.50 | $1.30 | $0.00 | $0.07 | **$1.12** |
 
 **Shares.**
 - **Bars, 47%:** our projection.
@@ -193,26 +193,26 @@ Contribution = paid per can − unit cost − channel costs − 3% bartender roy
 | **Total** | | $15.08 | **$1.26** |
 
 **Contribution math:**
-- Bars: $3.00 − $1.34 − $0.09 = $1.57.
-- Online: $3.8325 − $1.34 − $1.2569 − $0.115 = $1.12.
-- Grocery: $2.4967 − $1.34 − $0.075 = $1.08.
+- Bars: $3.00 − $1.30 − $0.09 = $1.61.
+- Online: $3.8325 − $1.30 − $1.2569 − $0.115 = $1.16.
+- Grocery: $2.4967 − $1.30 − $0.075 = $1.12.
 
-**Bar discount.** Bar contribution uses the full $36 case. With the 5% discount on 10+ cases, a can pays $2.85, and contribution falls to $2.85 − $1.34 − $0.09 = $1.42.
+**Bar discount.** Bar contribution uses the full $36 case. With the 5% discount on 10+ cases, a can pays $2.85, and contribution falls to $2.85 − $1.30 − $0.09 = $1.46.
 
 ## 8. Break-even analysis
 
 | Line | Math | Result |
 |---|---|---|
-| Average contribution | 0.47 × $1.57 + 0.265 × $1.12 + 0.265 × $1.08 | $1.3215, shown as **$1.32** |
-| Break-even point | $88,500 ÷ $1.32 = 67,045.5, rounded up | **67,046 cans**; ÷ 12 = **5,588 cases** |
+| Average contribution | 0.47 × $1.61 + 0.265 × $1.16 + 0.265 × $1.12 | $1.3615, shown as **$1.36** |
+| Break-even point | $88,500 ÷ $1.36 = 65,073.5, rounded up | **65,074 cans**; ÷ 12 = **5,423 cases** |
 | Year 1 forecast | Ours (projection) | **76,200 cans** |
-| Year 1 profit | 76,200 × $1.32 − $88,500 = $100,584 − $88,500 | **$12,084** |
-| Margin of safety | (76,200 − 67,046) ÷ 76,200 = 0.120 | **12.0%, shown as 12%**: sales can fall that far below forecast before we lose money |
-| Cost–volume–profit | Each can past break-even adds the average contribution | **$1.32** |
+| Year 1 profit | 76,200 × $1.36 − $88,500 = $103,632 − $88,500 | **$15,132** |
+| Margin of safety | (76,200 − 65,074) ÷ 76,200 = 0.146 | **14.6%, shown as 15%**: sales can fall that far below forecast before we lose money |
+| Cost–volume–profit | Each can past break-even adds the average contribution | **$1.36** |
 
 **Rounding.**
-- The page divides by the rounded $1.32, so every formula checks on a calculator.
-- With the unrounded $1.3215: break-even is 66,968 cans, and the margin of safety is still about 12%.
+- The page divides by the rounded $1.36, so every formula checks on a calculator.
+- With the unrounded $1.3615: break-even is about 65,000 cans, and the margin of safety is still about 15%.
 - If someone's number is slightly off, that's why.
 
 **Forecast method: jury of executive opinion.**
@@ -312,9 +312,9 @@ A summary; no new numbers. A fair price for an authentic drink, matched to our c
 |---|---|
 | Shop, For bars, Rewards | The prices themselves: packs, the $36 bar case, the $10–$14 menu price, the 5% bar discount, points and rewards. They all read from the same data file as the pricing page |
 | Product (Bella) | The 3% royalty and recipe credit to partner bartenders, which is a cost line in contribution |
-| Where to Buy (Bella) | Bars first and bought direct; stores through a distributor, linked to our waterfall ($9.99 paid on a $15.99 4-pack). Its online-vs-grocery tradeoff uses our $1.12 and $1.08 |
+| Where to Buy (Bella) | Bars first and bought direct; stores through a distributor, linked to our waterfall ($9.99 paid on a $15.99 4-pack). Its online-vs-grocery tradeoff uses our $1.16 and $1.12 |
 | Map | Bars buy direct, and stores get Ar0und through a distributor: the same model as the waterfall |
-| Campaign (Bella) | Its KPI targets come from our numbers: 67,046 cans to break even, 76,200 forecast, about 28 cans per bar a week, 32 online orders a week, 26 cans per store a week |
+| Campaign (Bella) | Its KPI targets come from our numbers: 65,074 cans to break even, 76,200 forecast, about 28 cans per bar a week, 32 online orders a week, 26 cans per store a week |
 | Marketing Decisions & Measurement (Unit 3) | The survey behind 2.47 vs 1.67 and the 65% bar-visit figure |
 
 If you change a price, every one of these pages updates from the same file, so the site can't contradict itself.
@@ -330,33 +330,32 @@ Every number marked "our estimate" is listed here, with:
 None of these are quotes from suppliers. A real quote would replace each one.
 
 **The short version:**
+- Label and freight are no longer guesses. As of December 7 they use a published label price and a published freight rate (unit cost $1.34 → $1.30).
 - Three estimates match a public benchmark well: trademark, website and photos, storage.
-- Two look generous: freight, and the launch promotion as a share of revenue.
-- One probably looks low: the label.
+- The launch promotion is a little above marketing guidance, but it also pays for store promotions.
 - Three have no public benchmark at all: recipe fees, bars per week, stores per week. Those rest on our own arithmetic.
 
-### Label: $0.05 a can (variable)
+### Label: $0.18 a can (variable; updated December 7, 2026, was $0.05)
 
-- **What it pays for:** decorating each blank can with our design.
-- **Public benchmark:** no seller publishes a per-can price for small runs; they quote case by case. What is published compares methods:
-  - Resource Label (a pressure-sensitive label maker, 2018): "Sleeves average 25% more expensive than pressure-sensitive labels".
-  - Nations Brewing (a contract brewer's guide): shrink-sleeve cans run "2-2.5x the unit cost of traditional printed cans", with minimums of "about 7,000 pieces". Digital-print cans are "3x or even higher".
-  - Eightx: cans "run about $0.08 to $0.16 each … before you add labels".
-- **Honest read:** probably low. $0.05 only works for a simple pressure-sensitive label. A shrink sleeve would cost more.
-- **What it would change:** at $0.15 a label, the unit cost is $1.44. Every channel earns $0.10 less a can, break-even rises to about 72,500 cans, and the margin of safety falls to about 5%.
-- **If asked:** "It assumes a simple pressure-sensitive label. No supplier publishes small-run prices, so it's our estimate and the first line we'd get quoted."
+- **What it pays for:** a waterproof printed label on each blank can.
+- **Where it comes from:** 4OVER4's published price for a 4 × 6 in. White BOPP (waterproof) roll label: $4,212.19 for 25,000 after a $250 promotional discount, so $4,462.19 without it, about $0.18 each. We left the promotion out.
+  - The can is 2.08 in. across and 5.17 in. tall (TricorBraun), so about 6.5 in. around. A 4 × 6 in. label covers most of it.
+  - 25,000 is about one flavor's Year 1 labels (76,200 ÷ 3 = 25,400).
+  - A smaller 2.5 × 5.75 in. band would list at about $0.13.
+- **Why we changed it:** $0.05 had no source. 4OVER4's headline "about 7 cents" is for a 1 × 1 in. sticker, too small for a can.
+- **Still not a quote:** a shrink sleeve covering the whole can would cost more. Resource Label says sleeves "average 25% more expensive than pressure-sensitive labels". Nations Brewing says sleeved cans run "2-2.5x the unit cost of traditional printed cans".
+- **If asked:** "It's a label printer's list price for a waterproof 4 by 6 inch label at 25,000, about one flavor's labels for a year."
 
-### Freight to warehouse: $0.35 a can (variable)
+### Freight to warehouse: $0.18 a can (variable; updated December 7, 2026, was $0.35)
 
 - **What it pays for:** trucking filled cans from the co-packer (Saratoga Springs) to the warehouse near New York City.
-- **Public benchmark:**
-  - Eightx's model puts "freight and warehousing (about $0.35)" on a $2.50 can. That is freight and warehousing combined, so it's the same number covering more.
-  - Red Stag Fulfillment (July 2026): less-than-truckload freight averages "$120-$250" a pallet.
-  - At $0.35 a can, one $250 pallet shipment breaks even at about 715 cans (250 ÷ 0.35). A pallet carries far more than that: a pallet of empty slim cans alone holds 9,962 (TricorBraun, the source of our can price).
-- **Honest read:** generous for trucking alone. Read it as freight plus handling: inbound ingredient freight and the warehouse's receiving and pick fees, none of which we list separately.
-- **What it would change:** at $0.10, break-even drops to about 56,300 cans and the margin of safety rises to about 26%.
-- **If asked:** "We used the industry model's $0.35 for freight and warehousing. Trucking alone should cost less, so it's a cushion that also covers handling fees."
-- **Label and freight together:** if the label is $0.10 too low and freight $0.25 too high, the net is $0.15 a can in our favor.
+- **Where it comes from:** Red Stag Fulfillment (July 2026): less-than-truckload freight "costs $0.20–$0.45 per pound".
+  - A 250 ml can holds about 0.55 lb of drink (250 grams, about the weight of water).
+  - 0.55 lb × $0.325 (the middle of the range) = $0.18 a can.
+- **Why we changed it:** $0.35 was Eightx's figure for freight and warehousing together, and we already budget storage separately ($500 a month).
+- **Cross-check:** Red Stag also gives "$120-$250" per pallet. At $0.18 a can, $250 covers about 1,400 cans, a believable pallet.
+- **Not counted:** the weight of the can, carrier and case, inbound ingredient freight, and the warehouse's receiving and picking fees.
+- **If asked:** "It's a published per-pound truck rate times the weight of the drink. It's a rate, not a quote."
 
 ### Launch promotion: $50,000 (fixed)
 
@@ -398,8 +397,8 @@ None of these are quotes from suppliers. A real quote would replace each one.
   - Brand ambassadors cost "$20-45 per ambassador hour fully loaded". T-ROC also says it has "no published rate card", so these are its stated ranges.
 - **One way it adds up (ours):**
   - One $300 tasting shift at each of 25 bars: $7,500.
-  - One free case of 12 cans per bar at our $1.34 cost: 25 × 12 × $1.34 = $402.
-  - Total $7,902, which leaves about $1,100 spare.
+  - One free case of 12 cans per bar at our $1.30 cost: 25 × 12 × $1.30 = $390.
+  - Total $7,890, which leaves about $1,100 spare.
 - **Honest read:** fair at the low end of the agency range. At the $700 top rate, 25 shifts would cost $17,500.
 - **If asked:** "It's one staffed tasting per bar at the low end of agency rates, plus a free case each."
 
@@ -409,7 +408,7 @@ None of these are quotes from suppliers. A real quote would replace each one.
   - Cart.com (July 2025): pallet storage is about $22.50 a pallet a month for a small account (about 50 pallets).
   - A food-grade warehouse in Dayton, NJ (WareMatch listing): "Starting from $22.00 per Standard Pallet/Month".
 - **Our math:** $500 ÷ $22.50 is about 22 pallet spaces a month. With small production runs, we hold only a part of Year 1's 76,200 cans at once.
-- **Honest read:** fair for storage. The 3PL's receiving and picking fees are extra; the freight line's cushion covers them.
+- **Honest read:** fair for storage. The 3PL's receiving and picking fees are extra, and we don't count them. That's a soft spot.
 - **If asked:** "Warehouses near New York list pallet storage at about $22 a month, so $500 holds about 22 pallets."
 
 ### Contingency: $3,349 (fixed)
@@ -420,17 +419,17 @@ Not an estimate. It's whatever is left of the $88,500 budget after the other lin
 
 - **What it's based on:** jury of executive opinion, our team's combined judgment, checked against how many bars and stores that would take.
 
-| Channel | Our forecast | At break-even (67,046 cans) |
+| Channel | Our forecast | At break-even (65,074 cans) |
 |---|---|---|
 | Bars (25) | about 28 cans per bar a week, about 4 a day | about 24 a week |
 | Online | about 32 twelve-pack orders a week | about 28 a week |
-| Grocery (15 stores) | about 26 cans per store a week, about 6–7 four-packs | about 23 a week |
+| Grocery (15 stores) | about 26 cans per store a week, about 6–7 four-packs | about 22 a week |
 
 - **Public benchmarks:**
   - **Per-bar and per-store sales:** none free. SPINS and Circana sell store-level sales rates as paid data. Say so if asked.
   - **Online:** Shogun (October 2026) reports Shopify food and beverage stores convert at a "2.99% median CVR" (conversion rate). At that rate, 32 orders a week needs about 1,080 visits to the site a week. Shogun's "$174 median AOV" (average order value) is much bigger than our $45.99 12-pack, so we don't lean on that number.
   - **Year 1 volume:** Entrepreneur (February 2026): "Athletic Brewing sold just 875 barrels in its first year." That's about 102,700 liters. Our 76,200 cans are 19,050 liters, about 19% of Athletic's first year, and Athletic had its own brewery and distributors.
-- **What it would change:** sales 10% under forecast still make about $2,100. At 20% under, we lose about $7,900. Break-even is about 12% under.
+- **What it would change:** sales 10% under forecast still make about $4,900. At 20% under, we lose about $5,500. Break-even is about 15% under.
 - **If asked:** "It's our team's judgment, not data; we have no sales history yet. It's about 4 cans a day per bar, and about a fifth of what Athletic Brewing sold in its first year. The 90-day bar trial replaces it with real numbers."
 
 ### Bar share: 47% of cans
@@ -443,29 +442,31 @@ Not an estimate. It's whatever is left of the $88,500 budget after the other lin
 
 - **What it's based on:** a goal we set. It's used only to check the price floor in the margin method.
 - **Benchmark against us:** Eightx: "Beverage gross margins cluster in the 45 to 55 percent band."
-  - Online clears 65% (66.5% on the 4-pack, 65.0% on the 12-pack).
-  - Bars earn about 55%: ($3.00 − $1.34) ÷ $3.00.
-  - Grocery earns about 46% on what we're paid: ($2.50 − $1.34) ÷ $2.50.
+  - Online clears 65% (67.5% on the 4-pack, 66.1% on the 12-pack).
+  - Bars earn about 57%: ($3.00 − $1.30) ÷ $3.00.
+  - Grocery earns about 48% on what we're paid: ($2.4967 − $1.30) ÷ $2.4967.
 - **If asked:** "65% is our online goal. Across all channels we land in the industry's normal range, which is why we lead with bars and online."
 
 ### The co-packing cost is the biggest risk
 
 - Our $0.25 a can comes from Eightx's illustrative model.
 - The one co-packer that publishes a price, Micropackers on Long Island, charges $0.50 a can plus $500 per flavor.
-- At $0.50, the unit cost becomes $1.59 and break-even rises to about 82,600 cans. That's above our 76,200 forecast: a loss of about $6,800.
+- At $0.50, the unit cost becomes $1.55 and break-even rises to about 79,600 cans. That's above our 76,200 forecast: a loss of about $3,800.
 - Ninth Planet, our pick, doesn't publish prices, so a quote from them is the most important number we don't have.
 
-*These what-if figures use the unrounded average contribution, so the base case is 66,968 cans and $12,201 profit, slightly different from the page's 67,046 and $12,084.*
+*These what-if figures use the unrounded average contribution, so the base case is about 65,000 cans and $15,249 profit, slightly different from the page's 65,074 and $15,132.*
 
 ## Likely questions, with honest answers
 
 **"How did you pick $15.99?"**
 - We matched Lyre's Amalfi Spritz, the closest competitor: a canned NA spritz in nearly the same can, $15.99 at Total Wine.
-- Then we checked it with the margin method. The floor at a 65% target margin is $15.32, so $15.99 clears it at 66.5%.
+- Then we checked it with the margin method. The floor at a 65% target margin is $14.84, so $15.99 clears it at 67.5%.
 
-**"How reliable is the $1.34 unit cost?"**
-- $0.39 is published supplier prices, $0.55 an industry planning model and $0.40 our estimates.
-- A real co-packer quote would replace the model and estimate lines.
+**"How reliable is the $1.30 unit cost?"**
+- $0.57 is published supplier prices (can, lid, label, carrier).
+- $0.18 is a published freight rate applied to the weight of the drink.
+- $0.55 comes from an industry planning model (liquid, co-packing).
+- A real co-packer quote would replace the model lines.
 
 **"Where are the drinks made?"**
 - At a contract co-packer. Our pick is Ninth Planet Beverage Solutions in Saratoga Springs, New York.
@@ -478,11 +479,11 @@ Not an estimate. It's whatever is left of the $88,500 budget after the other lin
 
 **"Why do bigger packs cost less per can?"**
 - It's a quantity discount: the 8-pack is about 3% off per can and the 12-pack about 4% off, so customers have a reason to buy more.
-- We stopped at $3.83 a can because that's our margin-method floor: the 12-pack still meets the 65% target margin (65.0%).
-- The cost: online contribution falls from $1.27 to $1.12 a can, and break-even rises from 65,074 to 67,046 cans. That's still well under the 76,200 forecast, and online still earns more per can than grocery ($1.12 vs $1.08).
+- We kept the discount small. Even the 12-pack, at $3.83 a can, stays above the $3.71 floor with a 66.1% margin.
+- The cost: online contribution falls from $1.31 to $1.16 a can, and break-even rises from 63,215 to 65,074 cans. That's still well under the 76,200 forecast, and online still earns more per can than grocery ($1.16 vs $1.12).
 
 **"What if you sell less than forecast?"**
-- The margin of safety is about 12%: sales can fall to 67,046 cans before we lose money.
+- The margin of safety is about 15%: sales can fall to 65,074 cans before we lose money.
 
 **"Why Village Super Market's margin?"**
 - We launch in New York, and Village runs Gourmet Garage stores in New York City.
@@ -499,12 +500,12 @@ Not an estimate. It's whatever is left of the $88,500 budget after the other lin
 - It's conservative. It counts rewards as if every customer redeems, and every order as a free-shipping 12-pack paying full shipping.
 
 **"Why not price lower to win share?"**
-- That's penetration. It would cut grocery, already our thinnest channel at $1.08, and the price–quality relationship says a cheap price can make an authentic drink look cheap.
+- That's penetration. It would cut grocery, already our thinnest channel at $1.12, and the price–quality relationship says a cheap price can make an authentic drink look cheap.
 
 ## Soft spots: don't overstate these
 
 1. **Eightx figures are illustrative.** The liquid ($0.30), co-packing ($0.25), setup fee ($2,000) and distributor margin (13%) come from a consultancy's planning models, not quotes.
-2. **Our estimates.** The label ($0.05), freight ($0.35) and every fixed cost marked "our estimate" are ours. See "Our estimates, one by one" for the benchmark behind each and what it would change.
+2. **Our estimates.** Every fixed cost marked "our estimate" is ours. The label ($0.18) and freight ($0.18) use published prices and rates, but they aren't quotes. The label size is our choice, and freight counts only the drink's weight. See "Our estimates, one by one" for the benchmark behind each and what it would change.
 3. **The lid is a stand-in.** It's priced as a 202 lid; our can uses a 200.
 4. **We haven't confirmed the carrier fits our slim can.**
 5. **Shipping is Boylan's customer charge,** not a carrier rate.
@@ -544,7 +545,8 @@ All rechecked on December 6, 2026 unless noted.
 | Eightx, Marketing Spend by DTC Vertical | 10–20% of revenue for food and beverage under $5M | May 24, 2026 |
 | Resource Label, shrink sleeve label costs | Sleeves about 25% more than pressure-sensitive labels | August 6, 2018 |
 | Nations Brewing, industry education | Shrink sleeve 2–2.5x printed cans; digital 3x+ | page |
-| Red Stag Fulfillment, freight delivery cost | LTL $120–$250 a pallet | July 22, 2026 |
+| Red Stag Fulfillment, freight delivery cost | LTL $0.20–$0.45 a pound; $120–$250 a pallet | July 22, 2026 |
+| 4OVER4, Roll Beverage Labels | 4 × 6 in. White BOPP: $4,212.19 for 25,000 after a $250 promotion ($4,462.19 without) | December 7, 2026 |
 | Cart.com, 3PL storage rates | About $22.50 a pallet a month (small account) | July 25, 2025 |
 | WareMatch, Dayton NJ food-grade 3PL | From $22.00 a pallet a month | page |
 | USPTO, 2025 trademark fee changes | $350 per class; $100 and $200 surcharges | updated August 4, 2025 |
