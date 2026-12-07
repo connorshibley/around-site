@@ -20,7 +20,8 @@
 .rs-p { line-height: 1.6; }
 .rs-p--center { text-align: center; margin-inline: auto; }
 .rs-p--emoji { font-size: var(--sc-t-2xl); line-height: 1; }
-.rs-list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--sc-2); line-height: 1.55; }
+:where(.rs-list) { margin: 0; }
+.rs-list { padding-left: 1.2em; display: grid; gap: var(--sc-2); line-height: 1.55; }
 .rs :is(.rs-p, .rs-list, td) a { color: var(--sc-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
 .rs :is(.rs-p, .rs-list, td) a:hover { color: color-mix(in oklab, var(--sc-accent) 85%, white); }
 

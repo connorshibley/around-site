@@ -24,15 +24,15 @@ I built the $1.34 unit cost line by line. The can body is 28 cents, TricorBraun'
 
 ## 6. Markup and gross margin (2:15–2:35)
 
-Markup is price minus cost over cost; gross margin is price minus cost over price. Online, that's 198 percent markup and a 66.5 percent margin. For grocery, I used what we actually get paid. Since we launch in New York, I used Village Super Market's 28.21 percent gross margin; it runs Gourmet Garage in New York City. That leaves us $2.87 a can on a $15.99 4-pack.
+Markup is price minus cost over cost; gross margin is price minus cost over price. Online, that's 198 percent markup and a 66.5 percent margin. For grocery, I used what we actually get paid. Since we launch in New York, the store keeps Village Super Market's 28.21 percent gross margin; it runs Gourmet Garage in New York City. Then the distributor keeps 13 percent of what the store pays, UNFI's reported rate in Eightx's model. That leaves us $9.99 on a $15.99 4-pack, or $2.50 a can.
 
 ## 7. Contribution by channel (2:35–3:15)
 
-Contribution subtracts every variable cost. Bars are 47 percent of our cans. I split the rest evenly between online and grocery, copying Athletic Brewing's 50-50 split at launch. For online, I priced a free-shipping 12-pack: $9.99 FedEx Ground, which is Boylan's case rate; a $1.16 Uline box; Stripe's 2.9 percent plus 30 cents; and 5 percent rewards. Those online costs come to $1.27 a can. Every channel pays the 3 percent bartender royalty. That leaves $1.57 a can in bars, $1.27 online and $1.44 in grocery.
+Contribution subtracts every variable cost. Bars are 47 percent of our cans. I split the rest evenly between online and grocery, copying Athletic Brewing's 50-50 split at launch. For online, I priced a free-shipping 12-pack: $9.99 FedEx Ground, which is Boylan's case rate; a $1.16 Uline box; Stripe's 2.9 percent plus 30 cents; and 5 percent rewards. Those online costs come to $1.27 a can. Every channel pays the 3 percent bartender royalty. That leaves $1.57 a can in bars, $1.27 online and $1.08 in grocery.
 
 ## 8. Break-even analysis (3:15–3:55)
 
-Weighted by share, the average is $1.46 a can. $88,500 divided by $1.46 is 60,617 cans, or 5,052 cases. Our forecast is 76,200 cans, set by jury of executive opinion, our team's combined estimate, because we have no sales history for trend analysis. As a check, that's about 28 cans a week in each of 25 bars, 32 online orders a week, and 26 cans a week in each of 15 stores. That gives a $22,752 profit and a 20 percent margin of safety, and every can past break-even adds $1.46.
+Weighted by share, the average is $1.36 a can. $88,500 divided by $1.36 is 65,074 cans, or 5,423 cases. Our forecast is 76,200 cans, set by jury of executive opinion, our team's combined estimate, because we have no sales history for trend analysis. As a check, that's about 28 cans a week in each of 25 bars, 32 online orders a week, and 26 cans a week in each of 15 stores. That gives a $15,132 profit and a 15 percent margin of safety, and every can past break-even adds $1.36.
 
 ## 9. Competitive pricing (3:55–4:10)
 
@@ -48,4 +48,4 @@ At $4.00 we sit inside the $3.50 to $4.25 range competitors set, so we don't loo
 
 ## 12. Strategic consideration (4:50–5:00)
 
-A fair price for an authentic drink, matched to our closest competitor, positive in every channel, and break-even in Year 1 with a 20 percent cushion.
+A fair price for an authentic drink, matched to our closest competitor, positive in every channel, and break-even in Year 1 with a 15 percent cushion.

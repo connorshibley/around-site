@@ -113,7 +113,8 @@ export function channelRows(pricing, skus = pricing.skus) {
   return Object.entries(pricing.channels).map(([key, c]) => {
     const sku = skus[c.sku];
     const shelfCents = sku.cents;
-    const keep = c.retailerMarginPercent ? 1 - c.retailerMarginPercent / 100 : 1;
+    // The store's margin comes off the shelf price, then the distributor's off what the store pays.
+    const keep = (1 - (c.retailerMarginPercent || 0) / 100) * (1 - (c.distributorMarginPercent || 0) / 100);
     const revenueCents = (shelfCents * keep) / sku.cans;
     let channelCostsCents = 0;
     if (key === 'online') {

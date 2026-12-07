@@ -1,10 +1,11 @@
 ---
 // Unit 4 · Place. Written by Bella from the group's Units 1–3 research
-// (handoff of 6 Dec 2026). Prices come from pricing.json.
+// (handoff of 6 Dec 2026). Prices come from pricing.json. The retail, supply
+// and rollout plan follows the group's Google Site draft for Place.
 import Base from '../layouts/Base.astro';
 import Pager from '../components/research/Pager.astro';
 import pricing from '../data/pricing.json';
-import { money, fill } from '../lib/pricing.js';
+import { money, fill, channelRows } from '../lib/pricing.js';
 import { at } from '../lib/links.js';
 import '../styles/inner.css';
 import '../styles/research.css';
@@ -13,6 +14,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const r = (slug) => `${base}/research/${slug}`;
 const md = r('marketing-decisions-and-measurement');
 const f = (t) => fill(t, pricing);
+const ch = Object.fromEntries(channelRows(pricing).map((c) => [c.key, c]));
+const g4 = pricing.skus.grocery4pack;
+const ps = r('pricing-strategy');
 ---
 <Base
   title="Where to Buy. Ar0und research."
@@ -34,26 +38,44 @@ const f = (t) => fill(t, pricing);
         <h2 class="rs-h2">Distribution channels and marketing intermediaries</h2>
         <p class="rs-p">Primary launch channel: on-premise (bars and restaurants). The <a href={r('consumer-decision-process')}>Unit 2 journey map</a> identified the pour itself as the highest-influence moment; <a href={at(md, 'Bartender Lift of +0.80')}>Unit 3 survey results showed a Bartender Lift of +0.80</a> in the target group.</p>
         <p class="rs-p">Secondary channels for repeat purchase: grocery (at suggested shelf prices) and the brand's own online store. <a href={at(md, '27% of our target go out less than once a month')}>27% of the target go out less than once a month</a>, so off-premise access remains necessary.</p>
-        <p class="rs-p">Intermediaries: direct relationships with independent restaurants for the 90-day trial program. At 0.0% ABV, and where state rules allow, Ar0und can <a href={at(`${base}/map`, 'sell direct to stores and bars without a distributor')}>sell direct to stores and bars without a distributor</a>; a grocery distributor is an option once volume is proven. No exclusive national distributor is assumed at launch.</p>
+        <p class="rs-p">Intermediaries: partner bars buy from us directly, starting with independent restaurants in the 90-day trial program. At 0.0% ABV, and where state rules allow, Ar0und can <a href={at(`${base}/map`, 'sell direct to bars without a distributor')}>sell direct to bars without a distributor</a>. Stores are supplied through a distributor, which keeps about <a href={`${ps}#grocery-waterfall`}>{pricing.channels.grocery.distributorMarginPercent}% of what the store pays</a>. No exclusive national distributor is assumed at launch.</p>
       </section>
 
       <section class="rs__section">
         <h2 class="rs-h2">Retail strategy and potential retail partners</h2>
-        <p class="rs-p">Retail focus is grocery stores with existing non-alcoholic sections. Suggested shelf prices: <a href={at(r('pricing-strategy'), f('{{grocerySingle}}'))}>single can <span data-price="grocerySingle">{f('{{grocerySingle}}')}</span>, 4-pack <span data-price="grocery4pack">{f('{{grocery4pack}}')}</span></a>. The product sits next to other non-alcoholic cocktails and seltzers but is differentiated by authentic global recipes and 0.0% ABV.</p>
-        <p class="rs-p">No retail partners are signed yet. We start in New York with grocers that already stock non-alcoholic drinks: state rules vary, and the <a href={r('marketing-research-challenge')}>research</a> says to lean on bars and grocery stores before liquor stores in New York.</p>
+        <p class="rs-p">Coverage: selective at first, to protect the premium price, then intensive as the brand grows toward national and global reach. No retail partners are signed yet; these are the tiers we would approach.</p>
+        <ul class="rs-list">
+          <li><strong>Launch:</strong> independent bottle shops, zero-proof shops and specialty grocers in New York, local and regional stores that already carry non-alcoholic drinks.</li>
+          <li><strong>Growth:</strong> Whole Foods, and the non-alcoholic sections of liquor stores in larger chains where state rules allow (in New York, <a href={at(r('marketing-research-challenge'), 'bill S3836')}>bill S3836</a> would let licensed liquor stores sell them).</li>
+          <li><strong>Scale:</strong> Target and national grocery, plus airport and travel retail.</li>
+        </ul>
+        <p class="rs-p">Merchandising: Ar0und sits in the non-alcoholic or "better-for-you" cooler and also beside the spirits and mixers, where a shopper planning a cocktail will see it. Suggested shelf prices: <a href={at(ps, f('{{grocerySingle}}'))}>single can <span data-price="grocerySingle">{f('{{grocerySingle}}')}</span>, 4-pack <span data-price="grocery4pack">{f('{{grocery4pack}}')}</span></a>. Next to other non-alcoholic cocktails and seltzers, it stands out with authentic global recipes and 0.0% ABV.</p>
+        <p class="rs-p">Pricing link: the shelf price has to cover both the store's margin and the distributor's. On a {money(g4.cents)} 4-pack, Ar0und is paid <a href={`${ps}#grocery-waterfall`}>{money(Math.round(ch.grocery.revenueCents * g4.cans))}</a> after both, which is why grocery earns the least per can of our three channels.</p>
       </section>
 
       <section class="rs__section">
         <h2 class="rs-h2">Direct-to-consumer opportunities</h2>
-        <p class="rs-p">The online store is the repeat-purchase and trial channel, not the primary launch channel. Packs of 4, 8 and 12 plus the limited World Tour starter pack are available. <a href={at(`${base}/shop`, f('Free shipping on orders of {{freeShipping}} or more'))}>Free shipping starts at {f('{{freeShipping}}')}</a>. The store also supports the <a href={`${base}/rewards`}>rewards program</a> (demo only).</p>
+        <p class="rs-p">Brand website store: the repeat-purchase and trial channel, not the primary launch channel. Packs of 4, 8 and 12 plus the limited World Tour starter pack are available. <a href={at(`${base}/shop`, f('Free shipping on orders of {{freeShipping}} or more'))}>Free shipping starts at {f('{{freeShipping}}')}</a>. The store also supports the <a href={`${base}/rewards`}>rewards program</a> (demo only).</p>
+        <p class="rs-p">Subscription: a repeat-delivery option once first-year reorders show how often customers rebuy. No subscription price is set yet.</p>
+        <p class="rs-p">Tradeoff: online keeps more of each sale, <a href={`${ps}#contribution-table`}>{money(Math.round(ch.online.contributionCents))} a can against {money(Math.round(ch.grocery.contributionCents))} in grocery</a>, but every order pays <a href={`${ps}#channel-costs`}>{money(Math.round(ch.online.channelCostsCents))} a can</a> for shipping, the box, card fees and rewards, and the customer waits for delivery instead of picking it up at the shelf.</p>
         <p class="rs-p"><a class="text-link" href={`${base}/shop`}>Current shop →</a></p>
       </section>
 
       <section class="rs__section">
         <h2 class="rs-h2">Supply chain, inventory and fulfillment</h2>
-        <p class="rs-p">Cans are co-packed. Unit cost is <a href={`${r('pricing-strategy')}#unit-cost`}>{money(pricing.unitCostCents)} a can</a> (liquid, can and lid, label, co-packing, carrier, freight). Authentic ingredients may require import; the <a href={r('ethics-and-social-responsibility')}>Ethics page</a> commits to direct trade relationships and recycled materials.</p>
-        <p class="rs-p">Inventory approach for launch: small-batch production matched to 90-day bar trials. The <a href={`${r('pricing-strategy')}#a-projections`}>Year 1 forecast is {pricing.projections.year1Cans.toLocaleString('en-US')} cans</a>. A shelf life of <a href={at(r('b2b-buying-process'), 'at least nine months')}>at least nine months</a> supports both on-premise and grocery.</p>
-        <p class="rs-p">Fulfillment: direct shipping for online orders; case delivery to partner bars at <a href={at(`${base}/bars#case-pricing`, f('{{barCase}}'))}><span data-price="barCase">{f('{{barCase}}')}</span> for {pricing.skus.barCase.cans} cans, with {f('{{barDiscountPercent}}')} off orders of {f('{{barDiscountMinCases}}')} or more cases</a>.</p>
+        <p class="rs-p">Production: a contract canning facility (co-packer), so we don't have to invest in equipment. Unit cost is <a href={`${ps}#unit-cost`}>{money(pricing.unitCostCents)} a can</a> (liquid, can and lid, label, co-packing, carrier, freight).</p>
+        <p class="rs-p">Ingredients: sources vary by drink; suppliers come from each flavor's home region. The <a href={r('ethics-and-social-responsibility')}>Ethics page</a> commits to direct trade relationships and recycled materials.</p>
+        <p class="rs-p">Warehousing and fulfillment: a third-party logistics provider (3PL) stores the cans, ships online orders and ships to distributors; the <a href={`${ps}#a-fixed`}>warehouse line in Year 1 fixed costs</a> is our estimate for it. Partner bars get case delivery at <a href={at(`${base}/bars#case-pricing`, f('{{barCase}}'))}><span data-price="barCase">{f('{{barCase}}')}</span> for {pricing.skus.barCase.cans} cans, with {f('{{barDiscountPercent}}')} off orders of {f('{{barDiscountMinCases}}')} or more cases</a>.</p>
+        <p class="rs-p">Inventory: small production runs of the three launch flavors, matched to the 90-day bar trials, expanding as sales data comes in. The <a href={`${ps}#a-projections`}>Year 1 forecast is {pricing.projections.year1Cans.toLocaleString('en-US')} cans</a>. A shelf life of <a href={at(r('b2b-buying-process'), 'at least nine months')}>at least nine months</a> supports both on-premise and grocery.</p>
+      </section>
+
+      <section class="rs__section">
+        <h2 class="rs-h2">Rollout phases</h2>
+        <ol class="rs-list">
+          <li><strong>Website and regional launch:</strong> the online store, partner bars and launch-tier shops in New York.</li>
+          <li><strong>Expand:</strong> more specialty retail, more partner bars and online marketplaces.</li>
+          <li><strong>Scale:</strong> national grocery and travel retail.</li>
+        </ol>
       </section>
 
       <section class="rs__section">

@@ -10,6 +10,23 @@ Each number is one of three kinds. Know which kind you're quoting:
 
 ---
 
+## Grocery now goes through a distributor (changed December 6, 2026)
+
+The group's Google Site draft for Place says stores are supplied through a distributor, and that pricing must show the margin waterfall. The page now takes the distributor's 13% after the store's 28.21% (section 6). That changed these numbers:
+
+| Figure | Before | Now |
+|---|---|---|
+| Grocery, paid per can | $2.87 | **$2.50** |
+| Grocery contribution | $1.44 | **$1.08** |
+| Average contribution | $1.46 | **$1.36** |
+| Break-even | 60,617 cans (5,052 cases) | **65,074 cans (5,423 cases)** |
+| Year 1 profit | $22,752 | **$15,132** |
+| Margin of safety | 20% | **15%** |
+
+Bars and online are unchanged: bars still buy from us directly.
+
+---
+
 ## The 65% bar-visit figure (corrected December 6, 2026)
 
 The page now says "65% of all 51 respondents (33 of 51) go to a bar at least 1 to 3 times a month." The link opens our survey chart on the Marketing Decisions & Measurement page:
@@ -126,7 +143,7 @@ How solid the $1.34 is:
 
 "Paid per can" is what Ar0und receives:
 - **Online and bars:** the full price.
-- **Grocery:** the shelf price minus the store's 28.21%. We keep 71.79%.
+- **Grocery:** the shelf price minus the store's 28.21%, then minus the distributor's 13% of what the store pays. We keep 0.7179 × 0.87 = 62.46%.
 
 | Product | Paid per can | Math | Markup | Gross margin |
 |---|---|---|---|---|
@@ -135,8 +152,8 @@ How solid the $1.34 is:
 | 8-pack, online | $4.00 | $31.99 ÷ 8 | 198% | 66.5% |
 | 12-pack, online | $4.00 | $47.99 ÷ 12 | 198% | 66.5% |
 | Bar case of 12 | $3.00 | $36.00 ÷ 12 | 124% | 55.3% |
-| Single can, grocery | $3.58 | $4.99 × 0.7179 | 167% | 62.6% |
-| 4-pack, grocery | $2.87 | $15.99 × 0.7179 ÷ 4 = $2.8698 | 114% | 53.3% |
+| Single can, grocery | $3.12 | $4.99 × 0.7179 × 0.87 = $3.1166 | 133% | 57.0% |
+| 4-pack, grocery | $2.50 | $15.99 × 0.7179 × 0.87 ÷ 4 = $2.4967 | 86% | 46.3% |
 
 Example, 4-pack online:
 - Markup: ($3.9975 − $1.34) ÷ $1.34 = 1.983, so 198%.
@@ -148,6 +165,17 @@ Example, 4-pack online:
 - **Caveat:** it's Village's margin across everything it sells, not a beverage-only figure. We found no public beverage-specific grocery margin.
 - **Backup if asked whether 28% is typical** (not on the site): a Montana Department of Agriculture guide uses a worked example of a 34% store margin, and AgMRC says grocers aim for at least 25%.
 
+**The grocery waterfall (new, from the group's Google Site Place draft).** The draft says stores are supplied through a distributor, whose margin comes on top of the store's. The pricing page shows it as a table, one $15.99 4-pack:
+
+| Step | Math | Result |
+|---|---|---|
+| Shelf price | | $15.99 |
+| Store keeps 28.21% | $15.99 × 0.2821 = $4.51 | store pays the distributor $11.48 |
+| Distributor keeps 13% | $11.48 × 0.13 = $1.49 | Ar0und is paid **$9.99**, or $2.50 a can |
+
+**Where 13% comes from.** Eightx, "Retail Distribution Economics: Margin After the Middlemen" (Matt Putra, June 9, 2026). Its illustrative model sets the distributor at 13%, matching UNFI's reported 13.2% gross profit rate for the 13 weeks ended January 31, 2026 ($1,046M gross profit on $7,947M net sales). UNFI is the largest natural and specialty grocery distributor; its full-year rate was 13.3% to 13.6% from fiscal 2023 to 2025.
+- **Caveat:** it's UNFI's company-wide margin, not a beverage-only figure, and Eightx labels the model illustrative.
+
 ## 7. Contribution by channel
 
 Contribution = paid per can − unit cost − channel costs − 3% bartender royalty.
@@ -156,14 +184,14 @@ Contribution = paid per can − unit cost − channel costs − 3% bartender roy
 |---|---|---|---|---|---|---|
 | Bars | 47% | $3.00 | $1.34 | $0.00 | $0.09 | **$1.57** |
 | Online | 26.5% | $4.00 | $1.34 | $1.27 | $0.12 | **$1.27** |
-| Grocery | 26.5% | $2.87 | $1.34 | $0.00 | $0.09 | **$1.44** |
+| Grocery | 26.5% | $2.50 | $1.34 | $0.00 | $0.07 | **$1.08** |
 
 **Shares.** 47% bars is our projection. The other 53% is split evenly, 26.5% online and 26.5% grocery, copying Athletic Brewing at launch. Modern Retail (Gabriela Barkho, January 17, 2023) reported that when Athletic launched, about five years earlier, its revenue was split 50-50 between its own website and retailers. The same article says it has since shifted heavily toward stores.
 
 **Royalty.** Ours: each drink's bartender earns 3% of what Ar0und is paid for every can, in every channel.
 - Bars: 3% × $3.00 = $0.09
 - Online: 3% × $4.00 = $0.12
-- Grocery: 3% × $2.87 = $0.086, about $0.09
+- Grocery: 3% × $2.4967 = $0.075, about $0.07
 
 **Online channel costs, $1.27 a can.** Modeled as one free-shipping $47.99 12-pack order:
 
@@ -178,7 +206,7 @@ Contribution = paid per can − unit cost − channel costs − 3% bartender roy
 Contribution math:
 - Bars: $3.00 − $1.34 − $0.09 = $1.57
 - Online: $3.9992 − $1.34 − $1.27 − $0.12 = $1.27. It's a coincidence that online costs and online contribution are both $1.27.
-- Grocery: $2.8698 − $1.34 − $0.086 = $1.44
+- Grocery: $2.4967 − $1.34 − $0.075 = $1.08
 
 **Bar discount.** Bar contribution uses the full $36 case. With the 5% big-order discount, a can pays $2.85, and contribution falls to $2.85 − $1.34 − $0.09 = $1.42.
 
@@ -186,14 +214,14 @@ Contribution math:
 
 | Line | Math | Result |
 |---|---|---|
-| Average contribution | 0.47 × $1.57 + 0.265 × $1.27 + 0.265 × $1.44 | $1.4568, shown as **$1.46** |
-| Break-even point | $88,500 ÷ $1.46 = 60,616.4, rounded up | **60,617 cans**, or 60,617 ÷ 12 = **5,052 cases** |
+| Average contribution | 0.47 × $1.57 + 0.265 × $1.27 + 0.265 × $1.08 | $1.3609, shown as **$1.36** |
+| Break-even point | $88,500 ÷ $1.36 = 65,073.5, rounded up | **65,074 cans**, or 65,074 ÷ 12 = **5,423 cases** |
 | Year 1 forecast | Ours (projection) | **76,200 cans** |
-| Year 1 profit | 76,200 × $1.46 − $88,500 = $111,252 − $88,500 | **$22,752** |
-| Margin of safety | (76,200 − 60,617) ÷ 76,200 = 0.2045 | **20%**: sales can fall 20% below forecast before Ar0und loses money |
-| Cost–volume–profit | Each can past break-even adds the average contribution | **$1.46** |
+| Year 1 profit | 76,200 × $1.36 − $88,500 = $103,632 − $88,500 | **$15,132** |
+| Margin of safety | (76,200 − 65,074) ÷ 76,200 = 0.146 | **15%**: sales can fall 15% below forecast before Ar0und loses money |
+| Cost–volume–profit | Each can past break-even adds the average contribution | **$1.36** |
 
-**Rounding note.** The page divides by the rounded $1.46 so every formula checks on a calculator. With the unrounded $1.4568, break-even is about 60,750 cans, profit about $22,508, and the margin of safety still 20%. If someone's number is slightly off, that's why.
+**Rounding note.** The page divides by the rounded $1.36 so every formula checks on a calculator. With the unrounded $1.3609, break-even is about 65,031 cans, profit about $15,200, and the margin of safety still 15%. If someone's number is slightly off, that's why.
 
 **Forecast method: jury of executive opinion.** 76,200 is the team's combined estimate. Chapter 14 notes this method is quick and cheap but only as good as the judgment behind it. Trend analysis isn't possible without sales history.
 
@@ -263,7 +291,7 @@ A summary; no new numbers. It covers:
 - matching Lyre's, the closest competitor
 - staying under Ghia, the premium leader
 - positive contribution in every channel (section 7)
-- break-even in Year 1 with a 20% margin of safety (section 8)
+- break-even in Year 1 with a 15% margin of safety (section 8)
 
 ---
 
@@ -275,7 +303,7 @@ A summary; no new numbers. It covers:
 
 **"Is 47% bars realistic?"** It's ambitious. Athletic Brewing sells only about 10% on-premise. But the Food Institute (January 26, 2024) puts the beer category average at 41% on-premise, and our whole model leads with bartenders. The 90-day bar trial will tell us.
 
-**"What if you sell less than forecast?"** The 20% margin of safety means sales can fall to 60,617 cans before we lose money.
+**"What if you sell less than forecast?"** The 15% margin of safety means sales can fall to 65,074 cans before we lose money.
 
 **"Why Village Super Market's margin?"** We launch in New York, and Village runs Gourmet Garage stores in New York City. It's a published, dated figure (Supermarket News, December 4, 2026). It's company-wide, not beverage-only.
 
@@ -291,8 +319,10 @@ A summary; no new numbers. It covers:
 4. **The carrier may not fit.** The PakTech listing says it fits standard 202 cans; fit on our slim can isn't confirmed.
 5. **Shipping is Boylan's customer charge**, not a carrier rate.
 6. **The 28.21% is Village's whole-company margin.**
-7. **Our survey is a convenience sample** of 51, and the target group is 15 people.
-8. **The bar-visit figure was corrected** from 61.9% to the chart's 33 of 51 (65%), everywhere on the site.
+7. **The 13% distributor margin is UNFI's company-wide rate**, used in Eightx's illustrative model, not a quote from a distributor.
+8. **Trade spend isn't modelled.** The same Eightx model takes about 18% of wholesale revenue for store promotions and discounts. We don't subtract it separately; store promotions come out of the $50,000 launch promotion. If it were subtracted on top, grocery would earn even less per can.
+9. **Our survey is a convenience sample** of 51, and the target group is 15 people.
+10. **The bar-visit figure was corrected** from 61.9% to the chart's 33 of 51 (65%), everywhere on the site.
 
 ## Sources, as linked on the page
 
@@ -312,6 +342,7 @@ A summary; no new numbers. It covers:
 | GS1 US get-started guide | |
 | Insureon food business insurance cost | |
 | Supermarket News, Village Super Market | December 4, 2026 |
+| Eightx, Retail Distribution Economics (UNFI 13.2%) | June 9, 2026 |
 | Modern Retail, Athletic Brewing | January 17, 2023 |
 | Food Institute, Athletic Brewing | January 26, 2024 |
 | Target (Ghia), Total Wine (Lyre's), H-E-B (Mingle) | checked December 6, 2026 |

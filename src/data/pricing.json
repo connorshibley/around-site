@@ -189,7 +189,8 @@
       "name": "Grocery",
       "sharePercent": 26.5,
       "sku": "grocery4pack",
-      "retailerMarginPercent": 28.21
+      "retailerMarginPercent": 28.21,
+      "distributorMarginPercent": 13
     }
   },
   "sources": {
@@ -276,6 +277,10 @@
     "insureon": {
       "label": "Insureon: food and beverage businesses pay an average of $563 a year for general liability insurance",
       "url": "https://www.insureon.com/food-business-insurance/cost"
+    },
+    "eightxDistribution": {
+      "label": "Eightx, retail distribution economics: a distributor keeps about 13% of what the store pays, set to UNFI's reported 13.2% gross profit rate (Jun 9, 2026, illustrative model)",
+      "url": "https://eightx.co/blog/cpg-retail-distribution-margins"
     },
     "eightxSetup": {
       "label": "Eightx: a simple shelf-stable co-packer setup fee is near $2,000 (Jun 9, 2026)",

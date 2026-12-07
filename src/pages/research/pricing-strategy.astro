@@ -18,7 +18,14 @@ const pct = (n, d = 1) => `${n.toFixed(d)}%`;
 const margin = pricing.targetMarginPercent;
 const floorPerCan = Math.round(unit / (1 - margin / 100));
 const perCan4 = skus['4pack'].cents / skus['4pack'].cans;
-const groceryKeep = 1 - pricing.channels.grocery.retailerMarginPercent / 100;
+const grocery = pricing.channels.grocery;
+const groceryKeep = (1 - grocery.retailerMarginPercent / 100) * (1 - grocery.distributorMarginPercent / 100);
+// The grocery waterfall, rounded to the cent at each step so it adds up on a calculator.
+const g4 = skus.grocery4pack.cents;
+const storeCut = Math.round((g4 * grocery.retailerMarginPercent) / 100);
+const storePays = g4 - storeCut;
+const distCut = Math.round((storePays * grocery.distributorMarginPercent) / 100);
+const g4Paid = storePays - distCut;
 // Where each of our own figures is shown, so a click lands on and highlights it.
 const shop = `${base}/shop`;
 const ours = {
@@ -36,7 +43,7 @@ const ours = {
 const md = `${base}/research/marketing-decisions-and-measurement`;
 
 // What Ar0und is paid per can for each product (grocery: shelf price less the store's margin).
-const priceHref = (key, channel) => (channel.startsWith('Grocery') ? S.villageMargin.url : ours[key]);
+const priceHref = (key, channel) => (channel.startsWith('Grocery') ? '#grocery-waterfall' : ours[key]);
 const productRows = ['4pack', 'starter', '8pack', '12pack', 'barCase', 'grocerySingle', 'grocery4pack'].map((key) => {
   const s = skus[key];
   const paid = (s.cents * (s.channel.startsWith('Grocery') ? groceryKeep : 1)) / s.cans;
@@ -145,7 +152,15 @@ const { perBarWeek, ordersWeek, perStoreWeek } = weeklyForecast(pricing, skus);
 
       <section class="rs__section">
         <h2 class="rs-h2">Markup and gross margin</h2>
-        <p class="rs-p" id="markup-formula">Markup = (price − cost) ÷ cost. Gross margin = (price − cost) ÷ price. Grocery uses what Ar0und is paid after the store keeps <a href={S.villageMargin.url}>{pct(pricing.channels.grocery.retailerMarginPercent, 2)}</a>.</p>
+        <p class="rs-p" id="markup-formula">Markup = (price − cost) ÷ cost. Gross margin = (price − cost) ÷ price. Grocery uses what Ar0und is paid after the store and the distributor take their margins:</p>
+        <table class="rs-table rs-table--keyed" id="grocery-waterfall">
+          <caption>Grocery price waterfall, one 4-pack</caption>
+          <tbody>
+            <tr><th scope="row">Shelf price</th><td><a href={ours.grocery4pack}>{money(g4)}</a></td></tr>
+            <tr><th scope="row">Store keeps <a href={S.villageMargin.url}>{pct(grocery.retailerMarginPercent, 2)}</a></th><td>− {money(storeCut)}, so the store pays the distributor {money(storePays)}</td></tr>
+            <tr><th scope="row">Distributor keeps <a href={S.eightxDistribution.url}>{grocery.distributorMarginPercent}%</a></th><td>− {money(distCut)}, so Ar0und is paid <strong>{money(g4Paid)}</strong>, or {money(Math.round(g4Paid / skus.grocery4pack.cans))} a can</td></tr>
+          </tbody>
+        </table>
         <table class="rs-table rs-table--stack">
           <thead><tr><th scope="col">Product</th><th scope="col">Ar0und is paid per can</th><th scope="col">Unit cost</th><th scope="col">Markup</th><th scope="col">Gross margin</th></tr></thead>
           <tbody>
@@ -181,7 +196,7 @@ const { perBarWeek, ordersWeek, perStoreWeek } = weeklyForecast(pricing, skus);
             ))}
           </tbody>
         </table>
-        <p class="rs-p" id="channel-costs">Online is a free-shipping {money(skus[online.sku].cents)} 12-pack: <a href={S.boylanShipping.url}>{money(online.shippingCents)} FedEx Ground</a>, a <a href={S.ulineBox.url}>{money(online.boxCents)} box</a>, the <a href={S.stripe.url}>{online.cardPercent}% + {online.cardFixedCents}¢ card fee</a>, and 5% <a href={ours.points}>rewards</a>. Grocery is a {money(skus.grocery4pack.cents)} 4-pack less the <a href={S.villageMargin.url}>store's {pct(pricing.channels.grocery.retailerMarginPercent, 2)}</a>. Bars pay the full <a href={ours.barCase}>{money(skus.barCase.cents)} case</a>.</p>
+        <p class="rs-p" id="channel-costs">Online is a free-shipping {money(skus[online.sku].cents)} 12-pack: <a href={S.boylanShipping.url}>{money(online.shippingCents)} FedEx Ground</a>, a <a href={S.ulineBox.url}>{money(online.boxCents)} box</a>, the <a href={S.stripe.url}>{online.cardPercent}% + {online.cardFixedCents}¢ card fee</a>, and 5% <a href={ours.points}>rewards</a>. Grocery is a {money(skus.grocery4pack.cents)} 4-pack less the store's {pct(grocery.retailerMarginPercent, 2)} and the distributor's {grocery.distributorMarginPercent}% (<a href="#grocery-waterfall">waterfall</a>). Bars pay the full <a href={ours.barCase}>{money(skus.barCase.cents)} case</a>.</p>
       </section>
 
       <section class="rs__section" id="break-even">
@@ -246,7 +261,7 @@ const { perBarWeek, ordersWeek, perStoreWeek } = weeklyForecast(pricing, skus);
           <li id="a-projections"><strong>Projections (ours):</strong> {pricing.projections.year1Cans.toLocaleString('en-US')} cans in Year 1 and {pricing.channels.bars.sharePercent}% of them to bars. Leading with bars comes from our <a href={`${base}/research/target-market-decision`}>target market decision</a>. The {fc.exampleBars} bars and {fc.exampleStores} stores in the forecast check are illustrative.</li>
           <li id="a-fixed"><strong>Fixed costs:</strong> {money(pricing.projections.fixedCostsCents, { whole: true })} in Year 1. Lines with a source use published prices; the {money(pricing.projections.launchPromotionCents, { whole: true })} launch promotion, recipe fees, trial samples, website, storage and trademark are our estimates, and the contingency is what remains of the budget.</li>
           <li id="a-split"><strong>Channel split:</strong> the rest is split 50/50 online and grocery, as <a href={S.athleticSplit.url}>Athletic Brewing's revenue was at launch</a>. For comparison, bars are only <a href={S.athleticOnPremise.url}>about 10% of Athletic's sales</a> today, so 47% is ambitious.</li>
-          <li id="a-grocery"><strong>Grocery margin:</strong> the store keeps <a href={S.villageMargin.url}>{pct(pricing.channels.grocery.retailerMarginPercent, 2)}</a>, the gross margin of Village Super Market, which runs stores in New York City. We sell to stores directly, without a distributor.</li>
+          <li id="a-grocery"><strong>Grocery margins:</strong> the store keeps <a href={S.villageMargin.url}>{pct(grocery.retailerMarginPercent, 2)}</a>, the gross margin of Village Super Market, which runs stores in New York City. Stores are supplied through a distributor, which keeps <a href={S.eightxDistribution.url}>{grocery.distributorMarginPercent}%</a> of what the store pays: Eightx's illustrative model, set to UNFI's reported 13.2% gross profit rate. The same model also sets aside about 18% for trade spend (store promotions and discounts); we don't model that separately, and store promotions come out of the {money(pricing.projections.launchPromotionCents, { whole: true })} launch promotion.</li>
           <li id="a-online"><strong>Online:</strong> modelled as one free-shipping 12-pack order, with rewards counted as if every online customer redeems them.</li>
           <li id="a-bars"><strong>Bars:</strong> contribution uses the full case price; the <a href={ours.barDiscount}>{pricing.barVolumeDiscount.percentOff}% discount</a> on large orders would lower it.</li>
           <li id="a-estimates"><strong>Costs without a public source:</strong> the <a href="#cost-label">{money(5)} label</a> and <a href="#cost-freight">{money(35)} freight</a> are our estimates. The can lid price is for a 202 lid, the nearest size listed. Liquid and co-packing come from an illustrative industry model, not a quote.</li>
