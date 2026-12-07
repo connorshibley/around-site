@@ -32,9 +32,12 @@
    ]
   },
   {
-   "title": "Pricing",
+   "title": "Unit 4",
    "pages": [
-    "pricing-strategy"
+    "product",
+    "pricing-strategy",
+    "where-to-buy",
+    "campaign"
    ]
   }
  ],
@@ -2953,8 +2956,26 @@
   },
   "pricing-strategy": {
    "title": "Pricing Strategy",
-   "unit": "Pricing",
+   "unit": "Unit 4",
    "custom": true
+  },
+  "product": {
+   "title": "Product Strategy",
+   "unit": "Unit 4",
+   "custom": true,
+   "path": "/product"
+  },
+  "where-to-buy": {
+   "title": "Where to Buy",
+   "unit": "Unit 4",
+   "custom": true,
+   "path": "/where-to-buy"
+  },
+  "campaign": {
+   "title": "Campaign",
+   "unit": "Unit 4",
+   "custom": true,
+   "path": "/campaign"
   }
  },
  "home": {

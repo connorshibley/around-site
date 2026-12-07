@@ -5,7 +5,7 @@ import '../styles/tokens.css';
 import Wordmark from '../components/Wordmark.astro';
 
 const {
-  title = 'Ar0und. Sip the world.',
+  title = 'Ar0und. Sip the World.',
   description = 'Non-alcoholic canned cocktails built on traditional drinks from around the world.',
   home = false, // the home page carries its own footer inside its last act
   cta = true, // hide the "Shop the cans" button on pages that are already the shop
@@ -13,6 +13,7 @@ const {
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const links = [
   { href: `${base}/product`, label: 'Product' },
+  { href: `${base}/research/pricing-strategy`, label: 'Pricing' },
   { href: `${base}/where-to-buy`, label: 'Where to buy' },
   { href: `${base}/campaign`, label: 'Campaign' },
   { href: `${base}/shop`, label: 'Shop' },
@@ -20,7 +21,6 @@ const links = [
   { href: `${base}/rewards`, label: 'Rewards' },
   { href: `${base}/bars`, label: 'For bars' },
   { href: `${base}/research`, label: 'Research' },
-  { href: `${base}/research/pricing-strategy`, label: 'Pricing' },
 ];
 ---
 <!doctype html>

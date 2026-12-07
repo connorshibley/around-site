@@ -1,0 +1,24 @@
+---
+// Previous / next links through the research, in the order of research.units.
+// Pages with a `path` (the Unit 4 pages) live outside /research.
+import research from '../../data/research.json';
+
+const { slug } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const order = research.units.flatMap((u) => u.pages);
+const i = order.indexOf(slug);
+const prev = order[i - 1];
+const next = order[i + 1];
+const href = (s) => `${base}${research.pages[s].path ?? `/research/${s}`}`;
+const title = (s) => research.pages[s].title;
+---
+<nav class="rs__pager" aria-label="More research pages">
+  {prev ? (
+    <a class="rs__pager-link" href={href(prev)}><span>Previous</span>{title(prev)}</a>
+  ) : <span></span>}
+  {next ? (
+    <a class="rs__pager-link rs__pager-link--next" href={href(next)}><span>Next</span>{title(next)}</a>
+  ) : (
+    <a class="rs__pager-link rs__pager-link--next" href={`${base}/research`}><span>Back to</span>All research</a>
+  )}
+</nav>

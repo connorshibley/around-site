@@ -2,6 +2,7 @@
 // Unit 4 · Product. Written by Bella from the group's Units 1–3 research
 // (handoff of 6 Dec 2026); every claim links to the research page it comes from.
 import Base from '../layouts/Base.astro';
+import Pager from '../components/research/Pager.astro';
 import pricing from '../data/pricing.json';
 import '../styles/inner.css';
 import '../styles/research.css';
@@ -11,16 +12,20 @@ const r = (slug) => `${base}/research/${slug}`;
 const barShare = pricing.channels.bars.sharePercent;
 ---
 <Base
-  title="Product strategy. Ar0und."
+  title="Product Strategy. Ar0und research."
   description="Ar0und product strategy: final concept, features, branding, packaging, differentiation and product life cycle."
 >
   <main id="main" class="page rs">
-    <div class="sc-wrap rs__article">
-      <header class="sc-stack">
-        <p class="sc-label">Unit 4 · Product</p>
-        <h1 class="sc-display rs__title">Product strategy.</h1>
-        <p class="sc-lede">Ar0und rebuilds traditional upscale cocktails from around the globe as pre-made, alcohol-free, canned and sealed drinks ready for any occasion. The final concept reflects the team's Unit 1–3 work on competition, the Moderating Explorer target, and the decision to lead with authentic global recipes.</p>
-      </header>
+    <article class="sc-wrap rs__article">
+      <nav class="rs__crumbs" aria-label="Breadcrumb">
+        <a href={`${base}/research`}>Research</a>
+        <span aria-hidden="true">/</span>
+        <span>Unit 4</span>
+      </nav>
+      <h1 class="sc-display rs__title">Product Strategy</h1>
+      <section class="rs__section">
+        <p class="rs-p">Ar0und rebuilds traditional upscale cocktails from around the globe as pre-made, alcohol-free, canned and sealed drinks ready for any occasion. The final concept reflects the team's Unit 1–3 work on competition, the Moderating Explorer target, and the decision to lead with authentic global recipes.</p>
+      </section>
 
       <section class="rs__section">
         <h2 class="rs-h2">Final product concept, features and customer benefits</h2>
@@ -64,6 +69,7 @@ const barShare = pricing.channels.bars.sharePercent;
         <h2 class="rs-h2">Strategic consideration</h2>
         <p class="rs-p">The final product directly reflects Unit 1–3 learning: competitors own bottled spirits or American-profile alternatives, while authentic global ready-to-drink cocktails remain underserved; the target wants taste first and a drink that looks and feels worth ordering; and <a href={r('consumer-decision-process')}>the bartender pour is the highest-influence moment</a>. Concentrated marketing on Moderating Explorers with a 0.0% ABV, bartender-partnered ready-to-drink line is the response.</p>
       </section>
-    </div>
+      <Pager slug="product" />
+    </article>
   </main>
 </Base>

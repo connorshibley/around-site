@@ -3,6 +3,7 @@
 // Contemporary Marketing 20e, Chapters 13 and 14). Every number is read from
 // src/data/pricing.json or worked out from it, and links to its source.
 import Base from '../../layouts/Base.astro';
+import Pager from '../../components/research/Pager.astro';
 import pricing from '../../data/pricing.json';
 import { money, channelRows, breakEven } from '../../lib/pricing.js';
 import '../../styles/inner.css';
@@ -50,10 +51,12 @@ const perStoreWeek = Math.round(chanCans('grocery') / 52 / fc.exampleStores);
       <nav class="rs__crumbs" aria-label="Breadcrumb">
         <a href={`${base}/research`}>Research</a>
         <span aria-hidden="true">/</span>
-        <span>Pricing</span>
+        <span>Unit 4</span>
       </nav>
       <h1 class="sc-display rs__title">Pricing Strategy</h1>
-      <p class="rs-p">Chapters 13 and 14. Every figure links to where it comes from. Figures marked <a href="#assumptions">projection</a> are our own plan.</p>
+      <section class="rs__section">
+        <p class="rs-p">Chapters 13 and 14. Every figure links to where it comes from. Figures marked <a href="#assumptions">projection</a> are our own plan.</p>
+      </section>
 
       <section class="rs__section">
         <h2 class="rs-h2">Price</h2>
@@ -249,10 +252,7 @@ const perStoreWeek = Math.round(chanCans('grocery') / 52 / fc.exampleStores);
         </ul>
       </section>
 
-      <nav class="rs__pager" aria-label="More research pages">
-        <a class="rs__pager-link" href={`${base}/research/marketing-decisions-and-measurement`}><span>Previous</span>Marketing Decisions &amp; Measurement</a>
-        <a class="rs__pager-link rs__pager-link--next" href={`${base}/research`}><span>Back to</span>All research</a>
-      </nav>
+      <Pager slug="pricing-strategy" />
     </article>
   </main>
 </Base>
