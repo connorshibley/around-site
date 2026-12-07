@@ -38,13 +38,13 @@
     },
     "grocerySingle": {
       "name": "Single can",
-      "channel": "Grocery, suggested shelf price",
+      "channel": "Grocery",
       "cents": 499,
       "cans": 1
     },
     "grocery4pack": {
       "name": "4-pack",
-      "channel": "Grocery, suggested shelf price",
+      "channel": "Grocery",
       "cents": 1599,
       "cans": 4
     }
