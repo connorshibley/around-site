@@ -276,7 +276,7 @@ Shelf prices vary by store and date.
 
 ## 12. Strategic consideration
 
-A summary; no new numbers. A fair price for an authentic drink, matched to our closest competitor, positive contribution in every channel, and break-even in Year 1 with about a 12% margin of safety.
+A summary; no new numbers. A fair price for an authentic drink, matched to our closest competitor, positive contribution in every channel, and break-even in Year 1 with about a 15% margin of safety.
 
 ---
 
