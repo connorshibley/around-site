@@ -4,6 +4,8 @@
 // pricing.json.
 import Base from '../layouts/Base.astro';
 import Pager from '../components/research/Pager.astro';
+import Wordmark from '../components/Wordmark.astro';
+import { drinks } from '../data/drinks.js';
 import pricing from '../data/pricing.json';
 import { fill, breakEven } from '../lib/pricing.js';
 import { at } from '../lib/links.js';
@@ -63,12 +65,44 @@ const cans = (n) => n.toLocaleString('en-US');
         </ul>
       </section>
 
-      <section class="rs__section">
+      <section class="rs__section" id="assets">
         <h2 class="rs-h2">Promotional campaign assets</h2>
-        <p class="rs-p">Two original assets share the same brand identity and message.</p>
-        <p class="rs-p"><strong>Asset 1: campaign posters</strong> ("Taste Mexico", "Taste Italy", "Taste Japan"). Our <a href={r('social-media-strategy')}>existing posters</a> show the can in a setting that evokes the country. They carry the authentic-global message and work in digital ads, in-bar displays and social.</p>
-        <p class="rs-p"><strong>Asset 2: bartender pour story, a social series.</strong> A short video or carousel of a partner bartender telling the origin of one drink while pouring it. It reinforces the highest-influence moment and the royalty and credit model. Partner bartenders are chosen during the 90-day trial.</p>
-        <p class="rs-p">Other assets already on the site (can renders, the home-page experience, the <a href={`${base}/brand`}>brand mark</a>) can be reused for consistency.</p>
+        <p class="rs-p">Two original assets share one brand identity, one message ("A real cocktail from a real place. Zero proof.") and one call to action: <strong>ask your bartender for an Ar0und</strong>, the on-premise trial that is our primary objective.</p>
+
+        <h3 class="rs-h3">Asset 1: "Taste" campaign posters (advertising)</h3>
+        <div class="posters">
+          {drinks.map((d) => (
+            <figure class="poster">
+              <img src={`${base}/posters/${d.key}.jpg`} alt={`Campaign poster: Taste ${d.country}. The ${d.name} can beside the drink poured over ice.`} width="1206" height="1480" loading="lazy" decoding="async" />
+              <a class="poster__cta" href={`${base}/drinks/${d.key}`}>Ask your bartender for the {d.short}</a>
+            </figure>
+          ))}
+        </div>
+        <p class="rs-p">Each poster shows the can in a setting from its country and ends on the same ask. They run as Instagram and TikTok ads and as in-bar displays at partner restaurants. Measured by ad clicks and by trial orders at partner bars during the 90-day trial.</p>
+
+        <h3 class="rs-h3">Asset 2: bar table tent (personal selling and sales promotion)</h3>
+        <figure class="tent-wrap">
+          <div class="tent">
+            <p class="tent__brand"><Wordmark /></p>
+            <p class="tent__kicker">Sip the World</p>
+            <p class="tent__head">A real cocktail from a real place. <em>Zero proof.</em></p>
+            <ul class="tent__cans">
+              {drinks.map((d) => (
+                <li>
+                  <img src={`${base}/cans/${d.key}.png`} alt="" width="720" height="1130" loading="lazy" decoding="async" />
+                  <span class="tent__country">{d.country}</span>
+                  <span class="tent__drink">{d.name}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="tent__credit">Each recipe is credited to a bartender from its country.</p>
+            <p class="tent__cta">Ask your bartender for an Ar0und.</p>
+            <p class="tent__foot">Take it home: the <a href={`${base}/shop#starter-title`}>World Tour starter pack</a> ships free. #SipTheWorld</p>
+          </div>
+          <figcaption class="rs-p">Printed 4 × 6 in for partner-bar tables during the 90-day trial. The bartender's recommendation does the selling; the tent starts the conversation and points the next purchase to the starter pack. Measured by trial orders at each partner bar and starter-pack orders after a bar visit.</figcaption>
+        </figure>
+
+        <p class="rs-p">Next: the bartender pour-story social series, a partner bartender telling a drink's origin while pouring it, filmed with partner bartenders during the trial. Other assets already on the site (can renders, the home-page experience, the <a href={`${base}/brand`}>brand mark</a>) keep the look consistent.</p>
       </section>
 
       <section class="rs__section">
@@ -92,3 +126,46 @@ const cans = (n) => n.toLocaleString('en-US');
     </article>
   </main>
 </Base>
+
+<style>
+  .posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sc-4); margin-top: var(--sc-4); }
+  .poster { margin: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--sc-r-md); box-shadow: var(--sc-e2); background: var(--ar-brick-deep); }
+  /* One size for all three; Japan's poster is shorter, so it loses a little at the sides. */
+  .poster img { display: block; width: 100%; height: auto; aspect-ratio: 1206 / 1480; object-fit: cover; }
+  .poster__cta { padding: var(--sc-3) var(--sc-4); color: var(--sc-ink); font-weight: 650; font-size: var(--sc-t-sm); text-align: center; text-decoration: none; }
+  .poster__cta::after { content: ' →'; }
+  .poster__cta:hover { background: var(--ar-brick); }
+
+  .tent-wrap { margin: var(--sc-4) 0 0; display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: var(--sc-6); align-items: center; }
+  .tent-wrap figcaption { margin: 0; }
+  /* A 4 x 6 in card, so sizes are fixed rather than fluid. */
+  .tent {
+    aspect-ratio: 2 / 3;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--sc-2);
+    padding: var(--sc-5) var(--sc-4);
+    border: 1px solid color-mix(in oklab, var(--sc-ink) 14%, transparent);
+    border-radius: var(--sc-r-md);
+    background: radial-gradient(90% 60% at 50% 42%, color-mix(in oklab, var(--ar-brick) 45%, var(--sc-canvas)), var(--sc-canvas) 80%);
+    box-shadow: var(--sc-e2);
+    color: var(--sc-ink); text-align: center;
+  }
+  .tent p { margin: 0; }
+  .tent__brand :global(.wordmark) { font-size: 1.9rem; }
+  .tent__kicker { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sc-ink-soft); }
+  .tent__head { font-family: var(--sc-font-display); font-size: 1.45rem; line-height: 1.15; text-wrap: balance; }
+  .tent__head em { display: block; color: var(--sc-accent); }
+  .tent__cans { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sc-2); }
+  .tent__cans li { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .tent__cans img { width: 68%; height: auto; }
+  .tent__country { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+  .tent__drink { font-size: 0.66rem; line-height: 1.25; color: var(--sc-ink-soft); }
+  .tent__credit { font-size: 0.74rem; color: var(--sc-ink-soft); }
+  .tent__cta { width: 100%; padding: var(--sc-3); border-radius: var(--sc-r-sm); background: var(--sc-accent); color: var(--sc-accent-ink); font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
+  .tent__foot { font-size: 0.68rem; color: var(--sc-ink-soft); }
+  .tent__foot a { color: var(--sc-ink); }
+
+  @media (max-width: 720px) {
+    .posters { grid-template-columns: minmax(0, 22rem); justify-content: center; }
+    .tent-wrap { grid-template-columns: minmax(0, 22rem); justify-content: center; }
+  }
+</style>
