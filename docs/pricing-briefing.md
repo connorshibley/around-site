@@ -319,6 +319,144 @@ A summary; no new numbers. A fair price for an authentic drink, matched to our c
 
 If you change a price, every one of these pages updates from the same file, so the site can't contradict itself.
 
+## Our estimates, one by one: what each is based on
+
+Every number marked "our estimate" is listed here, with:
+- what it pays for,
+- the closest public benchmark (each quote rechecked on its page on December 7, 2026),
+- an honest read of whether it looks low, fair or high,
+- a line you can say if asked.
+
+None of these are quotes from suppliers. A real quote would replace each one.
+
+**The short version:**
+- Three estimates match a public benchmark well: trademark, website and photos, storage.
+- Two look generous: freight, and the launch promotion as a share of revenue.
+- One probably looks low: the label.
+- Three have no public benchmark at all: recipe fees, bars per week, stores per week. Those rest on our own arithmetic.
+
+### Label: $0.05 a can (variable)
+
+- **What it pays for:** decorating each blank can with our design.
+- **Public benchmark:** no seller publishes a per-can price for small runs; they quote case by case. What is published compares methods:
+  - Resource Label (a pressure-sensitive label maker, 2018): "Sleeves average 25% more expensive than pressure-sensitive labels".
+  - Nations Brewing (a contract brewer's guide): shrink-sleeve cans run "2-2.5x the unit cost of traditional printed cans", with minimums of "about 7,000 pieces". Digital-print cans are "3x or even higher".
+  - Eightx: cans "run about $0.08 to $0.16 each … before you add labels".
+- **Honest read:** probably low. $0.05 only works for a simple pressure-sensitive label. A shrink sleeve would cost more.
+- **What it would change:** at $0.15 a label, the unit cost is $1.44. Every channel earns $0.10 less a can, break-even rises to about 72,500 cans, and the margin of safety falls to about 5%.
+- **If asked:** "It assumes a simple pressure-sensitive label. No supplier publishes small-run prices, so it's our estimate and the first line we'd get quoted."
+
+### Freight to warehouse: $0.35 a can (variable)
+
+- **What it pays for:** trucking filled cans from the co-packer (Saratoga Springs) to the warehouse near New York City.
+- **Public benchmark:**
+  - Eightx's model puts "freight and warehousing (about $0.35)" on a $2.50 can. That is freight and warehousing combined, so it's the same number covering more.
+  - Red Stag Fulfillment (July 2026): less-than-truckload freight averages "$120-$250" a pallet.
+  - At $0.35 a can, one $250 pallet shipment breaks even at about 715 cans (250 ÷ 0.35). A pallet carries far more than that: a pallet of empty slim cans alone holds 9,962 (TricorBraun, the source of our can price).
+- **Honest read:** generous for trucking alone. Read it as freight plus handling: inbound ingredient freight and the warehouse's receiving and pick fees, none of which we list separately.
+- **What it would change:** at $0.10, break-even drops to about 56,300 cans and the margin of safety rises to about 26%.
+- **If asked:** "We used the industry model's $0.35 for freight and warehousing. Trucking alone should cost less, so it's a cushion that also covers handling fees."
+- **Label and freight together:** if the label is $0.10 too low and freight $0.25 too high, the net is $0.15 a can in our favor.
+
+### Launch promotion: $50,000 (fixed)
+
+- **What it pays for:** the campaign: Instagram and TikTok ads, creator content and in-bar displays. It also has to cover store promotions (trade spend), which we don't model separately.
+- **Public benchmark:** Eightx (May 2026) recommends 10–20% of revenue for food and beverage brands under $5 million. Its pooled median for public food and beverage companies is 14.49%, but that's only two companies.
+- **Our math:** Year 1 revenue is about $235,000 (76,200 cans at each channel's price), so $50,000 is about 21%. Eightx's 10–20% would be about $23,500–$47,000.
+- **Honest read:** a little above the marketing guidance, but it also covers trade spend, which Eightx's unit-economics model sets at about 18% on its own. So it's lean, if anything, for both jobs.
+- **If asked:** "It's about 21% of Year 1 revenue. Eightx suggests 10–20% for marketing alone, and ours also has to pay for store promotions."
+
+### Trademark application: $350 (fixed)
+
+- **Public benchmark:** USPTO, effective January 18, 2025: "Base application (Sections 1 and 44), per class", $350. We'd file one class: Class 32, non-alcoholic beverages.
+- **Surcharges:** $100 per class if the application lacks required information. $200 per class if we write our own description instead of picking one from the USPTO's ID Manual.
+- **Honest read:** exact for a clean one-class filing. It excludes a lawyer and later filings.
+- **If asked:** "It's the USPTO's base fee for one class. A lawyer would cost extra."
+
+### Website build and product photography: $5,000 (fixed)
+
+- **Public benchmark:**
+  - Shopify (December 2026): "paid themes range from $100 to $500".
+  - Shopify on photography: "$500 to $3,000 per day", or "between $50 and $350" per image.
+- **One way it adds up:** a $500 theme plus a full-day shoot at the top rate ($3,000) is $3,500, which leaves $1,500 for setup, apps and edits.
+- **Honest read:** fair for a small brand using a ready-made Shopify theme. Not enough for a custom-built site from an agency.
+- **If asked:** "A paid Shopify theme tops out around $500 and a product photographer around $3,000 a day, so $5,000 covers both with room for setup."
+
+### Bartender recipe fees: 3 × $2,500 (fixed)
+
+- **What it pays for:** a one-time fee to each partner bartender for the recipe and the right to put their name on the can. It's on top of their 3% royalty.
+- **Public benchmark:** none found. Consultants price recipe work case by case. Marketplace rates we saw couldn't be verified, so we don't cite them.
+- **Our math:** the 3% royalty pays the three bartenders about $7,060 in Year 1, about $2,350 each. The upfront fee is roughly one year of royalties.
+- **Honest read:** our judgment, with no market rate behind it.
+- **If asked:** "There's no published rate for licensing a signature recipe, so we set it at about one year of each bartender's royalty."
+
+### 90-day bar trial samples and tastings: $9,000 (fixed)
+
+- **What it pays for:** free product and staffed tastings at partner bars during the trial.
+- **Public benchmark:**
+  - T-ROC Global, a demo-staffing agency (2026): a "Standard sampling demo (per shift)" costs $300–700 for one 4–8 hour shift.
+  - Brand ambassadors cost "$20-45 per ambassador hour fully loaded". T-ROC also says it has "no published rate card", so these are its stated ranges.
+- **One way it adds up (ours):**
+  - One $300 tasting shift at each of 25 bars: $7,500.
+  - One free case of 12 cans per bar at our $1.34 cost: 25 × 12 × $1.34 = $402.
+  - Total $7,902, which leaves about $1,100 spare.
+- **Honest read:** fair at the low end of the agency range. At the $700 top rate, 25 shifts would cost $17,500.
+- **If asked:** "It's one staffed tasting per bar at the low end of agency rates, plus a free case each."
+
+### Warehouse storage: $500 a month (fixed)
+
+- **Public benchmark:**
+  - Cart.com (July 2025): pallet storage is about $22.50 a pallet a month for a small account (about 50 pallets).
+  - A food-grade warehouse in Dayton, NJ (WareMatch listing): "Starting from $22.00 per Standard Pallet/Month".
+- **Our math:** $500 ÷ $22.50 is about 22 pallet spaces a month. With small production runs, we hold only a part of Year 1's 76,200 cans at once.
+- **Honest read:** fair for storage. The 3PL's receiving and picking fees are extra; the freight line's cushion covers them.
+- **If asked:** "Warehouses near New York list pallet storage at about $22 a month, so $500 holds about 22 pallets."
+
+### Contingency: $3,349 (fixed)
+
+Not an estimate. It's whatever is left of the $88,500 budget after the other lines.
+
+### The Year 1 forecast: 76,200 cans
+
+- **What it's based on:** jury of executive opinion, our team's combined judgment, checked against how many bars and stores that would take.
+
+| Channel | Our forecast | At break-even (67,046 cans) |
+|---|---|---|
+| Bars (25) | about 28 cans per bar a week, about 4 a day | about 24 a week |
+| Online | about 32 twelve-pack orders a week | about 28 a week |
+| Grocery (15 stores) | about 26 cans per store a week, about 6–7 four-packs | about 23 a week |
+
+- **Public benchmarks:**
+  - **Per-bar and per-store sales:** none free. SPINS and Circana sell store-level sales rates as paid data. Say so if asked.
+  - **Online:** Shogun (October 2026) reports Shopify food and beverage stores convert at a "2.99% median CVR" (conversion rate). At that rate, 32 orders a week needs about 1,080 visits to the site a week. Shogun's "$174 median AOV" (average order value) is much bigger than our $45.99 12-pack, so we don't lean on that number.
+  - **Year 1 volume:** Entrepreneur (February 2026): "Athletic Brewing sold just 875 barrels in its first year." That's about 102,700 liters. Our 76,200 cans are 19,050 liters, about 19% of Athletic's first year, and Athletic had its own brewery and distributors.
+- **What it would change:** sales 10% under forecast still make about $2,100. At 20% under, we lose about $7,900. Break-even is about 12% under.
+- **If asked:** "It's our team's judgment, not data; we have no sales history yet. It's about 4 cans a day per bar, and about a fifth of what Athletic Brewing sold in its first year. The 90-day bar trial replaces it with real numbers."
+
+### Bar share: 47% of cans
+
+- **What it's based on:** our Unit 3 decision to lead with bars.
+- **Benchmark against us:** the Food Institute says Athletic Brewing sells about 10% on-premise, against a 41% beer-category average.
+- **If asked:** say it's ambitious and that the strategy depends on bartenders.
+
+### Target margin: 65%
+
+- **What it's based on:** a goal we set. It's used only to check the price floor in the margin method.
+- **Benchmark against us:** Eightx: "Beverage gross margins cluster in the 45 to 55 percent band."
+  - Online clears 65% (66.5% on the 4-pack, 65.0% on the 12-pack).
+  - Bars earn about 55%: ($3.00 − $1.34) ÷ $3.00.
+  - Grocery earns about 46% on what we're paid: ($2.50 − $1.34) ÷ $2.50.
+- **If asked:** "65% is our online goal. Across all channels we land in the industry's normal range, which is why we lead with bars and online."
+
+### The co-packing cost is the biggest risk
+
+- Our $0.25 a can comes from Eightx's illustrative model.
+- The one co-packer that publishes a price, Micropackers on Long Island, charges $0.50 a can plus $500 per flavor.
+- At $0.50, the unit cost becomes $1.59 and break-even rises to about 82,600 cans. That's above our 76,200 forecast: a loss of about $6,800.
+- Ninth Planet, our pick, doesn't publish prices, so a quote from them is the most important number we don't have.
+
+*These what-if figures use the unrounded average contribution, so the base case is 66,968 cans and $12,201 profit, slightly different from the page's 67,046 and $12,084.*
+
 ## Likely questions, with honest answers
 
 **"How did you pick $15.99?"**
@@ -366,7 +504,7 @@ If you change a price, every one of these pages updates from the same file, so t
 ## Soft spots: don't overstate these
 
 1. **Eightx figures are illustrative.** The liquid ($0.30), co-packing ($0.25), setup fee ($2,000) and distributor margin (13%) come from a consultancy's planning models, not quotes.
-2. **Our estimates.** The label ($0.05), freight ($0.35) and every fixed cost marked "our estimate" are ours.
+2. **Our estimates.** The label ($0.05), freight ($0.35) and every fixed cost marked "our estimate" are ours. See "Our estimates, one by one" for the benchmark behind each and what it would change.
 3. **The lid is a stand-in.** It's priced as a 202 lid; our can uses a 200.
 4. **We haven't confirmed the carrier fits our slim can.**
 5. **Shipping is Boylan's customer charge,** not a carrier rate.
@@ -403,6 +541,18 @@ All rechecked on December 6, 2026 unless noted.
 | H-E-B, Mingle Cranberry Cosmo | $13.99 | page |
 | Target, Ghia Le Spritz | $16.99 | **Not rechecked today.** Target's site blocked the price from loading. Confirmed earlier in this project; open it in your own browser before presenting |
 | NIQ, Non-Alcohol Beer, Wine and Spirits | 123%, 64% | August 2025, slide 24 |
+| Eightx, Marketing Spend by DTC Vertical | 10–20% of revenue for food and beverage under $5M | May 24, 2026 |
+| Resource Label, shrink sleeve label costs | Sleeves about 25% more than pressure-sensitive labels | August 6, 2018 |
+| Nations Brewing, industry education | Shrink sleeve 2–2.5x printed cans; digital 3x+ | page |
+| Red Stag Fulfillment, freight delivery cost | LTL $120–$250 a pallet | July 22, 2026 |
+| Cart.com, 3PL storage rates | About $22.50 a pallet a month (small account) | July 25, 2025 |
+| WareMatch, Dayton NJ food-grade 3PL | From $22.00 a pallet a month | page |
+| USPTO, 2025 trademark fee changes | $350 per class; $100 and $200 surcharges | updated August 4, 2025 |
+| Shopify, Shopify themes | Paid themes $100–$500 | December 3, 2026 |
+| Shopify, product photography pricing | $500–$3,000 a day; $50–$350 an image | December 2, 2026 |
+| T-ROC Global, in-store demo services and ambassador costs | $300–700 a demo shift; $20–45 an hour | 2026 |
+| Shogun, food and beverage ecommerce benchmarks | 2.99% conversion; $174 average order | October 23, 2026 |
+| Entrepreneur, Athletic Brewing | 875 barrels in Year 1 | February 4, 2026 |
 | Ninth Planet Beverage Solutions, home page | Co-packer: Saratoga Springs, NY; 250 mL slim cans; small batches | December 7, 2026 |
 | Micropackers, home page | $0.50 a can plus $500 per flavor; standard-width cans only | December 7, 2026 |
 | BeverageDaily (NIQ) | $1 billion | April 17, 2026 |
