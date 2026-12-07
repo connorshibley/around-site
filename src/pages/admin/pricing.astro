@@ -17,7 +17,7 @@ const rows = ladderRows(pricing.skus, pricing.unitCostCents);
       <header class="sc-stack">
         <p class="sc-label">Pricing back end</p>
         <h1 class="sc-display rs__title">Prices and rules.</h1>
-        <p class="sc-body">Built from one data file, <code>src/data/pricing.json</code>. Unit cost is {money(pricing.unitCostCents)} per can, the average from the <a class="text-link" href={`${base}/research/pricing-strategy`}>pricing strategy</a>.</p>
+        <p class="sc-body">Built from one data file, <code>src/data/pricing.json</code>. Unit cost is {money(pricing.unitCostCents)} per can, the sum of the variable costs in the <a class="text-link" href={`${base}/research/pricing-strategy`}>pricing strategy</a>.</p>
       </header>
 
       <section class="rs__section">

@@ -52,7 +52,8 @@ export function ladderRows(skus, unitCostCents) {
       cents: s.cents,
       perCanCents,
       contributionCents,
-      marginPercent: Math.round((contributionCents / perCanCents) * 1000) / 10,
+      // Exact per-can price, so the margin matches the pricing page.
+      marginPercent: Math.round((1 - (unitCostCents * s.cans) / s.cents) * 1000) / 10,
     };
   });
 }

@@ -55,6 +55,11 @@ describe('ladderRows', () => {
     const row = ladderRows(pricing.skus, 140).find((r) => r.sku === 'barCase');
     expect(row).toMatchObject({ perCanCents: 300, contributionCents: 160, marginPercent: 53.3 });
   });
+
+  it('takes the margin from the exact per-can price, not the rounded one', () => {
+    const row = ladderRows(pricing.skus, 134).find((r) => r.sku === 'starter');
+    expect(row.marginPercent).toBe(63.4);
+  });
 });
 
 describe('fill', () => {
