@@ -66,7 +66,7 @@ lines = [
     ('Four kinds of number', BOLD),
     ('Sourced: a primary source only: the seller\'s own price page, a government publication, a company\'s SEC filing, or the original research. Blogs, illustrative models and news reports of other people\'s numbers are not used. Every source was reopened and its figure confirmed on December 7, 2026.', BLACK),
     ('Calculated: worked out from the inputs. Nothing calculated is typed in by hand.', BLACK),
-    ('Ours (decision): a choice our team made (prices, recipe, 47% bar share, channel split, 76,200-can forecast, 60% target margin, launch promotion, photo count, months in storage). No source can prove a decision; the reason is given beside it.', BLACK),
+    ('Ours (decision): a choice our team made (prices, recipe, 47% bar share, channel split, 76,200-can forecast, launch promotion, photo count, months in storage). No source can prove a decision; the reason is given beside it.', BLACK),
     ('Ours (estimate): the number of free sample cans for the bar trial (one 12-can case per bar a month). The reasoning is given beside it.', BLACK),
     ('', BLACK),
     ('Rounding (so the numbers match the website exactly)', BOLD),
@@ -104,6 +104,7 @@ SOURCES = [
     ('S47', 'Warp, pallet delivery in New York City', 'A single 500 lb pallet from Edison NJ to Manhattan: $161.09, all-inclusive (checked July 23, 2026)', 'Jul 23, 2026', CHECKED, URL['warpDelivery']),
     ('S48', 'Warp, pallet storage rate card', 'Receiving $31.00, storage $23.00 a month, outbound handling $10.50, per pallet; same at every center incl. New Jersey', 'effective Nov 2026', CHECKED, URL['warpStorage']),
     ('S49', 'soona, pricing', '"$39 per photo"; "$149 studio fee (per booking)"', 'page', CHECKED, URL['soona']),
+    ('S50', 'Zevia, Q4 and full year 2025 results (SEC Exhibit 99.1)', '"Gross profit margin was 48.0%"; gross profit $77,420K, cost of goods sold $83,839K', 'Feb 25, 2026', CHECKED, URL['zeviaMargin']),
     ('S40', 'USDA ERS, Sugar and Sweeteners Outlook, SSS-M-459 (page 2)', 'Refined beet sugar quotes "between 60 to 63 cents per pound"', 'Nov 17, 2026', CHECKED, URL['usdaSugar']),
     ('S41', "Nature's Flavors, organic orange juice concentrate", '5 gal. $561.97, $0.88 an ounce', 'product page', CHECKED, URL['naturesFlavorsOJ']),
     ('S43', 'USPS Notice 123, Ground Advantage commercial parcels', '14 lb, zone 4: $18.18 (effective Oct 4, 2026; includes a temporary holiday increase to Jan 17, 2027)', 'Oct 4, 2026', CHECKED, URL['usps']),
@@ -126,13 +127,15 @@ INPUTS = [
     ('Our prices (decisions)', None),
     ('Price_4pack', '4-pack, online', 15.99, USD, '$ per pack', 'Ours', 'S17', 'Matched to Lyre\'s Amalfi Spritz, $15.99 at Total Wine'),
     ('Price_8pack', '8-pack, online', 30.99, USD, '$ per pack', 'Ours', '', 'Quantity discount: $3.87 a can, about 3% off the 4-pack'),
-    ('Price_12pack', '12-pack, online (ships free)', 45.99, USD, '$ per pack', 'Ours', '', 'Quantity discount: $3.83 a can, about 4% off; still meets the 60% target margin'),
+    ('Price_12pack', '12-pack, online (ships free)', 45.99, USD, '$ per pack', 'Ours', '', 'Quantity discount: $3.83 a can, about 4% off; still meets the 48% target margin'),
     ('Price_Starter', 'World Tour starter pack (6 cans), one per customer, ships free', 21.99, USD, '$ per pack', 'Ours', '', 'Trial offer: two of each drink'),
     ('Price_BarCase', 'Bar case of 12', 36.00, USD, '$ per case', 'Ours', '', 'Wholesale price to bars (For bars page)'),
     ('Price_GrocSingle', 'Grocery single can', 4.99, USD, '$ per can', 'Ours', '', 'Stores set their own shelf prices; ours are suggestions'),
     ('Price_Groc4', 'Grocery 4-pack', 15.99, USD, '$ per pack', 'Ours', '', 'Same as our online 4-pack'),
     ('Pricing rules (decisions)', None),
-    ('Target_Margin', 'Target gross margin (margin-method check only)', 0.60, PCT0, '%', 'Ours (decision)', '', 'A goal we set; used only to find the price floor. Set at 60% so a price matched to Lyre\'s clears it easily at our $1.01 cost'),
+    ('Zevia_Gross_Profit', 'Zevia full-year 2025 gross profit', 77420, USD0, '$ thousand', 'Sourced', 'S50', 'SEC Exhibit 99.1, Feb 25, 2026'),
+    ('Zevia_Net_Sales', 'Zevia full-year 2025 net sales', 161259, USD0, '$ thousand', 'Sourced', 'S50', 'Gross profit $77,420 + cost of goods sold $83,839'),
+    ('Target_Margin', 'Target gross margin: Zevia\'s 2025 gross margin', '=ROUND(Zevia_Gross_Profit/Zevia_Net_Sales,2)', PCT0, '%', 'Calculated', 'S50', 'Zevia reports "Gross profit margin was 48.0%"; a public better-for-you soda company, so its real margin is our goal'),
     ('Free_Ship_From', 'Free shipping from', 40, USD0, '$ order', 'Ours', '', 'Promotional pricing'),
     ('Bar_Disc_Pct', 'Bar quantity discount', 0.05, PCT0, '%', 'Ours', '', 'Same for every bar (Robinson-Patman Act)'),
     ('Bar_Disc_Cases', 'Bar discount applies from', 10, NUM, 'cases', 'Ours', '', ''),
@@ -297,7 +300,7 @@ r += 1
 r = section(pm, r, 'Margin method: is $15.99 high enough?')
 pm.column_dimensions['B'].width = 11
 for label, f, fmt, words in [
-    ('Price floor per can at our 60% target margin', '=ROUND(Unit_Cost/(1-Target_Margin),2)', USD, 'Unit cost ÷ (1 − target margin) = $1.01 ÷ 0.40'),
+    ('Price floor per can at our 48% target margin', '=ROUND(Unit_Cost/(1-Target_Margin),2)', USD, 'Unit cost ÷ (1 − target margin) = $1.01 ÷ 0.52'),
     ('Price floor for a 4-pack', f'=B{r}*4', USD, 'Floor per can × 4'),
     ('Our 4-pack clears the floor?', f'=Price_4pack>=B{r+1}', None, 'TRUE if $15.99 ≥ the floor'),
 ]:
@@ -436,7 +439,7 @@ put(de, r, ['Go to a bar at least 1 to 3 times a month', f'=(B{r-4}+B{r-3}+B{r-2
 ck = sheet('Checks', 'Checks: every result against the live website', 'On the website = the figure printed on the Pricing Strategy page. Match is TRUE when this workbook gives the same number.',
            ['Figure', 'This workbook', 'On the website', 'Match'], [44, 16, 16, 10])
 CHECKS = [
-    ('Unit cost per can', '=Unit_Cost', 1.01, USD, 2), ('Price floor per can', '=Floor_Per_Can', 2.53, USD, 2), ('Price floor per 4-pack', '=Floor_4pack', 10.12, USD, 2),
+    ('Unit cost per can', '=Unit_Cost', 1.01, USD, 2), ('Price floor per can', '=Floor_Per_Can', 1.94, USD, 2), ('Price floor per 4-pack', '=Floor_4pack', 7.76, USD, 2),
     ('Online markup (4-pack)', '=Online_Markup', 2.96, PCT0, 2), ('Online gross margin (4-pack)', '=Online_Margin', 0.747, PCT, 3),
     ('Grocery: Ar0und paid per 4-pack', '=Groc_Paid_4pack', 9.93, USD, 2), ('Grocery: paid per can', '=Groc_Paid_Can', 2.48, USD, 2),
     ('Online channel costs per can', '=Online_Costs_Can', 1.94, USD, 2),

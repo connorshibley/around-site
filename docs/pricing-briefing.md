@@ -8,7 +8,7 @@ Every number is one of four kinds. Know which kind you're quoting.
 
 - **Proven:** from a primary source only: the seller's own price page, a government publication, a company's SEC filing, or the original research. The link on the page opens it. Blogs, "illustrative" industry models and news stories retelling someone else's number are not used anywhere.
 - **Calculated:** worked out from proven numbers and our decisions. The math is below, and every formula on the page checks on a calculator.
-- **Our decision:** a choice the team made: prices, the recipe, the forecast, the channel shares, the target margin, the launch promotion, how many photos we buy and how long stock sits in the warehouse. No source can prove a decision; the reason is given with each one. Never present one as an outside fact.
+- **Our decision:** a choice the team made: prices, the recipe, the forecast, the channel shares, the launch promotion, how many photos we buy and how long stock sits in the warehouse. No source can prove a decision; the reason is given with each one. Never present one as an outside fact.
 - **Our estimate:** only one is left: how many free sample cans the 90-day bar trial uses (one 12-can case per bar a month, 900 cans). Their cost is calculated at our unit cost.
 
 ## The one-minute version
@@ -33,7 +33,7 @@ The story in one breath: we match the closest competitor's price, every channel 
 |---|---|---|---|---|
 | 4-pack, online | $15.99 | $4.00 | Our decision | Matches Lyre's Amalfi Spritz, $15.99 at Total Wine (section 9) |
 | 8-pack, online | $30.99 | $3.87 | Our decision | $30.99 ÷ 8 = $3.874: about 3% off the 4-pack price per can |
-| 12-pack, online | $45.99 | $3.83 | Our decision | $45.99 ÷ 12 = $3.8325: about 4% off. Ships free. Still meets the 60% target margin (section 3) |
+| 12-pack, online | $45.99 | $3.83 | Our decision | $45.99 ÷ 12 = $3.8325: about 4% off. Ships free. Still meets the 48% target margin (section 3) |
 | World Tour starter pack (6 cans, two of each drink) | $21.99 | $3.67 | Our decision | $21.99 ÷ 6 = $3.665. One per customer, ships free |
 | Bar case of 12 | $36.00 | $3.00 | Our decision | $36.00 ÷ 12. The For bars page suggests a $10–$14 menu price; at $12 a drink, a $3.00 can is a 25% pour cost |
 | Single can, grocery | $4.99 | $4.99 | Our decision | A single can costs more than one bought in a pack |
@@ -60,10 +60,10 @@ The story in one breath: we match the closest competitor's price, every channel 
 - **Penetration, ruled out:** pricing near Mingle's $13.99 (H-E-B).
 
 **Margin method check.**
-- **Target margin: 60%.** Our decision: a goal we set, used only for this check. Set before we moved to published costs; at our $1.01 cost every online price clears it easily.
-- **Price floor:** price = cost ÷ (1 − target margin) = $1.01 ÷ 0.40 = $2.525, shown as **$2.53 a can**, or $2.53 × 4 = **$10.12 a 4-pack**.
+- **Target margin: 48% (proven).** Zevia's own full-year 2025 results, filed with the SEC as Exhibit 99.1 (February 25, 2026): "Gross profit margin was 48.0%", from $77.4 million gross profit on $161.3 million net sales. Zevia is a public company in the "better-for-you soda category", sold in "more than 39,000 retail locations" through grocery, drug, club, mass, natural, convenience and online channels. Choosing Zevia as the benchmark is our decision; the 48% is theirs.
+- **Price floor:** price = cost ÷ (1 − target margin) = $1.01 ÷ 0.52 = $1.942, shown as **$1.94 a can**, or $1.94 × 4 = **$7.76 a 4-pack**.
 - **Our $15.99:** clears the floor. Its margin is ($3.9975 − $1.01) ÷ $3.9975 = **74.7%**.
-- **The 12-pack, our lowest price per can:** $3.8325 is above the $2.53 floor, a margin of ($3.8325 − $1.01) ÷ $3.8325 = **73.6%**.
+- **The 12-pack, our lowest price per can:** $3.8325 is above the $1.94 floor, a margin of ($3.8325 − $1.01) ÷ $3.8325 = **73.6%**.
 
 ## 4. Pricing tactics
 
@@ -359,11 +359,12 @@ Every number marked "our decision" or "our estimate" is listed here, with what i
 - **47% bars:** our Unit 3 decision to lead with bars. It's ambitious, and the strategy depends on bartenders.
 - **Even split:** with no sales history, we have no basis to split online and grocery any other way.
 
-### Target margin: 60% (decision)
+### Target margin: 48%, Zevia's (benchmark chosen by us)
 
-- **What it's for:** only the price-floor check in the margin method.
-- **Today:** at our $1.01 cost, every online price clears it easily (74.7% on the 4-pack, 73.6% on the 12-pack).
-- **Other channels:** bars earn ($3.00 − $1.01) ÷ $3.00 = 66.3%; grocery ($2.4824 − $1.01) ÷ $2.4824 = 59.3% on what we're paid.
+- **Why a benchmark:** a target we made up couldn't be defended, so we use the gross margin a real, public better-for-you drink company earns: Zevia's 48.0% for 2025, from its SEC filing.
+- **Every channel clears it:** online 74.7% (4-pack) and 73.6% (12-pack); bars ($3.00 − $1.01) ÷ $3.00 = 66.3%; grocery ($2.4824 − $1.01) ÷ $2.4824 = 59.3% on what we're paid.
+- **With co-packing added** (50¢ a can, left out of our cost): online 62.2% and 60.6%, bars 49.7%, but grocery falls to 39.2%, below the target.
+- **If asked:** "Our target is Zevia's actual gross margin from its 2025 SEC filing, so it's what a real company in our category earns, not a number we picked."
 
 ### Online shipping zone: zone 4 (decision)
 
@@ -437,7 +438,7 @@ The $53,489 and the $1.01 cover only what's listed. They leave out costs a real 
 
 **"How did you pick $15.99?"**
 - We matched Lyre's Amalfi Spritz, the closest competitor: a canned NA spritz in nearly the same can, $15.99 at Total Wine.
-- Then we checked it with the margin method. The floor at our 60% target margin is $10.12 a 4-pack, so $15.99 clears it at 74.7%.
+- Then we checked it with the margin method. The floor at our 48% target margin, Zevia's gross margin from its SEC filing, is $7.76 a 4-pack, so $15.99 clears it at 74.7%.
 
 **"How reliable is the $1.01 unit cost?"**
 - $0.60 is suppliers' own published prices (can, lid, label, carrier).
@@ -466,7 +467,7 @@ The $53,489 and the $1.01 cover only what's listed. They leave out costs a real 
 - They're not in the model; we found no primary figure we could confirm. They would come out of the $50,000 launch promotion.
 
 **"Why do bigger packs cost less per can?"**
-- It's a quantity discount: the 8-pack is about 3% off per can and the 12-pack about 4% off, so customers have a reason to buy more. Even the 12-pack, at $3.83 a can, stays above the $2.53 floor with a 73.6% margin.
+- It's a quantity discount: the 8-pack is about 3% off per can and the 12-pack about 4% off, so customers have a reason to buy more. Even the 12-pack, at $3.83 a can, stays above the $1.94 floor with a 73.6% margin.
 
 **"Why Village Super Market's margin?"**
 - We launch in New York, and Village's own SEC filing says it runs Gourmet Garage stores in New York City. It's company-wide, not beverage-only.
@@ -521,6 +522,7 @@ Primary sources only. All rechecked on December 7, 2026 unless noted.
 | soona, pricing | $39 a photo; $149 studio fee | page |
 | Insureon, food business insurance cost | $563 a year, from its customers' policies | page |
 | USPTO fee schedule | $350 per class | last revised November 1, 2026 |
+| Zevia, Q4 and full year 2025 results (SEC Exhibit 99.1) | Gross profit margin 48.0% ($77.4M ÷ $161.3M) | February 25, 2026 |
 | Village Super Market, Q1 fiscal 2027 results (SEC Exhibit 99.1) | 28.21%; Gourmet Garage in New York City | December 1, 2026 |
 | UNFI, Q4 and fiscal 2026 results (SEC Exhibit 99.1) | $4,196M ÷ $31,152M = 13.5% | September 8, 2026 |
 | Total Wine, Lyre's Amalfi Spritz | $15.99 | page |
