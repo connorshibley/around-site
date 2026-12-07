@@ -66,11 +66,11 @@ lines = [
     ('Four kinds of number', BOLD),
     ('Sourced: a primary source only: the seller\'s own price page, a government publication, a company\'s SEC filing, or the original research. Blogs, illustrative models and news reports of other people\'s numbers are not used. Every source was reopened and its figure confirmed on December 7, 2026.', BLACK),
     ('Calculated: worked out from the inputs. Nothing calculated is typed in by hand.', BLACK),
-    ('Ours (decision): a choice our team made (prices, recipe, 47% bar share, channel split, 76,200-can forecast, launch promotion, photo count, months in storage). No source can prove a decision; the reason is given beside it.', BLACK),
-    ('Ours (estimate): the number of free sample cans for the bar trial (one 12-can case per bar a month). The reasoning is given beside it.', BLACK),
+    ('Ours (decision): a choice our team made (prices, recipe, 47% bar share, channel split, 76,200-can forecast, launch promotion, photo count). No source can prove a decision; the reason is given beside it.', BLACK),
+    ('Ours (estimate): the number of free sample cans for the bar trial (one 12-can case per bar a month) and the warehouse budget of $500 a month. The reasoning is given beside each.', BLACK),
     ('', BLACK),
     ('Rounding (so the numbers match the website exactly)', BOLD),
-    ('Each unit-cost line is rounded to the cent before adding, giving $1.01. The waterfall rounds each cut to the cent. The average contribution is rounded to $1.52 before break-even, so every formula checks on a calculator. Unrounded versions are shown beside them.', BLACK),
+    ('Each unit-cost line is rounded to the cent before adding, giving $0.94. The waterfall rounds each cut to the cent. The average contribution is rounded to $1.59 before break-even, so every formula checks on a calculator. Unrounded versions are shown beside them.', BLACK),
     ('', BLACK),
     ('One item not rechecked on December 7, 2026', BOLD),
     ("Ghia Le Spritz at $16.99 (Target): Target's site would not load the price that day. It was confirmed earlier in the project; open the Target link on the Sources sheet before presenting.", BLACK),
@@ -104,7 +104,7 @@ SOURCES = [
     ('S47', 'Warp, pallet delivery in New York City', 'A single 500 lb pallet from Edison NJ to Manhattan: $161.09, all-inclusive (checked July 23, 2026)', 'Jul 23, 2026', CHECKED, URL['warpDelivery']),
     ('S48', 'Warp, pallet storage rate card', 'Receiving $31.00, storage $23.00 a month, outbound handling $10.50, per pallet; same at every center incl. New Jersey', 'effective Nov 2026', CHECKED, URL['warpStorage']),
     ('S49', 'soona, pricing', '"$39 per photo"; "$149 studio fee (per booking)"', 'page', CHECKED, URL['soona']),
-    ('S50', 'Zevia, Q4 and full year 2025 results (SEC Exhibit 99.1)', '"Gross profit margin was 48.0%"; gross profit $77,420K, cost of goods sold $83,839K', 'Feb 25, 2026', CHECKED, URL['zeviaMargin']),
+    ('S50', 'Zevia, Q4 and full year 2025 results (SEC Exhibit 99.1)', '"Gross profit margin was 48.0%"; gross profit $77,420K, cost of goods sold $83,839K', 'Feb 25, 2026', CHECKED, 'https://www.sec.gov/Archives/edgar/data/1854139/000143774926005599/ex_888235.htm'),
     ('S40', 'USDA ERS, Sugar and Sweeteners Outlook, SSS-M-459 (page 2)', 'Refined beet sugar quotes "between 60 to 63 cents per pound"', 'Nov 17, 2026', CHECKED, URL['usdaSugar']),
     ('S41', "Nature's Flavors, organic orange juice concentrate", '5 gal. $561.97, $0.88 an ounce', 'product page', CHECKED, URL['naturesFlavorsOJ']),
     ('S43', 'USPS Notice 123, Ground Advantage commercial parcels', '14 lb, zone 4: $18.18 (effective Oct 4, 2026; includes a temporary holiday increase to Jan 17, 2027)', 'Oct 4, 2026', CHECKED, URL['usps']),
@@ -164,10 +164,10 @@ INPUTS = [
     ('Grams_Per_ML', 'Weight of 1 ml of a water-based drink', 1, NUM, 'g', 'Fact', '', 'Water weighs 1 g a ml'),
     ('Cans_Per_Freight_Pallet', 'Full cans in a 500 lb pallet', '=ROUNDDOWN(Pallet_Lb/(Can_ML*Grams_Per_ML/Grams_Per_Lb),0)', NUM, 'cans', 'Calculated', 'S47', '250 ml ≈ 250 g = 0.551 lb a can; 500 ÷ 0.551 = 907. The empty can is left out, which slightly understates freight and storage per can'),
     ('Pallet_Freight', 'Pallet delivery, Edison NJ to Manhattan', 161.09, USD, '$ per pallet', 'Sourced', 'S47', 'Warp, checked July 23, 2026'),
-    ('Wh_Receive', 'Warehouse: receiving', 31, USD, '$ per pallet', 'Sourced', 'S48', 'Warp rate card, effective Nov 2026'),
-    ('Wh_Store', 'Warehouse: storage', 23, USD, '$ per pallet a month', 'Sourced', 'S48', 'Warp rate card, effective Nov 2026'),
-    ('Wh_Out', 'Warehouse: outbound handling', 10.50, USD, '$ per pallet', 'Sourced', 'S48', 'Warp rate card, effective Nov 2026'),
-    ('Wh_Months', 'Months each pallet stays in storage', 1, NUM, 'months', 'Ours (decision)', '', 'We hold about a month of stock'),
+    ('Wh_Receive', 'Warehouse: receiving (comparison only)', 31, USD, '$ per pallet', 'Sourced', 'S48', 'Warp rate card, effective Nov 2026; not used in a formula'),
+    ('Wh_Store', 'Warehouse: storage (comparison only)', 23, USD, '$ per pallet a month', 'Sourced', 'S48', 'Warp rate card, effective Nov 2026; not used in a formula'),
+    ('Wh_Out', 'Warehouse: outbound handling (comparison only)', 10.50, USD, '$ per pallet', 'Sourced', 'S48', 'Warp rate card, effective Nov 2026; not used in a formula'),
+    ('Wh_Monthly', 'Warehouse budget, per month', 500, USD0, '$ a month', 'Ours (estimate)', '', 'A fixed cost for a third-party warehouse to store our cans and handle shipments'),
     ('Fixed cost inputs (Year 1)', None),
     ('Launch_Promo', 'Launch promotion', 50000, USD0, '$', 'Ours (decision)', '', 'About 21% of Year 1 revenue (76,200 cans × $3.08 ≈ $235,000); also covers store promotions (trade spend)'),
     ('Shopify_Monthly', 'Shopify Basic, per month billed yearly', 29, USD0, '$ a month', 'Sourced', 'S9', 'Shopify pricing'),
@@ -233,7 +233,7 @@ def calc(ws, r, label, formula, fmt, words, kind='Calculated', note='', name=Non
     return r + 1
 
 # Unit cost
-uc = sheet('Unit cost', 'Variable cost per can: $1.01', 'Each line is rounded to the cent (as on the website), then added.',
+uc = sheet('Unit cost', 'Variable cost per can: $0.94', 'Each line is rounded to the cent (as on the website), then added.',
            ['Item', 'Exact', 'Per can (rounded)', 'How it is calculated', 'Kind', 'Source'], [30, 12, 16, 50, 20, 8])
 LINES = [
     ('Ingredients', '=Sugar_g/Grams_Per_Lb*Sugar_Price_Lb+OJ_Oz*OJ_Pail_Price/OJ_Pail_Oz', '20 g sugar at USDA price + 0.15 fl oz concentrate at Nature\'s Flavors price', 'Calculated (our recipe)', 'S40', 'UC_Ingredients'),
@@ -242,7 +242,6 @@ LINES = [
     ('Label', '=Label_Roll_Price/Labels_Per_Roll', 'Roll price ÷ labels in the order', 'Sourced (list price)', 'S39', 'UC_Label'),
     ('4-pack carrier', '=Carrier_Case_Price/Carriers_Per_Case/Cans_Per_Carrier', 'Case price ÷ carriers per case ÷ 4 cans', 'Sourced', 'S4', 'UC_Carrier'),
     ('Pallet freight to New York City', '=Pallet_Freight/Cans_Per_Freight_Pallet', '$161.09 a pallet ÷ 907 cans', 'Calculated', 'S47', 'UC_Freight'),
-    ('Warehouse (receive, one month, ship out)', '=(Wh_Receive+Wh_Store*Wh_Months+Wh_Out)/Cans_Per_Freight_Pallet', '($31.00 + $23.00 + $10.50) ÷ 907 cans', 'Calculated', 'S48', 'UC_Warehouse'),
 ]
 r = 5
 for label, f, words, kind, sid, nm in LINES:
@@ -253,12 +252,12 @@ put(uc, r, ['Unit cost per can', f'=SUM(B5:B{r-1})', f'=SUM(C5:C{r-1})', 'Sum of
 uc.cell(row=r, column=2).number_format = '$0.0000'; uc.cell(row=r, column=3).number_format = USD; uc.cell(row=r, column=3).fill = KEYFILL
 wb.defined_names['Unit_Cost'] = DefinedName('Unit_Cost', attr_text=f"'Unit cost'!$C${r}")
 r += 2
-r = section(uc, r, 'How solid is the $1.01?')
+r = section(uc, r, 'How solid is the $0.94?')
 put(uc, r, ['Published supplier prices (can, lid, label, carrier)', None, '=C6+C7+C8+C9', '', '', '']); uc.cell(row=r, column=3).number_format = USD; r += 1
-put(uc, r, ['Calculated from published prices (ingredients, freight, warehouse)', None, '=C5+C10+C11', '', '', '']); uc.cell(row=r, column=3).number_format = USD; r += 1
+put(uc, r, ['Calculated from published prices (ingredients, freight)', None, '=C5+C10', '', '', '']); uc.cell(row=r, column=3).number_format = USD; r += 1
 
 # Fixed costs
-fx = sheet('Fixed costs', 'Fixed costs, Year 1: $51,261', 'The $50,000 launch promotion has three parts: the ad campaign and store promotions (our decision), bar trial samples and product photos. Every other line uses a published price.', CALC_COLS, CALC_W)
+fx = sheet('Fixed costs', 'Fixed costs, Year 1: $57,261', 'The $50,000 launch promotion has three parts: the ad campaign and store promotions (our decision), bar trial samples and product photos. The warehouse is our estimate of $500 a month. Every other line uses a published price.', CALC_COLS, CALC_W)
 r = 5
 r = calc(fx, r, 'Launch promotion: ad campaign and store promotions', '=Launch_Promo-Trial_Bars*Trial_Months*Sample_Cans*Unit_Cost-(Photos*Photo_Price+Studio_Fee)', USD0, '$50,000 launch promotion − samples − photos', 'Ours (decision)', 'Also covers store promotions (trade spend)', link=True)
 r = calc(fx, r, 'Launch promotion: 90-day bar trial samples', '=Trial_Bars*Trial_Months*Sample_Cans*Unit_Cost', USD0, '25 bars × 3 months × 12 cans = 900 cans × unit cost', 'Calculated')
@@ -266,6 +265,7 @@ r = calc(fx, r, 'Launch promotion: product photos', '=Photos*Photo_Price+Studio_
 r = calc(fx, r, 'Online store (Shopify Basic)', '=Shopify_Monthly*12', USD0, '$29 a month × 12', 'Sourced', 'S9')
 r = calc(fx, r, 'Liability insurance', '=Insurance', USD0, 'From Inputs', 'Sourced', 'S11', link=True)
 r = calc(fx, r, 'Trademark application', '=Trademark', USD0, 'From Inputs', 'Sourced', 'S33', link=True)
+r = calc(fx, r, 'Warehouse (storage and handling)', '=Wh_Monthly*12', USD0, '$500 a month × 12', 'Ours (estimate)')
 r = calc(fx, r, 'Total fixed costs', f'=SUM(B5:B{r-1})', USD0, 'Sum of all lines', name='Fixed_Total', key=True)
 
 # Prices & margins
@@ -300,7 +300,7 @@ r += 1
 r = section(pm, r, 'Margin method: is $15.99 high enough?')
 pm.column_dimensions['B'].width = 11
 for label, f, fmt, words in [
-    ('Price floor per can at our 48% target margin', '=ROUND(Unit_Cost/(1-Target_Margin),2)', USD, 'Unit cost ÷ (1 − target margin) = $1.01 ÷ 0.52'),
+    ('Price floor per can at our 48% target margin', '=ROUND(Unit_Cost/(1-Target_Margin),2)', USD, 'Unit cost ÷ (1 − target margin) = $0.94 ÷ 0.52 (background only, not on the website)'),
     ('Price floor for a 4-pack', f'=B{r}*4', USD, 'Floor per can × 4'),
     ('Our 4-pack clears the floor?', f'=Price_4pack>=B{r+1}', None, 'TRUE if $15.99 ≥ the floor'),
 ]:
@@ -374,24 +374,24 @@ for col, nm in zip('BCD', ['Bars', 'Online', 'Grocery']):
     wb.defined_names[f'Share_{nm}_Calc'] = DefinedName(f'Share_{nm}_Calc', attr_text=f"Contribution!${col}${S_}")
 wb.defined_names['Online_Costs_Can'] = DefinedName('Online_Costs_Can', attr_text=f"Contribution!$C${C_-2}")
 r += 1
-crow('Bar contribution after the 5% discount', '=Bar_Disc_Per_Can-Unit_Cost-Bar_Disc_Per_Can*Royalty_Pct', None, None, '$2.85 − $1.01 − 3% commission: what a can earns on big bar orders')
+crow('Bar contribution after the 5% discount', '=Bar_Disc_Per_Can-Unit_Cost-Bar_Disc_Per_Can*Royalty_Pct', None, None, '$2.85 − $0.94 − 3% commission: what a can earns on big bar orders')
 put(ct, r, ['Every channel positive?', f'=AND(B{C_}>0,C{C_}>0,D{C_}>0)', None, None, 'TRUE if all three contributions are above zero'])
 
 # Break-even
-be = sheet('Break-even', 'Break-even, profit and margin of safety', 'The average is rounded to $1.52 before dividing, as on the website. Unrounded results are shown below.', CALC_COLS, CALC_W)
+be = sheet('Break-even', 'Break-even, profit and margin of safety', 'The average is rounded to $1.59 before dividing, as on the website. Unrounded results are shown below.', CALC_COLS, CALC_W)
 r = 5
 r = calc(be, r, 'Average contribution per can (exact)', '=SUMPRODUCT(Contribution!B{0}:D{0},Contribution!B{1}:D{1})'.format(S_, C_), '$0.0000', '47% × bars + 26.5% × online + 26.5% × grocery', name='Avg_Exact')
 r = calc(be, r, 'Average contribution per can (rounded)', '=ROUND(Avg_Exact,2)', USD, 'Rounded to the cent', name='Avg_Contrib', key=True)
 r = calc(be, r, 'Fixed costs', '=Fixed_Total', USD0, 'From the Fixed costs sheet', link=True)
-r = calc(be, r, 'Break-even point (cans)', '=ROUNDUP(Fixed_Total/Avg_Contrib,0)', NUM, '$51,261 ÷ $1.52 = 33,724.3, rounded up', name='BE_Cans', key=True)
-r = calc(be, r, 'Break-even point (cases of 12)', '=ROUNDUP(BE_Cans/Cans_Per_Case,0)', NUM, '33,725 ÷ 12, rounded up', name='BE_Cases')
+r = calc(be, r, 'Break-even point (cans)', '=ROUNDUP(Fixed_Total/Avg_Contrib,0)', NUM, '$57,261 ÷ $1.59 = 36,013.2, rounded up', name='BE_Cans', key=True)
+r = calc(be, r, 'Break-even point (cases of 12)', '=ROUNDUP(BE_Cans/Cans_Per_Case,0)', NUM, '36,014 ÷ 12, rounded up', name='BE_Cases')
 r = calc(be, r, 'Year 1 forecast (cans)', '=Year1_Cans', NUM, 'Jury of executive opinion', 'Ours (decision)', '', link=True)
-r = calc(be, r, 'Year 1 profit', '=Year1_Cans*Avg_Contrib-Fixed_Total', USD0, '76,200 × $1.52 − $51,261', name='Profit', key=True)
-r = calc(be, r, 'Margin of safety', '=(Year1_Cans-BE_Cans)/Year1_Cans', PCT, '(76,200 − 33,725) ÷ 76,200', name='Safety', key=True)
+r = calc(be, r, 'Year 1 profit', '=Year1_Cans*Avg_Contrib-Fixed_Total', USD0, '76,200 × $1.59 − $57,261', name='Profit', key=True)
+r = calc(be, r, 'Margin of safety', '=(Year1_Cans-BE_Cans)/Year1_Cans', PCT, '(76,200 − 36,014) ÷ 76,200', name='Safety', key=True)
 r = calc(be, r, 'Each can past break-even adds', '=Avg_Contrib', USD, 'Cost–volume–profit')
 r += 1
 r = section(be, r, 'Unrounded, for comparison')
-r = calc(be, r, 'Break-even with the exact average', '=ROUNDUP(Fixed_Total/Avg_Exact,0)', NUM, '$51,261 ÷ exact average')
+r = calc(be, r, 'Break-even with the exact average', '=ROUNDUP(Fixed_Total/Avg_Exact,0)', NUM, '$57,261 ÷ exact average')
 r = calc(be, r, 'Margin of safety with the exact average', f'=(Year1_Cans-B{r-1})/Year1_Cans', PCT, 'Sales can fall this far before a loss')
 r += 1
 r = section(be, r, 'Reality check: the forecast per week')
@@ -439,21 +439,21 @@ put(de, r, ['Go to a bar at least 1 to 3 times a month', f'=(B{r-4}+B{r-3}+B{r-2
 ck = sheet('Checks', 'Checks: every result against the live website', 'On the website = the figure printed on the Pricing Strategy page. Match is TRUE when this workbook gives the same number.',
            ['Figure', 'This workbook', 'On the website', 'Match'], [44, 16, 16, 10])
 CHECKS = [
-    ('Unit cost per can', '=Unit_Cost', 1.01, USD, 2), ('Price floor per can', '=Floor_Per_Can', 1.94, USD, 2), ('Price floor per 4-pack', '=Floor_4pack', 7.76, USD, 2),
-    ('Online markup (4-pack)', '=Online_Markup', 2.96, PCT0, 2), ('Online gross margin (4-pack)', '=Online_Margin', 0.747, PCT, 3),
+    ('Unit cost per can', '=Unit_Cost', 0.94, USD, 2),
+    ('Online markup (4-pack)', '=Online_Markup', 3.25, PCT0, 2), ('Online gross margin (4-pack)', '=Online_Margin', 0.765, PCT, 3),
     ('Grocery: Ar0und paid per 4-pack', '=Groc_Paid_4pack', 9.93, USD, 2), ('Grocery: paid per can', '=Groc_Paid_Can', 2.48, USD, 2),
     ('Online channel costs per can', '=Online_Costs_Can', 1.94, USD, 2),
-    ('Contribution, bars', '=Contrib_Bars', 1.90, USD, 2), ('Contribution, online', '=Contrib_Online', 0.88, USD, 2), ('Contribution, grocery', '=Contrib_Grocery', 1.47, USD, 2),
-    ('Average contribution', '=Avg_Contrib', 1.52, USD, 2), ('Fixed costs', '=Fixed_Total', 51261, USD0, 0),
-    ('Break-even (cans)', '=BE_Cans', 33725, NUM, 0), ('Break-even (cases)', '=BE_Cases', 2811, NUM, 0),
-    ('Year 1 profit', '=Profit', 64563, USD0, 0), ('Margin of safety', '=Safety', 0.56, PCT0, 2),
+    ('Contribution, bars', '=Contrib_Bars', 1.97, USD, 2), ('Contribution, online', '=Contrib_Online', 0.95, USD, 2), ('Contribution, grocery', '=Contrib_Grocery', 1.54, USD, 2),
+    ('Average contribution', '=Avg_Contrib', 1.59, USD, 2), ('Fixed costs', '=Fixed_Total', 57261, USD0, 0),
+    ('Break-even (cans)', '=BE_Cans', 36014, NUM, 0), ('Break-even (cases)', '=BE_Cases', 3002, NUM, 0),
+    ('Year 1 profit', '=Profit', 63897, USD0, 0), ('Margin of safety', '=Safety', 0.53, PCT0, 2),
     ('Cans per bar per week', '=Wk_Bar', 28, NUM, 0), ('Online orders per week', '=Wk_Orders', 32, NUM, 0), ('Cans per store per week', '=Wk_Store', 26, NUM, 0),
     ('Ghia per can', '=Comp_Ghia_Can', 4.25, USD, 2), ('Mingle per can', '=Comp_Mingle_Can', 3.50, USD, 2),
     ('Ar0und per fl oz', '=Comp_Ours_Oz', 0.47, USD, 2), ("Lyre's per fl oz", '=Comp_Lyres_Oz', 0.48, USD, 2),
     ('Ghia per fl oz', '=Comp_Ghia_Oz', 0.51, USD, 2), ('Mingle per fl oz', '=Comp_Mingle_Oz', 0.29, USD, 2),
     ('Rewards back', '=Rewards_Back', 0.05, PCT0, 2),
     ('8-pack per can', "='Prices & margins'!D11", 3.87, USD, 2), ('12-pack per can', "='Prices & margins'!D12", 3.83, USD, 2),
-    ('12-pack gross margin', "='Prices & margins'!H12", 0.736, PCT, 3),
+    ('12-pack gross margin', "='Prices & margins'!H12", 0.755, PCT, 3),
 ]
 r = 5
 for label, f, site, fmt, dp in CHECKS:

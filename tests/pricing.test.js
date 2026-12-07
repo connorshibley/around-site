@@ -102,25 +102,25 @@ describe('the cost and break-even model', () => {
   });
   it('works out contribution per can for each channel', () => {
     const rows = Object.fromEntries(channelRows(pricing).map((r) => [r.key, r]));
-    // Bars: $3.00 a can, less $1.01 cost and a 3% commission.
-    expect(Math.round(rows.bars.contributionCents)).toBe(190);
+    // Bars: $3.00 a can, less 94¢ cost and a 3% commission.
+    expect(Math.round(rows.bars.contributionCents)).toBe(197);
     // Online: a free-shipping $45.99 12-pack, less shipping, box, card fee and 5% rewards. No commission: it is paid on bar sales only.
     expect(Math.round(rows.online.channelCostsCents)).toBe(194);
-    expect(Math.round(rows.online.contributionCents)).toBe(88);
+    expect(Math.round(rows.online.contributionCents)).toBe(95);
     expect(rows.online.royaltyCents).toBe(0);
     // Grocery: the store keeps 28.21% of the $15.99 shelf price, then the distributor 13.5% of what the store pays.
     expect(Math.round(rows.grocery.revenueCents)).toBe(248);
-    expect(Math.round(rows.grocery.contributionCents)).toBe(147);
+    expect(Math.round(rows.grocery.contributionCents)).toBe(154);
     expect(rows.grocery.royaltyCents).toBe(0);
   });
   it('finds the break-even point, profit and margin of safety from the average the page prints', () => {
     const be = breakEven(pricing);
-    expect(be.avgContributionCents).toBe(152);
-    // $51,261 ÷ $1.52 = 33,724.3, so 33,725 cans; 76,200 × $1.52 − $51,261 = $64,563.
-    expect(be.units).toBe(33725);
-    expect(be.cases).toBe(2811);
-    expect(Math.round(be.profitCents / 100)).toBe(64563);
-    expect(Math.round(be.safetyPercent)).toBe(56);
+    expect(be.avgContributionCents).toBe(159);
+    // $57,261 ÷ $1.59 = 36,013.2, so 36,014 cans; 76,200 × $1.59 − $57,261 = $63,897.
+    expect(be.units).toBe(36014);
+    expect(be.cases).toBe(3002);
+    expect(Math.round(be.profitCents / 100)).toBe(63897);
+    expect(Math.round(be.safetyPercent)).toBe(53);
   });
   it('online earns less per can than grocery (Where to Buy says so)', () => {
     const rows = Object.fromEntries(channelRows(pricing).map((r) => [r.key, r]));
@@ -154,8 +154,8 @@ describe('breakEvenLines', () => {
     expect(profitAt(l.units)).toBeGreaterThanOrEqual(0);
     expect(profitAt(l.units - 1)).toBeLessThan(0);
   });
-  it('shows the forecast result the page prints ($64,563 profit)', () => {
-    expect(Math.round(profitAt(l.forecast) / 100)).toBe(64563);
+  it('shows the forecast result the page prints ($63,897 profit)', () => {
+    expect(Math.round(profitAt(l.forecast) / 100)).toBe(63897);
     expect(l.profitCents).toBe(profitAt(l.forecast));
   });
   it("earns each channel's paid-per-can, weighted by share (about $3.08)", () => {

@@ -76,6 +76,7 @@ const short = (item) => item.replace(/ \(.*\)$/, '');
 const ranked = (items, fmt) => [...items].sort((a, b) => b.cents - a.cents).map((c) => ({ label: short(c.item), valueText: fmt(c.cents), segments: [{ value: c.cents, tone: 'gray', title: `${short(c.item)}: ${fmt(c.cents)}` }] }));
 const unitCostRows = ranked(pricing.variableCosts, (c) => money(c));
 const promo = pricing.projections.fixedCostItems.find((i) => i.parts).parts;
+const wh = pricing.projections.fixedCostItems.find((i) => i.item.startsWith('Warehouse'));
 const fixedRows = ranked(pricing.projections.fixedCostItems, (c) => money(c, { whole: true }));
 const waterfallRows = [
   { label: 'Shelf price', valueText: money(g4), segments: [{ value: g4, tone: 'gray', title: `Shelf price: ${money(g4)}` }] },
@@ -122,7 +123,7 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
         <ul class="rs-list">
           <li><strong>Volume objective (market share):</strong> win share in bars first. Bars are <a href="#a-projections">47% of Year 1 cans</a> (projection).</li>
           <li><strong>Competition objective (value pricing):</strong> compete on the authentic recipe, not on being cheapest.</li>
-          <li><strong>Covering costs:</strong> every channel's price stays above its cost (see <a href="#contribution">contribution</a>).</li>
+          <li><strong>Covering costs:</strong> every channel's price stays above its cost (see <a href="#avg-contribution">contribution</a>).</li>
         </ul>
       </section>
 
@@ -168,7 +169,7 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
               <tr>
                 <td data-label="Item">{c.item}</td>
                 <td data-label="Year 1">{c.source ? <a href={S[c.source].url}>{money(c.cents, { whole: true })}</a> : <a href="#a-fixed">{money(c.cents, { whole: true })}</a>}</td>
-                <td data-label="Source">{c.parts ? c.parts.map((p, i) => <>{i > 0 && ' + '}<a href={p.source ? S[p.source].url : '#a-fixed'}>{money(p.cents, { whole: true })} {p.label}</a></>) : c.source ? <a href={S[c.source].url}>{S[c.source].label}</a> : <a href="#a-fixed">Our decision</a>}</td>
+                <td data-label="Source">{c.parts ? c.parts.map((p, i) => <>{i > 0 && ' + '}<a href={p.source ? S[p.source].url : '#a-fixed'}>{money(p.cents, { whole: true })} {p.label}</a></>) : c.source ? <a href={S[c.source].url}>{S[c.source].label}</a> : <a href="#a-fixed">Our estimate</a>}</td>
               </tr>
             ))}
             <tr id="fixed-total"><th scope="row">Total fixed costs</th><td data-label="Year 1"><strong>{money(pricing.projections.fixedCostsCents, { whole: true })}</strong></td><td data-label="Source">Sum of the lines above</td></tr>
@@ -197,34 +198,13 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
         </table>
       </section>
 
-      <section class="rs__section" id="contribution">
-        <h2 class="rs-h2">Contribution by channel</h2>
-        <p class="rs-p" id="contribution-formula">Contribution = what Ar0und is paid − unit cost − channel costs − the <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% bartender commission</a>, paid on bar sales only.</p>
-        <table class="rs-table rs-table--stack" id="contribution-table">
-          <thead><tr><th scope="col">Channel</th><th scope="col">Share of Year 1 cans</th><th scope="col">Paid per can</th><th scope="col">Unit cost</th><th scope="col">Channel costs</th><th scope="col">Commission</th><th scope="col">Contribution per can</th></tr></thead>
-          <tbody>
-            {channels.map((c) => (
-              <tr id={`contribution-${c.sku}`}>
-                <td data-label="Channel">{c.name}</td>
-                <td data-label="Share of Year 1 cans"><a href={c.sku === 'barCase' ? '#a-projections' : '#a-split'}>{c.sharePercent}%</a></td>
-                <td data-label="Paid per can"><a href={priceHref(c.sku, skus[c.sku].channel)}>{money(Math.round(c.revenueCents))}</a></td>
-                <td data-label="Unit cost"><a href="#unit-cost">{money(c.unitCostCents)}</a></td>
-                <td data-label="Channel costs"><a href="#channel-costs">{money(Math.round(c.channelCostsCents))}</a></td>
-                <td data-label="Commission"><a href={ours.royalty}>{money(Math.round(c.royaltyCents))}</a></td>
-                <td data-label="Contribution per can"><a href="#contribution-formula"><strong>{money(Math.round(c.contributionCents))}</strong></a></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p class="rs-p" id="channel-costs">Online is a free-shipping {money(skus[online.sku].cents)} 12-pack: <a href="#a-shipping">{money(online.shippingCents)} USPS Ground Advantage</a>, a <a href={S.ulineBox.url}>{money(online.boxCents)} box</a>, the <a href={S.stripe.url}>{online.cardPercent}% + {online.cardFixedCents}¢ card fee</a>, and 5% <a href={ours.points}>rewards</a>. Grocery is a {money(skus.grocery4pack.cents)} 4-pack less the store's {pct(grocery.retailerMarginPercent, 2)} and the distributor's {grocery.distributorMarginPercent}% (<a href="#grocery-waterfall">waterfall</a>). Bars pay the full <a href={ours.barCase}>{money(skus.barCase.cents)} case</a>.</p>
-      </section>
 
       <section class="rs__section" id="break-even">
         <h2 class="rs-h2">Break-even analysis</h2>
         <BreakEvenChart lines={breakEvenLines(pricing)} />
         <table class="rs-table rs-table--keyed">
           <tbody>
-            <tr id="avg-contribution"><th scope="row">Average contribution</th><td><a href="#contribution-table">{avgRounded}</a> a can, each channel's contribution weighted by its share (<a href="#contribution-table">table above</a>)</td></tr>
+            <tr id="avg-contribution"><th scope="row">Average contribution</th><td>Contribution = what Ar0und is paid − unit cost − channel costs − the <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% bartender commission</a> (bars only): {channels.map((c, i) => <>{i > 0 && ', '}{c.name.toLowerCase()} <a href={c.key === 'online' ? '#a-online' : c.key === 'grocery' ? '#grocery-waterfall' : '#a-bars'}>{money(Math.round(c.contributionCents))}</a></>)}. Weighted by each channel's <a href="#a-projections">share of Year 1 cans</a> ({channels.map((c) => `${c.sharePercent}%`).join(' / ')}), the average is <strong>{avgRounded}</strong> a can</td></tr>
             <tr id="break-even-point"><th scope="row">Break-even point</th><td><a href="#fixed-total">{money(pricing.projections.fixedCostsCents, { whole: true })}</a> fixed costs ÷ {avgRounded} = <strong>{be.units.toLocaleString('en-US')} cans</strong> ({be.cases.toLocaleString('en-US')} cases of 12)</td></tr>
             <tr id="forecast"><th scope="row">Year 1 forecast</th><td><a href="#a-projections">{pricing.projections.year1Cans.toLocaleString('en-US')} cans</a> (projection)</td></tr>
             <tr id="profit"><th scope="row">Year 1 profit</th><td><a href="#a-projections">{pricing.projections.year1Cans.toLocaleString('en-US')}</a> × <a href="#avg-contribution">{avgRounded}</a> − <a href="#fixed-total">{money(pricing.projections.fixedCostsCents, { whole: true })}</a> = <strong>{signed(profitWhole)}</strong>{profitWhole < 0 ? ', a loss' : ''}</td></tr>
@@ -279,14 +259,14 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
         <h2 class="rs-h2">Projections and assumptions</h2>
         <ul class="rs-list">
           <li id="a-projections"><strong>Projections (our decision):</strong> {pricing.projections.year1Cans.toLocaleString('en-US')} cans in Year 1 and {pricing.channels.bars.sharePercent}% of them to bars. Leading with bars comes from our <a href={`${base}/research/target-market-decision`}>target market decision</a>. The {fc.exampleBars} bars and {fc.exampleStores} stores in the forecast check are illustrative.</li>
-          <li id="a-fixed"><strong>Fixed costs:</strong> {money(pricing.projections.fixedCostsCents, { whole: true })} in Year 1. The {money(pricing.projections.launchPromotionCents, { whole: true })} launch promotion is our decision: it is how much we choose to spend, so no outside price exists for it. It covers three things. Bar trial samples ({money(promo[1].cents, { whole: true })}) are calculated: 25 bars × 3 months of the trial × one 12-can case a month = 900 cans, at our {money(unit)} unit cost. Product photos ({money(promo[2].cents, { whole: true })}) are 30 photos (10 for each of our 3 drinks, our decision) at <a href={S.soona.url}>soona's published prices</a>. The remaining {money(promo[0].cents, { whole: true })} goes to the ad campaign and store promotions. The other lines use published prices. We build the website ourselves on the online store plan.</li>
+          <li id="a-fixed"><strong>Fixed costs:</strong> {money(pricing.projections.fixedCostsCents, { whole: true })} in Year 1. The {money(pricing.projections.launchPromotionCents, { whole: true })} launch promotion is our decision: it is how much we choose to spend, so no outside price exists for it. It covers three things. Bar trial samples ({money(promo[1].cents, { whole: true })}) are calculated: 25 bars × 3 months of the trial × one 12-can case a month = 900 cans, at our {money(unit)} unit cost. Product photos ({money(promo[2].cents, { whole: true })}) are 30 photos (10 for each of our 3 drinks, our decision) at <a href={S.soona.url}>soona's published prices</a>. The remaining {money(promo[0].cents, { whole: true })} goes to the ad campaign and store promotions. Warehouse: {money(wh.cents, { whole: true })} is {money(wh.cents / 12, { whole: true })} a month, our estimate for a third-party warehouse to store our cans and handle shipments. For comparison, <a href={S.warpStorage.url}>Warp's published rate card</a> charges $31.00 to receive a pallet, $23.00 a month to store it and $10.50 to ship it out. The other lines use published prices. We build the website ourselves on the online store plan.</li>
           <li id="a-split"><strong>Channel split (our decision):</strong> the cans not sold to bars are split evenly between online and grocery, since we have no sales history to split them any other way.</li>
           <li id="a-grocery"><strong>Grocery margins:</strong> the store keeps <a href={S.villageMargin.url}>{pct(grocery.retailerMarginPercent, 2)}</a>, the gross margin of Village Super Market, which runs stores in New York City. Stores are supplied through a distributor, which keeps <a href={S.unfi.url}>{grocery.distributorMarginPercent}%</a> of what the store pays: the gross profit rate of the grocery distributor UNFI for fiscal 2026 ($4,196 million gross profit ÷ $31,152 million net sales). Store promotions come out of the {money(pricing.projections.launchPromotionCents, { whole: true })} launch promotion.</li>
-          <li id="a-online"><strong>Online:</strong> modelled as one free-shipping 12-pack order, with rewards counted as if every online customer redeems them.</li>
+          <li id="a-online"><strong>Online:</strong> modelled as one free-shipping {money(skus[online.sku].cents)} 12-pack order, with rewards counted as if every online customer redeems them. Its channel costs, {money(Math.round(channels.find((c) => c.key === 'online').channelCostsCents))} a can: <a href="#a-shipping">{money(online.shippingCents)} USPS Ground Advantage</a>, a <a href={S.ulineBox.url}>{money(online.boxCents)} box</a>, the <a href={S.stripe.url}>{online.cardPercent}% + {online.cardFixedCents}¢ card fee</a>, and 5% <a href={ours.points}>rewards</a>. Grocery is a {money(skus.grocery4pack.cents)} 4-pack less the store's and the distributor's margins (<a href="#grocery-waterfall">waterfall</a>). Bars pay the full <a href={ours.barCase}>{money(skus.barCase.cents)} case</a>.</li>
           <li id="a-shipping"><strong>Online shipping:</strong> the 12-pack ships in the <a href={S.ulineBox.url}>Uline 12 x 12 x 12 in. box</a>, which measures 12 3/8 x 12 3/8 x 12 5/8 in. outside. USPS rounds each side up to 13 in., and a parcel over 1 cubic foot pays by <a href={S.uspsDim.url}>dimensional weight</a>: 13 × 13 × 13 = 2,197 ÷ 166 = 13.2, rounded up to 14 lb, more than the drink weighs. <a href={S.usps.url}>USPS Ground Advantage commercial, 14 lb, zone 4</a> (a middle distance, our choice) is {money(online.shippingCents)}. That price includes a temporary holiday increase that runs to January 17, 2027.</li>
           <li id="a-bars"><strong>Bars:</strong> contribution uses the full case price; the <a href={ours.barDiscount}>{pricing.barVolumeDiscount.percentOff}% discount</a> on large orders would lower it.</li>
           <li id="a-ingredients"><strong>Ingredients (calculated):</strong> our recipe, per can, is 20 g of sugar and 0.15 fl oz of orange concentrate (the amounts are our decision). Sugar: 20 g = 0.0441 lb × 61.5¢ a pound (the middle of <a href={S.usdaSugar.url}>USDA's 60 to 63 cents</a>) = 2.7¢. Concentrate: 0.15 fl oz × $0.878 (<a href={S.naturesFlavorsOJ.url}>$561.97 for 5 gallons</a>, 640 fl oz) = 13.2¢. Total 15.9¢, so 16¢.</li>
-          <li id="a-pallet"><strong>Freight and warehouse (calculated):</strong> <a href={S.warpDelivery.url}>Warp publishes $161.09</a> to deliver one 500 lb pallet from its New Jersey hub to Manhattan. A can holds 250 ml of drink, about 250 g (water weighs 1 g a ml), or 0.551 lb, so a 500 lb pallet holds about 500 ÷ 0.551 = 907 cans. Freight: $161.09 ÷ 907 = 17.8¢, so 18¢. Warehouse: <a href={S.warpStorage.url}>Warp's published rate card</a> charges $31.00 to receive a pallet, $23.00 a month to store it and $10.50 to ship it out; we plan to hold each pallet about a month (our decision), so $64.50 ÷ 907 = 7.1¢, so 7¢. The can's own weight is left out, which slightly understates both.</li>
+          <li id="a-pallet"><strong>Freight (calculated):</strong> <a href={S.warpDelivery.url}>Warp publishes $161.09</a> to deliver one 500 lb pallet from its New Jersey hub to Manhattan. A can holds 250 ml of drink, about 250 g (water weighs 1 g a ml), or 0.551 lb, so a 500 lb pallet holds about 500 ÷ 0.551 = 907 cans. Freight: $161.09 ÷ 907 = 17.8¢, so 18¢. The can's own weight is left out, which slightly understates it.</li>
           <li id="a-estimates"><strong>Cost caveats:</strong> these are published list prices, not supplier quotes. The <a href={S.labelPrice.url}>label</a> is a printer's list price for a 4 x 6 in. waterproof label, which covers about 4 in. of the can's 5.17 in. height. Not in the cost: paying a factory to fill and seal the cans (with its water and carbonation), which we left out of this model, and a botanical flavoring, for which no supplier publishes a food-grade price.</li>
         </ul>
       </section>
