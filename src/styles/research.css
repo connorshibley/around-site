@@ -16,7 +16,8 @@
 .rs-h3 { margin: 0; font-size: var(--sc-t-lg); font-weight: 650; line-height: 1.25; letter-spacing: var(--sc-track-snug); }
 .rs :is(.rs-h2, .rs-h3) + * { margin-top: var(--sc-3); }
 .rs * + :is(.rs-h2, .rs-h3) { margin-top: var(--sc-6); }
-.rs-p { margin: 0; line-height: 1.6; }
+:where(.rs-p) { margin: 0; }
+.rs-p { line-height: 1.6; }
 .rs-p--center { text-align: center; margin-inline: auto; }
 .rs-p--emoji { font-size: var(--sc-t-2xl); line-height: 1; }
 .rs-list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--sc-2); line-height: 1.55; }
