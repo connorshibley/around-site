@@ -114,18 +114,19 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
       <section class="rs__section">
         <h2 class="rs-h2">Price</h2>
         <table class="rs-table rs-table--stack">
-          <thead><tr><th scope="col">Product</th><th scope="col">Channel</th><th scope="col">Price</th></tr></thead>
+          <thead><tr><th scope="col">Product</th><th scope="col">Channel</th><th scope="col">Who pays it</th><th scope="col">Price</th></tr></thead>
           <tbody>
             {productRows.map((r) => (
               <tr>
                 <td data-label="Product">{r.name}</td>
                 <td data-label="Channel">{r.channel}</td>
+                <td data-label="Who pays it">{r.channel.startsWith('Grocery') ? 'A shopper, at the store (our suggested shelf price)' : r.channel.startsWith('Bar') ? 'The bar, direct to us' : 'A shopper, on our site'}</td>
                 <td data-label="Price"><a href={ours[r.key]}>{money(r.cents)}</a></td>
               </tr>
             ))}
           </tbody>
         </table>
-        <p class="rs-p">All cans are the standard <a href={S.crownCan.url}>250 ml</a> size (8.45 fl oz).</p>
+        <p class="rs-p">Bars buy direct, so the bar price is what we are paid. Grocery prices are what the shopper pays: the store and the distributor each keep a cut first, so on a {money(g4)} 4-pack we are paid <a href="#grocery-waterfall">{money(g4Paid)}, or {money(Math.round(g4Paid / skus.grocery4pack.cans))} a can</a>. All cans are the standard <a href={S.crownCan.url}>250 ml</a> size (8.45 fl oz).</p>
       </section>
 
       <section class="rs__section">
