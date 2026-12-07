@@ -20,13 +20,13 @@
     "8pack": {
       "name": "8-pack",
       "channel": "Online",
-      "cents": 3199,
+      "cents": 3099,
       "cans": 8
     },
     "12pack": {
       "name": "12-pack",
       "channel": "Online",
-      "cents": 4799,
+      "cents": 4599,
       "cans": 12,
       "shipsFree": true
     },

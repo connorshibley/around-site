@@ -18,6 +18,8 @@ const pct = (n, d = 1) => `${n.toFixed(d)}%`;
 const margin = pricing.targetMarginPercent;
 const floorPerCan = Math.round(unit / (1 - margin / 100));
 const perCan4 = skus['4pack'].cents / skus['4pack'].cans;
+const perCan8 = skus['8pack'].cents / skus['8pack'].cans;
+const perCan12 = skus['12pack'].cents / skus['12pack'].cans;
 const grocery = pricing.channels.grocery;
 const groceryKeep = (1 - grocery.retailerMarginPercent / 100) * (1 - grocery.distributorMarginPercent / 100);
 // The grocery waterfall, rounded to the cent at each step so it adds up on a calculator.
@@ -104,14 +106,14 @@ const { perBarWeek, ordersWeek, perStoreWeek } = weeklyForecast(pricing, skus);
       <section class="rs__section">
         <h2 class="rs-h2">Pricing strategy</h2>
         <p class="rs-p"><strong>Competitive pricing strategy.</strong> We match <a href={S.lyres.url}>Lyre's at {money(1599)}</a> a 4-pack and differentiate on authenticity. We rule out skimming (pricing above <a href={S.ghia.url}>Ghia's {money(1699)}</a>) and penetration (pricing near <a href={S.mingle.url}>Mingle's {money(1399)}</a>).</p>
-        <p class="rs-p"><strong>Checked with the margin method.</strong> With a <a href="#a-target-margin">{margin}% target margin</a>, price = cost ÷ (1 − target margin) = <a href="#unit-cost">{money(unit)}</a> ÷ {(1 - margin / 100).toFixed(2)} = {money(floorPerCan)} a can, or {money(floorPerCan * 4)} a 4-pack. Our {money(skus['4pack'].cents)} is above that floor, a {pct(((perCan4 - unit) / perCan4) * 100)} margin.</p>
+        <p class="rs-p"><strong>Checked with the margin method.</strong> With a <a href="#a-target-margin">{margin}% target margin</a>, price = cost ÷ (1 − target margin) = <a href="#unit-cost">{money(unit)}</a> ÷ {(1 - margin / 100).toFixed(2)} = {money(floorPerCan)} a can, or {money(floorPerCan * 4)} a 4-pack. Our {money(skus['4pack'].cents)} is above that floor, a {pct(((perCan4 - unit) / perCan4) * 100)} margin, and even the 12-pack, our lowest price per can at {money(Math.round(perCan12))}, still meets the target with a {pct(((perCan12 - unit) / perCan12) * 100)} margin.</p>
       </section>
 
       <section class="rs__section">
         <h2 class="rs-h2">Pricing tactics</h2>
         <ul class="rs-list">
           <li><strong>Psychological (charm) pricing:</strong> prices end in .99, like <a href={ours['4pack']}>{money(skus['4pack'].cents)}</a>.</li>
-          <li><strong>Product-line pricing:</strong> the <a href={at(shop, 'Take four, eight or twelve')}>4-, 8- and 12-packs</a> are all {money(Math.round(perCan4))} a can.</li>
+          <li><strong>Product-line pricing with a quantity discount:</strong> the more you buy, the less each can costs: <a href={at(shop, 'Take four, eight or twelve')}>{money(Math.round(perCan4))} a can in a 4-pack, {money(Math.round(perCan8))} in an 8-pack and {money(Math.round(perCan12))} in a 12-pack</a>.</li>
           <li><strong>Promotional pricing:</strong> <a href={at(shop, `Free shipping on orders of ${money(pricing.freeShippingFromCents, { whole: true })} or more`)}>free shipping from {money(pricing.freeShippingFromCents, { whole: true })}</a> to grow order size, and the <a href={ours.starter}>World Tour trial pack at {money(skus.starter.cents)}</a>, one per customer.</li>
           <li><strong>Quantity discount:</strong> <a href={ours.barDiscount}>{pricing.barVolumeDiscount.percentOff}% off {pricing.barVolumeDiscount.minCases}+ bar cases</a>, offered to every bar alike so it is not price discrimination under the Robinson–Patman Act.</li>
           <li><strong>Loyalty:</strong> <a href={at(`${base}/rewards`, `${pricing.rewards.rewardPoints} points takes ${money(pricing.rewards.rewardCents)} off`)}>{pricing.rewards.rewardPoints} points take {money(pricing.rewards.rewardCents, { whole: true })} off</a>, about 5% back.</li>
@@ -246,7 +248,7 @@ const { perBarWeek, ordersWeek, perStoreWeek } = weeklyForecast(pricing, skus);
 
       <section class="rs__section">
         <h2 class="rs-h2">Perceived value</h2>
-        <p class="rs-p">Buyers read price as a sign of quality. At {money(Math.round(perCan4))} a can, Ar0und sits inside the range competitors set, from <a href={S.mingle.url}>{money(350)}</a> to <a href={S.ghia.url}>{money(425)}</a>, so it does not look cheap. The value is the recipe: each drink is credited to a bartender from its country, who earns a <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% royalty</a> on every can (<a href={`${base}/research/ethics-and-social-responsibility`}>how we work with partners</a>).</p>
+        <p class="rs-p">Buyers read price as a sign of quality. At {money(Math.round(perCan12))} to {money(Math.round(perCan4))} a can, Ar0und sits inside the range competitors set, from <a href={S.mingle.url}>{money(350)}</a> to <a href={S.ghia.url}>{money(425)}</a>, so it does not look cheap. The value is the recipe: each drink is credited to a bartender from its country, who earns a <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% royalty</a> on every can (<a href={`${base}/research/ethics-and-social-responsibility`}>how we work with partners</a>).</p>
       </section>
 
       <section class="rs__section">

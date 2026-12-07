@@ -1,6 +1,6 @@
 # Pricing Strategy: everything you need to know
 
-The companion to the presentation script. It covers every number on the Pricing Strategy page (https://connorshibley.github.io/around-site/research/pricing-strategy/): what it is, where it comes from, how it's calculated and how to defend it. Every source was reopened and every calculation redone on December 6, 2026. The one exception is noted in the last section.
+The companion to the presentation script. It covers every number on the Pricing Strategy page (https://connorshibley.github.io/around-site/research/pricing-strategy/): what it is, where it comes from, how it's calculated and how to defend it. Every source was reopened and every calculation redone on December 6, 2026. The online pack prices changed on December 7, 2026 (quantity discount), and every figure here reflects them. The one exception is noted in the last section.
 
 ## How to read a number
 
@@ -16,13 +16,13 @@ If you remember nothing else:
 
 | Number | What it is | Kind |
 |---|---|---|
-| **$15.99 a 4-pack ($4.00 a can)** | Our price, matched to Lyre's Amalfi Spritz at Total Wine | Ours, matched to a sourced price |
+| **$15.99 a 4-pack ($4.00 a can)** | Our price, matched to Lyre's Amalfi Spritz at Total Wine. Bigger packs cost less per can: $3.87 in an 8-pack, $3.83 in a 12-pack | Ours, matched to a sourced price |
 | **$1.34 a can** | Unit cost: what one can costs to make and pack | Calculated from sourced prices, an industry model and our estimates |
-| **$1.57 / $1.27 / $1.08** | What a can leaves us after every variable cost: bars, online, grocery | Calculated |
-| **65,074 cans (5,423 cases)** | Break-even point: $88,500 fixed costs ÷ $1.36 average contribution | Calculated |
-| **76,200 cans, $15,132 profit, about 15% margin of safety** | Year 1 forecast and what it earns | Forecast is ours; the rest is calculated |
+| **$1.57 / $1.12 / $1.08** | What a can leaves us after every variable cost: bars, online, grocery | Calculated |
+| **67,046 cans (5,588 cases)** | Break-even point: $88,500 fixed costs ÷ $1.32 average contribution | Calculated |
+| **76,200 cans, $12,084 profit, about 12% margin of safety** | Year 1 forecast and what it earns | Forecast is ours; the rest is calculated |
 
-The story in one breath: we match the closest competitor's price, every channel makes money, and the forecast clears break-even with about a 15% cushion.
+The story in one breath: we match the closest competitor's price, every channel makes money, and the forecast clears break-even with about a 12% cushion.
 
 ---
 
@@ -31,8 +31,8 @@ The story in one breath: we match the closest competitor's price, every channel 
 | Product | Price | Per can | Kind | Why this price |
 |---|---|---|---|---|
 | 4-pack, online | $15.99 | $4.00 | Ours | Matches Lyre's Amalfi Spritz, $15.99 at Total Wine (section 9) |
-| 8-pack, online | $31.99 | $4.00 | Ours | $31.99 ÷ 8 = $3.999 |
-| 12-pack, online | $47.99 | $4.00 | Ours | $47.99 ÷ 12 = $3.999. Ships free |
+| 8-pack, online | $30.99 | $3.87 | Ours | $30.99 ÷ 8 = $3.874: about 3% off the 4-pack price per can |
+| 12-pack, online | $45.99 | $3.83 | Ours | $45.99 ÷ 12 = $3.8325: about 4% off. Ships free. Still meets the 65% target margin (section 3) |
 | World Tour starter pack (6 cans, two of each drink) | $21.99 | $3.67 | Ours | $21.99 ÷ 6 = $3.665. One per customer, ships free |
 | Bar case of 12 | $36.00 | $3.00 | Ours | $36.00 ÷ 12. The For bars page suggests a $10–$14 menu price; at $12 a drink, a $3.00 can is a 25% pour cost |
 | Single can, grocery (suggested shelf price) | $4.99 | $4.99 | Ours | A single can costs more than one bought in a pack |
@@ -64,6 +64,7 @@ The story in one breath: we match the closest competitor's price, every channel 
 - **Target margin: 65%.** Ours: a goal we set, used only for this check.
 - **Price floor:** price = cost ÷ (1 − target margin) = $1.34 ÷ 0.35 = $3.8286, so **$3.83 a can**, or $3.83 × 4 = **$15.32 a 4-pack**.
 - **Our $15.99:** clears the floor. Its margin is ($3.9975 − $1.34) ÷ $3.9975 = **66.5%**.
+- **The 12-pack, our lowest price per can:** $3.8325 is just above the $3.8286 floor, a margin of ($3.8325 − $1.34) ÷ $3.8325 = **65.0%**. That's why the discount stops there: any lower and the 12-pack would miss our target margin.
 
 ## 4. Pricing tactics
 
@@ -71,8 +72,8 @@ All five are our decisions. The tactic names are textbook terms.
 
 | Tactic | What we do | Numbers |
 |---|---|---|
-| Charm (psychological) pricing | Prices end in .99 | $15.99, $31.99, $47.99, $21.99 |
-| Product-line pricing | Every online pack works out the same per can | $4.00 a can |
+| Charm (psychological) pricing | Prices end in .99 | $15.99, $30.99, $45.99, $21.99 |
+| Product-line pricing with a quantity discount | The more you buy, the less each can costs | $4.00 a can in a 4-pack, $3.87 in an 8-pack, $3.83 in a 12-pack |
 | Promotional pricing | Free shipping from $40; World Tour starter pack, one per customer | The 12-pack and starter pack ship free at any order size |
 | Quantity discount | 5% off orders of 10 or more bar cases | $36.00 × 0.95 = $34.20 a case ($2.85 a can) |
 | Loyalty | 1 point per $1; 100 points take $5 off; 50 welcome points; one reward per order | $5 back per $100 = **5% back** |
@@ -131,8 +132,8 @@ How solid the $1.34 is:
 |---|---|---|---|---|
 | 4-pack, online | $4.00 | $15.99 ÷ 4 = $3.9975 | 198% | 66.5% |
 | World Tour starter pack | $3.67 | $21.99 ÷ 6 = $3.665 | 174% | 63.4% |
-| 8-pack, online | $4.00 | $31.99 ÷ 8 | 198% | 66.5% |
-| 12-pack, online | $4.00 | $47.99 ÷ 12 | 198% | 66.5% |
+| 8-pack, online | $3.87 | $30.99 ÷ 8 = $3.874 | 189% | 65.4% |
+| 12-pack, online | $3.83 | $45.99 ÷ 12 = $3.8325 | 186% | 65.0% |
 | Bar case of 12 | $3.00 | $36.00 ÷ 12 | 124% | 55.3% |
 | Single can, grocery | $3.12 | $4.99 × 0.7179 × 0.87 = $3.1166 | 133% | 57.0% |
 | 4-pack, grocery | $2.50 | $15.99 × 0.7179 × 0.87 ÷ 4 = $2.4967 | 86% | 46.3% |
@@ -169,7 +170,7 @@ Contribution = paid per can − unit cost − channel costs − 3% bartender roy
 | Channel | Share of Year 1 cans | Paid per can | Unit cost | Channel costs | Royalty (3%) | Contribution |
 |---|---|---|---|---|---|---|
 | Bars | 47% | $3.00 | $1.34 | $0.00 | $0.09 | **$1.57** |
-| Online | 26.5% | $4.00 | $1.34 | $1.27 | $0.12 | **$1.27** |
+| Online | 26.5% | $3.83 | $1.34 | $1.26 | $0.11 | **$1.12** |
 | Grocery | 26.5% | $2.50 | $1.34 | $0.00 | $0.07 | **$1.08** |
 
 **Shares.**
@@ -178,22 +179,22 @@ Contribution = paid per can − unit cost − channel costs − 3% bartender roy
 
 **Royalty.** Ours: each drink's partner bartender earns 3% on every can sold, in every channel, on top of payment for the recipe and credit on the package. The 3% comes from our Unit 1 Ethics page.
 - Bars: 3% × $3.00 = $0.09.
-- Online: 3% × $4.00 = $0.12.
+- Online: 3% × $3.8325 = $0.115, shown as $0.11.
 - Grocery: 3% × $2.4967 = $0.075, shown as $0.07.
 
-**Online channel costs: $1.27 a can.** Modelled as one free-shipping $47.99 12-pack order.
+**Online channel costs: $1.26 a can.** Modelled as one free-shipping $45.99 12-pack order.
 
 | Cost | Source | Per order | Per can |
 |---|---|---|---|
 | Shipping | Boylan Bottling charges a flat $9.99 per case, sent FedEx Ground. It's Boylan's charge to its customers, used as a stand-in for our cost | $9.99 | $0.83 |
 | Box | Uline 12 × 12 × 12 in. box (S-4125), $1.16 at every quantity tier | $1.16 | $0.10 |
-| Card fee | Stripe: 2.9% + 30¢ per successful domestic card payment. 0.029 × $47.99 + $0.30 | $1.69 | $0.14 |
-| Rewards | 5% back (section 4), counted as if every online customer redeems | $2.40 | $0.20 |
-| **Total** | | $15.24 | **$1.27** |
+| Card fee | Stripe: 2.9% + 30¢ per successful domestic card payment. 0.029 × $45.99 + $0.30 | $1.63 | $0.14 |
+| Rewards | 5% back (section 4), counted as if every online customer redeems | $2.30 | $0.19 |
+| **Total** | | $15.08 | **$1.26** |
 
 **Contribution math:**
 - Bars: $3.00 − $1.34 − $0.09 = $1.57.
-- Online: $3.9992 − $1.34 − $1.27 − $0.12 = $1.27. Online costs and online contribution are both $1.27 by coincidence.
+- Online: $3.8325 − $1.34 − $1.2569 − $0.115 = $1.12.
 - Grocery: $2.4967 − $1.34 − $0.075 = $1.08.
 
 **Bar discount.** Bar contribution uses the full $36 case. With the 5% discount on 10+ cases, a can pays $2.85, and contribution falls to $2.85 − $1.34 − $0.09 = $1.42.
@@ -202,16 +203,16 @@ Contribution = paid per can − unit cost − channel costs − 3% bartender roy
 
 | Line | Math | Result |
 |---|---|---|
-| Average contribution | 0.47 × $1.57 + 0.265 × $1.27 + 0.265 × $1.08 | $1.3609, shown as **$1.36** |
-| Break-even point | $88,500 ÷ $1.36 = 65,073.5, rounded up | **65,074 cans**; ÷ 12 = **5,423 cases** |
+| Average contribution | 0.47 × $1.57 + 0.265 × $1.12 + 0.265 × $1.08 | $1.3215, shown as **$1.32** |
+| Break-even point | $88,500 ÷ $1.32 = 67,045.5, rounded up | **67,046 cans**; ÷ 12 = **5,588 cases** |
 | Year 1 forecast | Ours (projection) | **76,200 cans** |
-| Year 1 profit | 76,200 × $1.36 − $88,500 = $103,632 − $88,500 | **$15,132** |
-| Margin of safety | (76,200 − 65,074) ÷ 76,200 = 0.146 | **14.6%, shown as 15%**: sales can fall that far below forecast before we lose money |
-| Cost–volume–profit | Each can past break-even adds the average contribution | **$1.36** |
+| Year 1 profit | 76,200 × $1.32 − $88,500 = $100,584 − $88,500 | **$12,084** |
+| Margin of safety | (76,200 − 67,046) ÷ 76,200 = 0.120 | **12.0%, shown as 12%**: sales can fall that far below forecast before we lose money |
+| Cost–volume–profit | Each can past break-even adds the average contribution | **$1.32** |
 
 **Rounding.**
-- The page divides by the rounded $1.36, so every formula checks on a calculator.
-- With the unrounded $1.3609: break-even is 65,031 cans, and the margin of safety is still about 15%.
+- The page divides by the rounded $1.32, so every formula checks on a calculator.
+- With the unrounded $1.3215: break-even is 66,968 cans, and the margin of safety is still about 12%.
 - If someone's number is slightly off, that's why.
 
 **Forecast method: jury of executive opinion.**
@@ -271,11 +272,11 @@ Shelf prices vary by store and date.
 |---|---|---|
 | Buyers read price as a signal of quality | Textbook | Price–quality relationship |
 | Competitors' range is $3.50 to $4.25 a can | Calculated | Mingle $13.99 ÷ 4 = $3.50; Ghia $16.99 ÷ 4 = $4.25 |
-| At $4.00 we're inside the range, so we don't look cheap | Calculated | |
+| From $3.83 to $4.00 a can we're inside the range, so we don't look cheap | Calculated | |
 
 ## 12. Strategic consideration
 
-A summary; no new numbers. A fair price for an authentic drink, matched to our closest competitor, positive contribution in every channel, and break-even in Year 1 with about a 15% margin of safety.
+A summary; no new numbers. A fair price for an authentic drink, matched to our closest competitor, positive contribution in every channel, and break-even in Year 1 with about a 12% margin of safety.
 
 ---
 
@@ -296,7 +297,7 @@ A summary; no new numbers. A fair price for an authentic drink, matched to our c
 | Price elasticity | How much demand changes when price changes; many substitutes make demand elastic |
 | Price–quality relationship | Buyers read a low price as a sign of low quality |
 | Psychological (charm) pricing | Prices just under a round number, like $15.99 |
-| Product-line pricing | Setting prices across a product line so they make sense together |
+| Product-line pricing | Setting prices across a product line so they make sense together: our pack sizes step down in price per can |
 | Promotional pricing | Temporary or introductory offers, like free shipping and the starter pack |
 | Quantity discount | A lower price for buying more |
 | Robinson–Patman Act | Federal law against charging competing business buyers different prices |
@@ -311,9 +312,9 @@ A summary; no new numbers. A fair price for an authentic drink, matched to our c
 |---|---|
 | Shop, For bars, Rewards | The prices themselves: packs, the $36 bar case, the $10–$14 menu price, the 5% bar discount, points and rewards. They all read from the same data file as the pricing page |
 | Product (Bella) | The 3% royalty and recipe credit to partner bartenders, which is a cost line in contribution |
-| Where to Buy (Bella) | Bars first and bought direct; stores through a distributor, linked to our waterfall ($9.99 paid on a $15.99 4-pack). Its online-vs-grocery tradeoff uses our $1.27 and $1.08 |
+| Where to Buy (Bella) | Bars first and bought direct; stores through a distributor, linked to our waterfall ($9.99 paid on a $15.99 4-pack). Its online-vs-grocery tradeoff uses our $1.12 and $1.08 |
 | Map | Bars buy direct, and stores get Ar0und through a distributor: the same model as the waterfall |
-| Campaign (Bella) | Its KPI targets come from our numbers: 65,074 cans to break even, 76,200 forecast, about 28 cans per bar a week, 32 online orders a week, 26 cans per store a week |
+| Campaign (Bella) | Its KPI targets come from our numbers: 67,046 cans to break even, 76,200 forecast, about 28 cans per bar a week, 32 online orders a week, 26 cans per store a week |
 | Marketing Decisions & Measurement (Unit 3) | The survey behind 2.47 vs 1.67 and the 65% bar-visit figure |
 
 If you change a price, every one of these pages updates from the same file, so the site can't contradict itself.
@@ -332,8 +333,13 @@ If you change a price, every one of these pages updates from the same file, so t
 - It's ambitious. The Food Institute (January 26, 2024) says Athletic Brewing sells only about 10% on-premise, against a beer-category average of 41%.
 - Our whole strategy leads with bartenders, and the 90-day bar trial will tell us.
 
+**"Why do bigger packs cost less per can?"**
+- It's a quantity discount: the 8-pack is about 3% off per can and the 12-pack about 4% off, so customers have a reason to buy more.
+- We stopped at $3.83 a can because that's our margin-method floor: the 12-pack still meets the 65% target margin (65.0%).
+- The cost: online contribution falls from $1.27 to $1.12 a can, and break-even rises from 65,074 to 67,046 cans. That's still well under the 76,200 forecast, and online still earns more per can than grocery ($1.12 vs $1.08).
+
 **"What if you sell less than forecast?"**
-- The margin of safety is about 15%: sales can fall to 65,074 cans before we lose money.
+- The margin of safety is about 12%: sales can fall to 67,046 cans before we lose money.
 
 **"Why Village Super Market's margin?"**
 - We launch in New York, and Village runs Gourmet Garage stores in New York City.

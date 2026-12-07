@@ -121,8 +121,8 @@ inp = sheet('Inputs', 'Inputs: every starting number, once',
 INPUTS = [
     ('Our prices (decisions)', None),
     ('Price_4pack', '4-pack, online', 15.99, USD, '$ per pack', 'Ours', 'S17', 'Matched to Lyre\'s Amalfi Spritz, $15.99 at Total Wine'),
-    ('Price_8pack', '8-pack, online', 31.99, USD, '$ per pack', 'Ours', '', 'Two 4-packs, ending in .99'),
-    ('Price_12pack', '12-pack, online (ships free)', 47.99, USD, '$ per pack', 'Ours', '', 'Three 4-packs, ending in .99'),
+    ('Price_8pack', '8-pack, online', 30.99, USD, '$ per pack', 'Ours', '', 'Quantity discount: $3.87 a can, about 3% off the 4-pack'),
+    ('Price_12pack', '12-pack, online (ships free)', 45.99, USD, '$ per pack', 'Ours', '', 'Quantity discount: $3.83 a can, about 4% off; still meets the 65% target margin'),
     ('Price_Starter', 'World Tour starter pack (6 cans), one per customer, ships free', 21.99, USD, '$ per pack', 'Ours', '', 'Trial offer: two of each drink'),
     ('Price_BarCase', 'Bar case of 12', 36.00, USD, '$ per case', 'Ours', '', 'Wholesale price to bars (For bars page)'),
     ('Price_GrocSingle', 'Grocery single can, suggested shelf price', 4.99, USD, '$ per can', 'Ours', '', 'Stores set their own shelf prices; ours are suggestions'),
@@ -324,7 +324,7 @@ r = section(ct, r, 'Online order costs (one free-shipping 12-pack)')
 ONLINE = [
     ('Shipping', '=Ship_Per_Order', 'Boylan: flat $9.99 per case (S6)'),
     ('Box', '=Box_Per_Order', 'Uline S-4125 (S7)'),
-    ('Card fee', '=Price_12pack*Card_Pct+Card_Fixed', '2.9% × $47.99 + $0.30 (S8)'),
+    ('Card fee', '=Price_12pack*Card_Pct+Card_Fixed', '2.9% × $45.99 + $0.30 (S8)'),
 ]
 o0 = r
 for label, f, words in ONLINE:
@@ -340,14 +340,14 @@ def crow(label, b, o, g, words, fmt=USD, key=False, bold=False):
         ct[f'{col}{r}'].number_format = fmt
         if key: ct[f'{col}{r}'].fill = KEYFILL
     rows[label] = r; r += 1
-crow('Share of Year 1 cans', '=Share_Bars', '=(1-Share_Bars)/2', '=(1-Share_Bars)/2', 'Bars 47% is our projection; the rest split 50/50, copying Athletic Brewing at launch (S15)', PCT)
+crow('Share of Year 1 cans', '=Share_Bars', '=(1-Share_Bars)/2', '=(1-Share_Bars)/2', 'Bars 47% is our projection; the rest split 50/50, copying Athletic Brewing at launch (S15). Online is modelled as the discounted $45.99 12-pack', PCT)
 crow('Product modelled', 'Bar case of 12', '12-pack', '4-pack', '', 'General')
 crow('Ar0und is paid per can', '=Price_BarCase/Cans_Per_Case', '=Price_12pack/12', '=Price_Groc4*Groc_Keep/4', 'Bars and online: full price. Grocery: shelf price × share kept (unrounded $2.4967)')
 crow('Unit cost', '=Unit_Cost', '=Unit_Cost', '=Unit_Cost', "From the Unit cost sheet")
 P_ = rows['Ar0und is paid per can']
 crow('Shipping, box and card fee', 0, f'=C{order_row}/12', 0, 'Online only: per-order costs ÷ 12 cans')
 crow('Rewards', 0, f'=C{P_}*Rewards_Back', 0, 'Online only: 5% back, as if every customer redeems')
-crow('Channel costs', f'=B{r-2}+B{r-1}', f'=C{r-2}+C{r-1}', f'=D{r-2}+D{r-1}', 'Online total about $1.27 a can')
+crow('Channel costs', f'=B{r-2}+B{r-1}', f'=C{r-2}+C{r-1}', f'=D{r-2}+D{r-1}', 'Online total about $1.26 a can')
 crow('Bartender royalty', f'=B{P_}*Royalty_Pct', f'=C{P_}*Royalty_Pct', f'=D{P_}*Royalty_Pct', '3% of what Ar0und is paid')
 C_ = r
 crow('Contribution per can', f'=B{P_}-B{P_+1}-B{C_-2}-B{C_-1}', f'=C{P_}-C{P_+1}-C{C_-2}-C{C_-1}', f'=D{P_}-D{P_+1}-D{C_-2}-D{C_-1}', 'Paid − unit cost − channel costs − royalty', key=True, bold=True)
@@ -366,16 +366,16 @@ r = 5
 r = calc(be, r, 'Average contribution per can (exact)', '=SUMPRODUCT(Contribution!B{0}:D{0},Contribution!B{1}:D{1})'.format(S_, C_), '$0.0000', '47% × bars + 26.5% × online + 26.5% × grocery', name='Avg_Exact')
 r = calc(be, r, 'Average contribution per can (rounded)', '=ROUND(Avg_Exact,2)', USD, 'Rounded to the cent', name='Avg_Contrib', key=True)
 r = calc(be, r, 'Fixed costs', '=Fixed_Total', USD0, 'From the Fixed costs sheet', link=True)
-r = calc(be, r, 'Break-even point (cans)', '=ROUNDUP(Fixed_Total/Avg_Contrib,0)', NUM, '$88,500 ÷ $1.36 = 65,073.5, rounded up', name='BE_Cans', key=True)
-r = calc(be, r, 'Break-even point (cases of 12)', '=ROUNDUP(BE_Cans/Cans_Per_Case,0)', NUM, '65,074 ÷ 12, rounded up', name='BE_Cases')
+r = calc(be, r, 'Break-even point (cans)', '=ROUNDUP(Fixed_Total/Avg_Contrib,0)', NUM, '$88,500 ÷ $1.32 = 67,045.5, rounded up', name='BE_Cans', key=True)
+r = calc(be, r, 'Break-even point (cases of 12)', '=ROUNDUP(BE_Cans/Cans_Per_Case,0)', NUM, '67,046 ÷ 12, rounded up', name='BE_Cases')
 r = calc(be, r, 'Year 1 forecast (cans)', '=Year1_Cans', NUM, 'Jury of executive opinion', 'Ours (projection)', '', link=True)
-r = calc(be, r, 'Year 1 profit', '=Year1_Cans*Avg_Contrib-Fixed_Total', USD0, '76,200 × $1.36 − $88,500', name='Profit', key=True)
-r = calc(be, r, 'Margin of safety', '=(Year1_Cans-BE_Cans)/Year1_Cans', PCT, '(76,200 − 65,074) ÷ 76,200; shown as 15% on the site', name='Safety', key=True)
+r = calc(be, r, 'Year 1 profit', '=Year1_Cans*Avg_Contrib-Fixed_Total', USD0, '76,200 × $1.32 − $88,500', name='Profit', key=True)
+r = calc(be, r, 'Margin of safety', '=(Year1_Cans-BE_Cans)/Year1_Cans', PCT, '(76,200 − 67,046) ÷ 76,200; shown as 12% on the site', name='Safety', key=True)
 r = calc(be, r, 'Each can past break-even adds', '=Avg_Contrib', USD, 'Cost–volume–profit')
 r += 1
 r = section(be, r, 'Unrounded, for comparison')
 r = calc(be, r, 'Break-even with the exact average', '=ROUNDUP(Fixed_Total/Avg_Exact,0)', NUM, '$88,500 ÷ exact average')
-r = calc(be, r, 'Margin of safety with the exact average', f'=(Year1_Cans-B{r-1})/Year1_Cans', PCT, 'Still about 15%')
+r = calc(be, r, 'Margin of safety with the exact average', f'=(Year1_Cans-B{r-1})/Year1_Cans', PCT, 'Still about 12%')
 r += 1
 r = section(be, r, 'Reality check: the forecast per week')
 r = calc(be, r, 'Bars: cans a year', '=Year1_Cans*Share_Bars_Calc', NUM, '76,200 × 47%')
@@ -430,16 +430,18 @@ CHECKS = [
     ('Unit cost per can', '=Unit_Cost', 1.34, USD, 2), ('Price floor per can', '=Floor_Per_Can', 3.83, USD, 2), ('Price floor per 4-pack', '=Floor_4pack', 15.32, USD, 2),
     ('Online markup (4-pack)', '=Online_Markup', 1.98, PCT0, 2), ('Online gross margin (4-pack)', '=Online_Margin', 0.665, PCT, 3),
     ('Grocery: Ar0und paid per 4-pack', '=Groc_Paid_4pack', 9.99, USD, 2), ('Grocery: paid per can', '=Groc_Paid_Can', 2.50, USD, 2),
-    ('Online channel costs per can', '=Online_Costs_Can', 1.27, USD, 2),
-    ('Contribution, bars', '=Contrib_Bars', 1.57, USD, 2), ('Contribution, online', '=Contrib_Online', 1.27, USD, 2), ('Contribution, grocery', '=Contrib_Grocery', 1.08, USD, 2),
-    ('Average contribution', '=Avg_Contrib', 1.36, USD, 2), ('Fixed costs', '=Fixed_Total', 88500, USD0, 0),
-    ('Break-even (cans)', '=BE_Cans', 65074, NUM, 0), ('Break-even (cases)', '=BE_Cases', 5423, NUM, 0),
-    ('Year 1 profit', '=Profit', 15132, USD0, 0), ('Margin of safety', '=Safety', 0.15, PCT0, 2),
+    ('Online channel costs per can', '=Online_Costs_Can', 1.26, USD, 2),
+    ('Contribution, bars', '=Contrib_Bars', 1.57, USD, 2), ('Contribution, online', '=Contrib_Online', 1.12, USD, 2), ('Contribution, grocery', '=Contrib_Grocery', 1.08, USD, 2),
+    ('Average contribution', '=Avg_Contrib', 1.32, USD, 2), ('Fixed costs', '=Fixed_Total', 88500, USD0, 0),
+    ('Break-even (cans)', '=BE_Cans', 67046, NUM, 0), ('Break-even (cases)', '=BE_Cases', 5588, NUM, 0),
+    ('Year 1 profit', '=Profit', 12084, USD0, 0), ('Margin of safety', '=Safety', 0.12, PCT0, 2),
     ('Cans per bar per week', '=Wk_Bar', 28, NUM, 0), ('Online orders per week', '=Wk_Orders', 32, NUM, 0), ('Cans per store per week', '=Wk_Store', 26, NUM, 0),
     ('Ghia per can', '=Comp_Ghia_Can', 4.25, USD, 2), ('Mingle per can', '=Comp_Mingle_Can', 3.50, USD, 2),
     ('Ar0und per fl oz', '=Comp_Ours_Oz', 0.47, USD, 2), ("Lyre's per fl oz", '=Comp_Lyres_Oz', 0.48, USD, 2),
     ('Ghia per fl oz', '=Comp_Ghia_Oz', 0.51, USD, 2), ('Mingle per fl oz', '=Comp_Mingle_Oz', 0.29, USD, 2),
     ('Rewards back', '=Rewards_Back', 0.05, PCT0, 2),
+    ('8-pack per can', "='Prices & margins'!D11", 3.87, USD, 2), ('12-pack per can', "='Prices & margins'!D12", 3.83, USD, 2),
+    ('12-pack gross margin', "='Prices & margins'!H12", 0.650, PCT, 3),
 ]
 r = 5
 for label, f, site, fmt, dp in CHECKS:

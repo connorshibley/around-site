@@ -144,12 +144,12 @@ import { totals } from '../src/lib/cart.js';
 describe('rewards on the real shop prices', () => {
   const catalog = buildCatalog();
   const keys = drinks.map((d) => d.key);
-  it('earns and spends on an 8-pack plus a 4-pack ($47.98)', () => {
+  it('earns and spends on an 8-pack plus a 4-pack ($46.98)', () => {
     const cart = { 'mexico-8': 1, 'italy-4': 1 };
     const subtotalCents = totals(cart, catalog).subtotalCents;
-    expect(subtotalCents).toBe(4798);
+    expect(subtotalCents).toBe(4698);
     const out = settle({ joined: true, points: 120, stamps: [] }, { subtotalCents, keys: stampsFor(Object.keys(cart), catalog, keys), useReward: true }, rules);
-    expect(out).toEqual({ member: { joined: true, points: 62, stamps: ['mexico', 'italy'] }, discountCents: 500, earned: 42, totalCents: 4298 });
+    expect(out).toEqual({ member: { joined: true, points: 61, stamps: ['mexico', 'italy'] }, discountCents: 500, earned: 41, totalCents: 4198 });
   });
   it('the starter pack ($21.99) earns 21 points and stamps all three countries', () => {
     const out = settle({ joined: true, points: 50, stamps: [] }, { subtotalCents: totals({ starter: 1 }, catalog).subtotalCents, keys: stampsFor(['starter'], catalog, keys), useReward: false }, rules);
