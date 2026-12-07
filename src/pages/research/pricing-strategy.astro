@@ -40,7 +40,7 @@ const ours = {
   barCase: at(`${base}/bars#case-pricing`, money(skus.barCase.cents)),
   grocerySingle: at(`${base}/map#store-prices`, `${money(skus.grocerySingle.cents)} for a single can`),
   grocery4pack: at(`${base}/map#store-prices`, `${money(skus.grocery4pack.cents)} for a 4-pack`),
-  royalty: at(`${base}/bars`, `${pricing.bartenderRoyaltyPercent}% royalty on every can`),
+  royalty: at(`${base}/bars`, `${pricing.bartenderRoyaltyPercent}% commission on every can`),
   barDiscount: at(`${base}/bars#case-pricing`, `On orders of ${pricing.barVolumeDiscount.minCases} or more cases`),
   points: at(`${base}/rewards`, `1 point for every $1 you spend`),
 };
@@ -91,7 +91,7 @@ const contributionRows = channels.map((c) => {
     valueText: money(Math.round(c.contributionCents)),
     segments: [
       { value: c.unitCostCents, tone: 'gray2', title: `Unit cost: ${money(c.unitCostCents)}` },
-      { value: other, tone: 'gray', title: `Channel costs and royalty: ${money(Math.round(other))}` },
+      { value: other, tone: 'gray', title: `Channel costs and commission: ${money(Math.round(other))}` },
       { value: c.contributionCents, tone: 'accent', title: `Contribution: ${money(Math.round(c.contributionCents))}` },
     ],
   };
@@ -142,7 +142,7 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
       <section class="rs__section">
         <h2 class="rs-h2">Pricing strategy</h2>
         <p class="rs-p"><strong>Competitive pricing strategy.</strong> We match <a href={S.lyres.url}>Lyre's at {money(1599)}</a> a 4-pack and differentiate on authenticity. We rule out skimming (pricing above <a href={S.ghia.url}>Ghia's {money(1699)}</a>) and penetration (pricing near <a href={S.mingle.url}>Mingle's {money(1399)}</a>).</p>
-        <p class="rs-p"><strong>Checked with the margin method.</strong> With a <a href="#a-target-margin">{margin}% target margin</a>, the gross margin <a href={S.zeviaMargin.url}>Zevia reports for 2025</a>, price = cost ÷ (1 − target margin) = <a href="#unit-cost">{money(unit)}</a> ÷ {(1 - margin / 100).toFixed(2)} = {money(floorPerCan)} a can, or {money(floorPerCan * 4)} a 4-pack. Our {money(skus['4pack'].cents)} is above that floor, a {pct(((perCan4 - unit) / perCan4) * 100)} margin, and even the 12-pack, our lowest price per can at {money(Math.round(perCan12))}, still meets the target with a {pct(((perCan12 - unit) / perCan12) * 100)} margin. Bars ({pct(productRows.find((r) => r.key === 'barCase').gm)}) and grocery ({pct(productRows.find((r) => r.key === 'grocery4pack').gm)} on what we are paid) clear it too.</p>
+        <p class="rs-p"><strong>Checked with the margin method.</strong> With a <a href="#a-target-margin">{margin}% target margin</a>, the gross margin <a href={S.zeviaMargin.url}>Zevia reports for 2025</a>, price = cost ÷ (1 − target margin) = <a href="#unit-cost">{money(unit)}</a> ÷ {(1 - margin / 100).toFixed(2)} = {money(floorPerCan)} a can, or {money(floorPerCan * 4)} a 4-pack. Our {money(skus['4pack'].cents)} is above that floor, a {pct(((perCan4 - unit) / perCan4) * 100)} margin, and even the 12-pack, our lowest price per can at {money(Math.round(perCan12))}, still meets the target with a {pct(((perCan12 - unit) / perCan12) * 100)} margin. {(() => { const bar = productRows.find((r) => r.key === 'barCase').gm, groc = productRows.find((r) => r.key === 'grocery4pack').gm; const ok = (g) => g >= margin; return <>Bars {ok(bar) ? 'clear' : 'miss'} it at {pct(bar)}. Grocery {ok(groc) ? 'clears' : 'misses'} it at {pct(groc)} on what we are paid{ok(groc) ? '' : ', because the store and the distributor keep about 38% of the shelf price first'}.</>; })()}</p>
       </section>
 
       <section class="rs__section">
@@ -220,10 +220,10 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
 
       <section class="rs__section" id="contribution">
         <h2 class="rs-h2">Contribution by channel</h2>
-        <p class="rs-p" id="contribution-formula">Contribution = what Ar0und is paid − unit cost − channel costs − the <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% bartender royalty</a>.</p>
-        <BarChart caption="What each channel is paid for a can, and what it leaves us" rows={contributionRows} max={Math.max(...channels.map((c) => c.revenueCents))} legend={[{ tone: 'gray2', label: 'Unit cost' }, { tone: 'gray', label: 'Channel costs and royalty' }, { tone: 'accent', label: 'Contribution' }]} />
+        <p class="rs-p" id="contribution-formula">Contribution = what Ar0und is paid − unit cost − channel costs − the <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% bartender commission</a>.</p>
+        <BarChart caption="What each channel is paid for a can, and what it leaves us" rows={contributionRows} max={Math.max(...channels.map((c) => c.revenueCents))} legend={[{ tone: 'gray2', label: 'Unit cost' }, { tone: 'gray', label: 'Channel costs and commission' }, { tone: 'accent', label: 'Contribution' }]} />
         <table class="rs-table rs-table--stack" id="contribution-table">
-          <thead><tr><th scope="col">Channel</th><th scope="col">Share of Year 1 cans</th><th scope="col">Paid per can</th><th scope="col">Unit cost</th><th scope="col">Channel costs</th><th scope="col">Royalty</th><th scope="col">Contribution per can</th></tr></thead>
+          <thead><tr><th scope="col">Channel</th><th scope="col">Share of Year 1 cans</th><th scope="col">Paid per can</th><th scope="col">Unit cost</th><th scope="col">Channel costs</th><th scope="col">Commission</th><th scope="col">Contribution per can</th></tr></thead>
           <tbody>
             {channels.map((c) => (
               <tr id={`contribution-${c.sku}`}>
@@ -232,7 +232,7 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
                 <td data-label="Paid per can"><a href={priceHref(c.sku, skus[c.sku].channel)}>{money(Math.round(c.revenueCents))}</a></td>
                 <td data-label="Unit cost"><a href="#unit-cost">{money(c.unitCostCents)}</a></td>
                 <td data-label="Channel costs"><a href="#channel-costs">{money(Math.round(c.channelCostsCents))}</a></td>
-                <td data-label="Royalty"><a href={ours.royalty}>{money(Math.round(c.royaltyCents))}</a></td>
+                <td data-label="Commission"><a href={ours.royalty}>{money(Math.round(c.royaltyCents))}</a></td>
                 <td data-label="Contribution per can"><a href="#contribution-formula"><strong>{money(Math.round(c.contributionCents))}</strong></a></td>
               </tr>
             ))}
@@ -289,7 +289,7 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
 
       <section class="rs__section">
         <h2 class="rs-h2">Perceived value</h2>
-        <p class="rs-p">Buyers read price as a sign of quality. At {money(Math.round(perCan12))} to {money(Math.round(perCan4))} a can, Ar0und sits inside the range competitors set, from <a href={S.mingle.url}>{money(350)}</a> to <a href={S.ghia.url}>{money(425)}</a>, so it does not look cheap. The value is the recipe: each drink is credited to a bartender from its country, who earns a <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% royalty</a> on every can (<a href={`${base}/research/ethics-and-social-responsibility`}>how we work with partners</a>).</p>
+        <p class="rs-p">Buyers read price as a sign of quality. At {money(Math.round(perCan12))} to {money(Math.round(perCan4))} a can, Ar0und sits inside the range competitors set, from <a href={S.mingle.url}>{money(350)}</a> to <a href={S.ghia.url}>{money(425)}</a>, so it does not look cheap. The value is the recipe: each drink is credited to a bartender from its country, who earns a <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% commission</a> on every can (<a href={`${base}/research/ethics-and-social-responsibility`}>how we work with partners</a>).</p>
       </section>
 
       <section class="rs__section">
@@ -310,7 +310,7 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
           <li id="a-bars"><strong>Bars:</strong> contribution uses the full case price; the <a href={ours.barDiscount}>{pricing.barVolumeDiscount.percentOff}% discount</a> on large orders would lower it.</li>
           <li id="a-ingredients"><strong>Ingredients (calculated):</strong> our recipe, per can, is 20 g of sugar and 0.15 fl oz of orange concentrate (the amounts are our decision). Sugar: 20 g = 0.0441 lb × 61.5¢ a pound (the middle of <a href={S.usdaSugar.url}>USDA's 60 to 63 cents</a>) = 2.7¢. Concentrate: 0.15 fl oz × $0.878 (<a href={S.naturesFlavorsOJ.url}>$561.97 for 5 gallons</a>, 640 fl oz) = 13.2¢. Total 15.9¢, so 16¢.</li>
           <li id="a-pallet"><strong>Freight and warehouse (calculated):</strong> <a href={S.warpDelivery.url}>Warp publishes $161.09</a> to deliver one 500 lb pallet from its New Jersey hub to Manhattan. A can holds 250 ml of drink, about 250 g (water weighs 1 g a ml), or 0.551 lb, so a 500 lb pallet holds about 500 ÷ 0.551 = 907 cans. Freight: $161.09 ÷ 907 = 17.8¢, so 18¢. Warehouse: <a href={S.warpStorage.url}>Warp's published rate card</a> charges $31.00 to receive a pallet, $23.00 a month to store it and $10.50 to ship it out; we plan to hold each pallet about a month (our decision), so $64.50 ÷ 907 = 7.1¢, so 7¢. The can's own weight is left out, which slightly understates both.</li>
-          <li id="a-estimates"><strong>Cost caveats:</strong> these are published list prices, not supplier quotes. The <a href={S.labelPrice.url}>label</a> is a printer's list price for a 4 x 6 in. waterproof label, which covers about 4 in. of the can's 5.17 in. height. Not in the cost: paying a factory to fill and seal the cans (with its water and carbonation), which we left out of this model, and a botanical flavoring, for which no supplier publishes a food-grade price.</li>
+          <li id="a-estimates"><strong>Cost caveats:</strong> these are published list prices, not supplier quotes. The <a href={S.labelPrice.url}>label</a> is a printer's list price for a 4 x 6 in. waterproof label, which covers about 4 in. of the can's 5.17 in. height. Co-packing is <a href={S.micropackers.url}>Micropackers' published $0.50 a can</a>, which includes water and carbon dioxide; Micropackers fills standard-width cans and says slim cans are coming soon, so it stands in for a slim-can price. Not in the cost: a botanical flavoring, for which no supplier publishes a food-grade price.</li>
         </ul>
       </section>
 
