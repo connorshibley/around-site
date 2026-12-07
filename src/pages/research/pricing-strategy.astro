@@ -4,8 +4,10 @@
 // src/data/pricing.json or worked out from it, and links to its source.
 import Base from '../../layouts/Base.astro';
 import Pager from '../../components/research/Pager.astro';
+import BarChart from '../../components/research/BarChart.astro';
+import BreakEvenChart from '../../components/research/BreakEvenChart.astro';
 import pricing from '../../data/pricing.json';
-import { money, channelRows, breakEven, weeklyForecast } from '../../lib/pricing.js';
+import { money, channelRows, breakEven, breakEvenLines, weeklyForecast } from '../../lib/pricing.js';
 import { at } from '../../lib/links.js';
 import '../../styles/inner.css';
 import '../../styles/research.css';
@@ -66,6 +68,34 @@ const sourceList = Object.values(S);
 const fc = pricing.projections.forecast;
 const yearCans = pricing.projections.year1Cans;
 const { perBarWeek, ordersWeek, perStoreWeek } = weeklyForecast(pricing, skus);
+
+// Charts: every value is one the tables below them already show.
+const short = (item) => item.replace(/ \(.*\)$/, '');
+const ranked = (items, fmt) => [...items].sort((a, b) => b.cents - a.cents).map((c) => ({ label: short(c.item), valueText: fmt(c.cents), segments: [{ value: c.cents, tone: 'gray', title: `${short(c.item)}: ${fmt(c.cents)}` }] }));
+const unitCostRows = ranked(pricing.variableCosts, (c) => money(c));
+const fixedRows = ranked(pricing.projections.fixedCostItems, (c) => money(c, { whole: true }));
+const waterfallRows = [
+  { label: 'Shelf price', valueText: money(g4), segments: [{ value: g4, tone: 'gray', title: `Shelf price: ${money(g4)}` }] },
+  { label: `Store keeps ${pct(grocery.retailerMarginPercent, 2)}`, valueText: `− ${money(storeCut)}`, offset: storePays, segments: [{ value: storeCut, tone: 'gray2', title: `Store keeps ${money(storeCut)}` }] },
+  { label: `Distributor keeps ${grocery.distributorMarginPercent}%`, valueText: `− ${money(distCut)}`, offset: g4Paid, segments: [{ value: distCut, tone: 'gray2', title: `Distributor keeps ${money(distCut)}` }] },
+  { label: 'Ar0und is paid', valueText: money(g4Paid), segments: [{ value: g4Paid, tone: 'accent', title: `Ar0und is paid ${money(g4Paid)}` }] },
+];
+const contributionRows = channels.map((c) => {
+  const other = c.channelCostsCents + c.royaltyCents;
+  return {
+    label: `${c.name} (paid ${money(Math.round(c.revenueCents))})`,
+    valueText: money(Math.round(c.contributionCents)),
+    segments: [
+      { value: c.unitCostCents, tone: 'gray2', title: `Unit cost: ${money(c.unitCostCents)}` },
+      { value: other, tone: 'gray', title: `Channel costs and royalty: ${money(Math.round(other))}` },
+      { value: c.contributionCents, tone: 'accent', title: `Contribution: ${money(Math.round(c.contributionCents))}` },
+    ],
+  };
+});
+const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) => {
+  const v = Math.round(c.cents / 4);
+  return { label: c.brand, valueText: money(v), segments: [{ value: v, tone: c.brand === 'Ar0und' ? 'accent' : 'gray', title: `${c.brand}: ${money(v)} a can` }] };
+});
 ---
 <Base title="Pricing Strategy. Ar0und research." description="Ar0und's pricing strategy: price and size, objectives, strategy, tactics, costs, margins, break-even, competition, demand and perceived value.">
   <main id="main" class="page rs">
@@ -123,6 +153,7 @@ const { perBarWeek, ordersWeek, perStoreWeek } = weeklyForecast(pricing, skus);
       <section class="rs__section" id="costs">
         <h2 class="rs-h2">Cost structure</h2>
         <h3 class="rs-h3">Variable costs per can</h3>
+        <BarChart caption={`What makes up the ${money(unit)} unit cost`} rows={unitCostRows} max={unitCostRows[0].segments[0].value} />
         <table class="rs-table rs-table--stack">
           <thead><tr><th scope="col">Item</th><th scope="col">Cost per can</th><th scope="col">Source</th></tr></thead>
           <tbody>
@@ -137,6 +168,7 @@ const { perBarWeek, ordersWeek, perStoreWeek } = weeklyForecast(pricing, skus);
           </tbody>
         </table>
         <h3 class="rs-h3">Fixed costs, Year 1</h3>
+        <BarChart caption={`Year 1 fixed costs: ${money(pricing.projections.fixedCostsCents, { whole: true })}`} rows={fixedRows} max={fixedRows[0].segments[0].value} />
         <table class="rs-table rs-table--stack">
           <thead><tr><th scope="col">Item</th><th scope="col">Year 1</th><th scope="col">Source</th></tr></thead>
           <tbody>
@@ -156,6 +188,7 @@ const { perBarWeek, ordersWeek, perStoreWeek } = weeklyForecast(pricing, skus);
         <h2 class="rs-h2">Markup and gross margin</h2>
         <p class="rs-p" id="markup-formula">Markup = (price − cost) ÷ cost. Gross margin = (price − cost) ÷ price. Grocery uses what Ar0und is paid after the store and the distributor take their margins:</p>
         <h3 class="rs-h3" id="grocery-waterfall-title">Grocery price waterfall, one 4-pack</h3>
+        <BarChart caption={`Where a ${money(g4)} grocery 4-pack goes`} rows={waterfallRows} max={g4} />
         <table class="rs-table rs-table--keyed" id="grocery-waterfall" aria-labelledby="grocery-waterfall-title">
           <tbody>
             <tr><th scope="row">Shelf price</th><td><a href={ours.grocery4pack}>{money(g4)}</a></td></tr>
@@ -182,6 +215,7 @@ const { perBarWeek, ordersWeek, perStoreWeek } = weeklyForecast(pricing, skus);
       <section class="rs__section" id="contribution">
         <h2 class="rs-h2">Contribution by channel</h2>
         <p class="rs-p" id="contribution-formula">Contribution = what Ar0und is paid − unit cost − channel costs − the <a href={ours.royalty}>{pricing.bartenderRoyaltyPercent}% bartender royalty</a>.</p>
+        <BarChart caption="What each channel is paid for a can, and what it leaves us" rows={contributionRows} max={Math.max(...channels.map((c) => c.revenueCents))} legend={[{ tone: 'gray2', label: 'Unit cost' }, { tone: 'gray', label: 'Channel costs and royalty' }, { tone: 'accent', label: 'Contribution' }]} />
         <table class="rs-table rs-table--stack" id="contribution-table">
           <thead><tr><th scope="col">Channel</th><th scope="col">Share of Year 1 cans</th><th scope="col">Paid per can</th><th scope="col">Unit cost</th><th scope="col">Channel costs</th><th scope="col">Royalty</th><th scope="col">Contribution per can</th></tr></thead>
           <tbody>
@@ -203,6 +237,7 @@ const { perBarWeek, ordersWeek, perStoreWeek } = weeklyForecast(pricing, skus);
 
       <section class="rs__section" id="break-even">
         <h2 class="rs-h2">Break-even analysis</h2>
+        <BreakEvenChart lines={breakEvenLines(pricing)} />
         <table class="rs-table rs-table--keyed">
           <tbody>
             <tr id="avg-contribution"><th scope="row">Average contribution</th><td><a href="#contribution-table">{avgRounded}</a> a can, each channel's contribution weighted by its share (<a href="#contribution-table">table above</a>)</td></tr>
@@ -217,6 +252,7 @@ const { perBarWeek, ordersWeek, perStoreWeek } = weeklyForecast(pricing, skus);
 
       <section class="rs__section">
         <h2 class="rs-h2">Competitive pricing</h2>
+        <BarChart caption="Price per can, 4-pack" rows={perCanRows} max={perCanRows[0].segments[0].value} />
         <table class="rs-table rs-table--stack">
           <thead><tr><th scope="col">Brand</th><th scope="col">4-pack</th><th scope="col">Per can</th><th scope="col">Can size</th><th scope="col">Per fl oz</th></tr></thead>
           <tbody>

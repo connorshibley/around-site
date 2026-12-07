@@ -42,7 +42,7 @@ Contribution is what a can leaves us after every variable cost. Bars are 47 perc
 
 ## 8. Break-even analysis (3:14–3:46)
 
-*[Scroll to the break-even table.]*
+*[Scroll to the break-even chart.]*
 
 Weighted by share, the average is $1.36 a can. $88,500 divided by $1.36 is 65,074 cans, or 5,423 cases. Our forecast is 76,200 cans, set by jury of executive opinion, our team's combined estimate, since we have no sales history. That's about 28 cans a week in each of 25 bars, 32 online orders a week and 26 cans a week in each of 15 stores. It gives a $15,132 profit and a margin of safety of about 15 percent.
 

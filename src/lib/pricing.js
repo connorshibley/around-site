@@ -162,3 +162,19 @@ export function weeklyForecast(pricing, skus = pricing.skus) {
     perStoreWeek: Math.round(cans('grocery') / forecast.exampleStores),
   };
 }
+
+// The break-even chart's two lines: revenue per can is each channel's paid-per-can
+// weighted by its share; the variable cost per can is set so each can adds the
+// average contribution the page prints, so the lines cross at its break-even point.
+export function breakEvenLines(pricing, skus = pricing.skus) {
+  const be = breakEven(pricing, skus);
+  const revenuePerCanCents = channelRows(pricing, skus).reduce((s, r) => s + (r.sharePercent / 100) * r.revenueCents, 0);
+  return {
+    revenuePerCanCents,
+    variablePerCanCents: revenuePerCanCents - be.avgContributionCents,
+    fixedCents: pricing.projections.fixedCostsCents,
+    units: be.units,
+    forecast: pricing.projections.year1Cans,
+    profitCents: be.profitCents,
+  };
+}

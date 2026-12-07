@@ -140,3 +140,21 @@ describe('weeklyForecast', () => {
     expect(weeklyForecast(pricing)).toEqual({ perBarWeek: 28, ordersWeek: 32, perStoreWeek: 26 });
   });
 });
+
+import { breakEvenLines } from '../src/lib/pricing.js';
+
+describe('breakEvenLines', () => {
+  const l = breakEvenLines(pricing);
+  const profitAt = (cans) => cans * (l.revenuePerCanCents - l.variablePerCanCents) - l.fixedCents;
+  it('crosses at the break-even point the page prints', () => {
+    expect(profitAt(l.units)).toBeGreaterThanOrEqual(0);
+    expect(profitAt(l.units - 1)).toBeLessThan(0);
+  });
+  it('shows the forecast profit the page prints ($15,132)', () => {
+    expect(Math.round(profitAt(l.forecast) / 100)).toBe(15132);
+    expect(l.profitCents).toBe(profitAt(l.forecast));
+  });
+  it("earns each channel's paid-per-can, weighted by share (about $3.09)", () => {
+    expect(Math.round(l.revenuePerCanCents)).toBe(309);
+  });
+});

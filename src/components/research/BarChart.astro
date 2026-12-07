@@ -1,0 +1,27 @@
+---
+// Horizontal bars in HTML, so the labels stay readable on a phone.
+// Each row is one or more segments; `offset` floats a bar (for a waterfall).
+// tone: 'accent' is the point of the chart; 'gray' and 'gray2' are context.
+const { caption, rows, max, legend = [] } = Astro.props;
+const pc = (v) => `${(v / max) * 100}%`;
+---
+<figure class="rs-chart">
+  <figcaption class="rs-chart__cap">{caption}</figcaption>
+  {legend.length > 0 && (
+    <ul class="rs-chart__legend">
+      {legend.map((l) => <li><span class={`rs-chart__key rs-chart__key--${l.tone}`} aria-hidden="true"></span>{l.label}</li>)}
+    </ul>
+  )}
+  <ul class="rs-chart__bars">
+    {rows.map((r) => (
+      <li class="rs-chart__row">
+        <span class="rs-chart__label">{r.label}</span>
+        <span class="rs-chart__track">
+          {r.offset ? <span class="rs-chart__gap" style={`width:${pc(r.offset)}`}></span> : null}
+          {r.segments.map((s) => <span class={`rs-chart__seg rs-chart__seg--${s.tone}`} style={`width:${pc(s.value)}`} title={s.title}></span>)}
+        </span>
+        <span class="rs-chart__value">{r.valueText}</span>
+      </li>
+    ))}
+  </ul>
+</figure>
