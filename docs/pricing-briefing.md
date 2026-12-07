@@ -18,8 +18,8 @@ Every number is one of four kinds. Know which kind you're quoting.
 | **$15.99 a 4-pack ($4.00 a can)** | Our price, matched to Lyre's Amalfi Spritz at Total Wine. Bigger packs cost less per can: $3.87 in an 8-pack, $3.83 in a 12-pack | Our decision, matched to a proven price |
 | **$1.01 a can** | Unit cost: ingredients, can, lid, label, carrier, freight and warehouse | $0.60 proven supplier prices, $0.41 calculated from published prices |
 | **$1.90 / $0.77 / $1.40** | What a can leaves us after every variable cost: bars, online, grocery | Calculated |
-| **36,388 cans (3,033 cases)** | Break-even point: $53,489 fixed costs ÷ $1.47 average contribution | Calculated |
-| **76,200 cans: a $58,525 profit** | The Year 1 forecast is more than double break-even: a 52% margin of safety | Forecast is our decision; the rest is calculated |
+| **34,872 cans (2,906 cases)** | Break-even point: $51,261 fixed costs ÷ $1.47 average contribution | Calculated |
+| **76,200 cans: a $60,753 profit** | The Year 1 forecast is more than double break-even: a 54% margin of safety | Forecast is our decision; the rest is calculated |
 
 The story in one breath: we match the closest competitor's price, every channel makes money on each can, and Year 1 clears break-even with room to spare. The 90-day bar trial tests whether bars order at our price before we commit to a wider launch.
 
@@ -104,18 +104,18 @@ How solid the $1.01 is:
 - **Freight and warehouse caveat:** the 907 cans per pallet counts only the drink's weight. The empty can and carrier add a little, so the true per-can cost is slightly higher.
 - **Not in the unit cost:** co-packing (a factory filling and sealing the cans, with its water and carbonation), and a botanical flavoring, for which no supplier publishes a food-grade price. See "What our budget leaves out".
 
-### Fixed costs, Year 1: $53,489
+### Fixed costs, Year 1: $51,261
 
 | Item | Year 1 | Kind | Source and math |
 |---|---|---|---|
-| **Launch promotion** | **$52,228** | Mixed | The three parts below. One line on the page, with each part named in its source |
-| · Ad campaign and store promotions | $50,000 | Our decision | Also covers store promotions (section 6). See "Our decisions and estimates" |
+| **Launch promotion** | **$50,000** | Our decision | Our total budget; the three parts below come out of it. One line on the page, with each part named in its source |
+| · Ad campaign and store promotions | $47,772 | Calculated | $50,000 − $909 − $1,319. | Also covers store promotions (section 6). See "Our decisions and estimates" |
 | · 90-day bar trial samples | $909 | Calculated | 25 bars × 3 months × one 12-can case a month = 900 cans (our estimate) × $1.01 unit cost |
 | · Product photos | $1,319 | Proven | soona's own pricing: "$39 per photo" and a "$149 studio fee (per booking)". 30 photos (10 per drink, our decision) × $39 + $149 |
 | Online store | $348 | Proven | Shopify Basic: $29 a month billed yearly. $29 × 12 |
 | Liability insurance | $563 | Proven | Insureon: food and beverage businesses pay an average of $563 a year ($47 a month) for general liability, from policies its customers bought |
 | Trademark application | $350 | Proven | USPTO fee schedule (last revised November 1, 2026): base application, $350 per class; one class (Class 32, non-alcoholic beverages) |
-| **Total** | **$53,489** | Calculated | $52,228 + $348 + $563 + $350; a test in the site's code checks it |
+| **Total** | **$51,261** | Calculated | $50,000 + $348 + $563 + $350; a test in the site's code checks it |
 
 **Removed on December 7, 2026:** co-packing and the co-packer setup fee (the team's choice), bartender recipe fees (no published price exists), staffed tastings (only the sample cans are kept), and the website budget (we build it ourselves on the Shopify plan). Barcodes and a "contingency" line were removed earlier the same day.
 
@@ -203,18 +203,18 @@ Contribution = paid per can − unit cost − channel costs − 3% bartender com
 | Line | Math | Result |
 |---|---|---|
 | Average contribution | 0.47 × $1.90 + 0.265 × $0.768 + 0.265 × $1.398 | $1.4670, shown as **$1.47** |
-| Break-even point | $53,489 ÷ $1.47 = 36,387.1, rounded up | **36,388 cans**; ÷ 12 = **3,033 cases** |
+| Break-even point | $51,261 ÷ $1.47 = 34,871.4, rounded up | **34,872 cans**; ÷ 12 = **2,906 cases** |
 | Year 1 forecast | Our decision | **76,200 cans** |
-| Year 1 result | 76,200 × $1.47 − $53,489 = $112,014 − $53,489 | **$58,525 profit** |
-| Margin of safety | (76,200 − 36,388) ÷ 76,200 = 0.522 | **52%**: sales can fall by about half before Ar0und loses money |
+| Year 1 result | 76,200 × $1.47 − $51,261 = $112,014 − $51,261 | **$60,753 profit** |
+| Margin of safety | (76,200 − 34,872) ÷ 76,200 = 0.542 | **54%**: sales can fall by about half before Ar0und loses money |
 | Cost–volume–profit | Each can past break-even adds the average contribution | **$1.47** |
 
 **Rounding.**
 - The page divides by the rounded $1.47, so every formula checks on a calculator.
-- With the unrounded $1.4670: break-even is 36,462 cans and the profit is about $58,296.
+- With the unrounded $1.4670: break-even is 34,944 cans and the profit is about $60,524.
 - If someone's number is slightly off, that's why.
 
-**How much room there is.** Sales could fall to 36,388 cans, 52% below forecast, before a loss. At 10% below forecast, Year 1 still makes about $47,300; at 10% above, about $69,700.
+**How much room there is.** Sales could fall to 34,872 cans, 54% below forecast, before a loss. At 10% below forecast, Year 1 still makes about $49,600; at 10% above, about $72,000.
 
 **Forecast method: jury of executive opinion.**
 - 76,200 is our team's combined estimate.
@@ -275,7 +275,7 @@ Shelf prices vary by store and date.
 
 ## 12. Strategic consideration
 
-A summary; no new numbers. A fair price for an authentic drink, matched to our closest competitor, positive contribution on every can in every channel. Year 1 clears break-even with a 52% margin of safety ($58,525 profit on the forecast), and the 90-day bar trial checks real orders at this price before we launch wider.
+A summary; no new numbers. A fair price for an authentic drink, matched to our closest competitor, positive contribution on every can in every channel. Year 1 clears break-even with a 54% margin of safety ($60,753 profit on the forecast), and the 90-day bar trial checks real orders at this price before we launch wider.
 
 ---
 
@@ -333,13 +333,13 @@ Every number marked "our decision" or "our estimate" is listed here, with what i
 - **What it changes:** the warehouse line. Warp charges $23.00 for each month a pallet is stored, on top of $31.00 to receive it and $10.50 to ship it out.
 - **If asked:** "We plan to hold about a month of stock. Each extra month adds $23 a pallet, about 2.5¢ a can."
 
-### Launch promotion: $52,228 (decision, plus two costed parts)
+### Launch promotion: $50,000 (decision)
 
-- **Three parts:** $50,000 for the ad campaign and store promotions (our decision), $909 of bar trial samples and $1,319 of product photos (both explained below).
-- **What the $50,000 pays for:** the campaign (Instagram and TikTok ads, creator content and in-bar displays) and store promotions (trade spend).
+- **Three parts, all inside the $50,000:** $909 of bar trial samples and $1,319 of product photos (both explained below), and the remaining $47,772 for the ad campaign and store promotions.
+- **What the $47,772 pays for:** the campaign (Instagram and TikTok ads, creator content and in-bar displays) and store promotions (trade spend).
 - **Why the $50,000 has no source:** it's how much we choose to spend, so no outside price exists for it.
-- **Our math:** Year 1 revenue is about $235,000 (76,200 cans × $3.08, each channel's price weighted by its share), so the $52,228 is about 22% of revenue.
-- **If asked:** "The $50,000 is our budget decision, covering the campaign and store promotions. The other $2,228 is the bar trial's free sample cans at cost and product photos at soona's published price. Together it's about a fifth of Year 1 revenue."
+- **Our math:** Year 1 revenue is about $235,000 (76,200 cans × $3.08, each channel's price weighted by its share), so $50,000 is about 21% of revenue.
+- **If asked:** "The $50,000 is our budget decision. It pays for the bar trial's free sample cans at cost, product photos at soona's published price, and the rest goes to the campaign and store promotions. It's about a fifth of Year 1 revenue."
 
 ### Bar trial samples: 900 cans (estimate)
 
@@ -374,7 +374,7 @@ Every number marked "our decision" or "our estimate" is listed here, with what i
 
 ## What our budget leaves out
 
-The $53,489 and the $1.01 cover only what's listed. They leave out costs a real drink company would pay. None of these are in the model, the page or the break-even; they're here so you can answer honestly if asked. Each extra $1,000 of fixed cost adds about 680 cans to break-even ($1,000 ÷ $1.47).
+The $51,261 and the $1.01 cover only what's listed. They leave out costs a real drink company would pay. None of these are in the model, the page or the break-even; they're here so you can answer honestly if asked. Each extra $1,000 of fixed cost adds about 680 cans to break-even ($1,000 ÷ $1.47).
 
 | Left out | Primary figure | For us | What it would change |
 |---|---|---|---|
@@ -432,9 +432,9 @@ The $53,489 and the $1.01 cover only what's listed. They leave out costs a real 
 
 ### Adding it up
 
-- **Small startup costs:** barcodes ($180), can design at the low end ($1,347), lab testing ($2,875) and the LLC ($250) come to about $4,650. Break-even rises to about 39,550 cans; Year 1 profit falls to about $53,900.
-- **Plus one full-time minimum-wage job:** about $37,930 more than the model. Break-even about 62,190 cans; profit about $20,600.
-- **Co-packing alone:** break-even about 56,690 cans; profit about $18,900. Co-packing, one full-time job and the small costs together would turn Year 1 into a loss of about $19,000, so present the $58,525 as a founders-unpaid, no-co-packer number.
+- **Small startup costs:** barcodes ($180), can design at the low end ($1,347), lab testing ($2,875) and the LLC ($250) come to about $4,650. Break-even rises to about 38,040 cans; Year 1 profit falls to about $56,100.
+- **Plus one full-time minimum-wage job:** about $37,930 more than the model. Break-even about 60,680 cans; profit about $22,800.
+- **Co-packing alone:** break-even about 54,390 cans; profit about $21,200. Co-packing, one full-time job and the small costs together would turn Year 1 into a loss of about $16,800, so present the $60,753 as a founders-unpaid, no-co-packer number.
 
 ## Likely questions, with honest answers
 
@@ -451,7 +451,7 @@ The $53,489 and the $1.01 cover only what's listed. They leave out costs a real 
 - Warp publishes $161.09 to deliver one 500 lb pallet from New Jersey to Manhattan. A 250 ml can of drink weighs about 250 g, so a 500 lb pallet holds about 907 cans: $161.09 ÷ 907 = 18¢.
 
 **"Do you make money in Year 1?"**
-- On our model, yes: $58,525 on the 76,200-can forecast, and break-even needs only 36,388 cans. That's with founders unpaid and no co-packer fee; with a co-packer's published 50¢ a can it's still about $18,900.
+- On our model, yes: $60,753 on the 76,200-can forecast, and break-even needs only 34,872 cans. That's with founders unpaid and no co-packer fee; with a co-packer's published 50¢ a can it's still about $21,200.
 
 **"Why is online so low?"**
 - Shipping. The 12-pack box is just over 1 cubic foot, so USPS charges it as 14 lb: $18.18, or $1.52 a can. A smaller box would cost less to ship, but we'd need its price and size first.
@@ -463,7 +463,7 @@ The $53,489 and the $1.01 cover only what's listed. They leave out costs a real 
 - It's ambitious. Our whole strategy leads with bartenders, and the 90-day bar trial will tell us.
 
 **"Does your budget include salaries?"**
-- No. One full-time job at New York's $16.00 minimum wage is $33,280 a year. With it, Year 1 profit falls to about $25,200.
+- No. One full-time job at New York's $16.00 minimum wage is $33,280 a year. With it, Year 1 profit falls to about $27,500.
 
 **"What about slotting fees?"**
 - They're not in the model; we found no primary figure we could confirm. They would come out of the launch promotion.

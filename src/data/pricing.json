@@ -118,20 +118,20 @@
   ],
   "projections": {
     "year1Cans": 76200,
-    "fixedCostsCents": 5348900,
-    "launchPromotionCents": 5222800,
+    "fixedCostsCents": 5126100,
+    "launchPromotionCents": 5000000,
     "fixedCostItems": [
       {
         "item": "Launch promotion",
-        "cents": 5222800,
+        "cents": 5000000,
         "source": null,
         "basis": "a-fixed",
         "parts": [
           {
             "item": "Ad campaign and store promotions",
-            "cents": 5000000,
+            "cents": 4777200,
             "source": null,
-            "label": "ad campaign and store promotions (our decision)"
+            "label": "ad campaign and store promotions (the rest of our $50,000 budget)"
           },
           {
             "item": "90-day bar trial samples (900 cans at our unit cost)",

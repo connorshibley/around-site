@@ -258,9 +258,9 @@ put(uc, r, ['Published supplier prices (can, lid, label, carrier)', None, '=C6+C
 put(uc, r, ['Calculated from published prices (ingredients, freight, warehouse)', None, '=C5+C10+C11', '', '', '']); uc.cell(row=r, column=3).number_format = USD; r += 1
 
 # Fixed costs
-fx = sheet('Fixed costs', 'Fixed costs, Year 1: $53,489', 'The launch promotion ($52,228) has three parts: the ad campaign and store promotions (our decision), bar trial samples and product photos. Every other line uses a published price.', CALC_COLS, CALC_W)
+fx = sheet('Fixed costs', 'Fixed costs, Year 1: $51,261', 'The $50,000 launch promotion has three parts: the ad campaign and store promotions (our decision), bar trial samples and product photos. Every other line uses a published price.', CALC_COLS, CALC_W)
 r = 5
-r = calc(fx, r, 'Launch promotion: ad campaign and store promotions', '=Launch_Promo', USD0, 'From Inputs', 'Ours (decision)', 'Also covers store promotions (trade spend)', link=True)
+r = calc(fx, r, 'Launch promotion: ad campaign and store promotions', '=Launch_Promo-Trial_Bars*Trial_Months*Sample_Cans*Unit_Cost-(Photos*Photo_Price+Studio_Fee)', USD0, '$50,000 launch promotion − samples − photos', 'Ours (decision)', 'Also covers store promotions (trade spend)', link=True)
 r = calc(fx, r, 'Launch promotion: 90-day bar trial samples', '=Trial_Bars*Trial_Months*Sample_Cans*Unit_Cost', USD0, '25 bars × 3 months × 12 cans = 900 cans × unit cost', 'Calculated')
 r = calc(fx, r, 'Launch promotion: product photos', '=Photos*Photo_Price+Studio_Fee', USD0, '30 photos × $39 + $149 studio fee', 'Sourced', 'S49')
 r = calc(fx, r, 'Online store (Shopify Basic)', '=Shopify_Monthly*12', USD0, '$29 a month × 12', 'Sourced', 'S9')
@@ -383,15 +383,15 @@ r = 5
 r = calc(be, r, 'Average contribution per can (exact)', '=SUMPRODUCT(Contribution!B{0}:D{0},Contribution!B{1}:D{1})'.format(S_, C_), '$0.0000', '47% × bars + 26.5% × online + 26.5% × grocery', name='Avg_Exact')
 r = calc(be, r, 'Average contribution per can (rounded)', '=ROUND(Avg_Exact,2)', USD, 'Rounded to the cent', name='Avg_Contrib', key=True)
 r = calc(be, r, 'Fixed costs', '=Fixed_Total', USD0, 'From the Fixed costs sheet', link=True)
-r = calc(be, r, 'Break-even point (cans)', '=ROUNDUP(Fixed_Total/Avg_Contrib,0)', NUM, '$53,489 ÷ $1.47 = 36,387.1, rounded up', name='BE_Cans', key=True)
-r = calc(be, r, 'Break-even point (cases of 12)', '=ROUNDUP(BE_Cans/Cans_Per_Case,0)', NUM, '36,388 ÷ 12, rounded up', name='BE_Cases')
+r = calc(be, r, 'Break-even point (cans)', '=ROUNDUP(Fixed_Total/Avg_Contrib,0)', NUM, '$51,261 ÷ $1.47 = 34,871.4, rounded up', name='BE_Cans', key=True)
+r = calc(be, r, 'Break-even point (cases of 12)', '=ROUNDUP(BE_Cans/Cans_Per_Case,0)', NUM, '34,872 ÷ 12, rounded up', name='BE_Cases')
 r = calc(be, r, 'Year 1 forecast (cans)', '=Year1_Cans', NUM, 'Jury of executive opinion', 'Ours (decision)', '', link=True)
-r = calc(be, r, 'Year 1 profit', '=Year1_Cans*Avg_Contrib-Fixed_Total', USD0, '76,200 × $1.47 − $53,489', name='Profit', key=True)
-r = calc(be, r, 'Margin of safety', '=(Year1_Cans-BE_Cans)/Year1_Cans', PCT, '(76,200 − 36,388) ÷ 76,200', name='Safety', key=True)
+r = calc(be, r, 'Year 1 profit', '=Year1_Cans*Avg_Contrib-Fixed_Total', USD0, '76,200 × $1.47 − $51,261', name='Profit', key=True)
+r = calc(be, r, 'Margin of safety', '=(Year1_Cans-BE_Cans)/Year1_Cans', PCT, '(76,200 − 34,872) ÷ 76,200', name='Safety', key=True)
 r = calc(be, r, 'Each can past break-even adds', '=Avg_Contrib', USD, 'Cost–volume–profit')
 r += 1
 r = section(be, r, 'Unrounded, for comparison')
-r = calc(be, r, 'Break-even with the exact average', '=ROUNDUP(Fixed_Total/Avg_Exact,0)', NUM, '$53,489 ÷ exact average')
+r = calc(be, r, 'Break-even with the exact average', '=ROUNDUP(Fixed_Total/Avg_Exact,0)', NUM, '$51,261 ÷ exact average')
 r = calc(be, r, 'Margin of safety with the exact average', f'=(Year1_Cans-B{r-1})/Year1_Cans', PCT, 'Sales can fall this far before a loss')
 r += 1
 r = section(be, r, 'Reality check: the forecast per week')
@@ -444,9 +444,9 @@ CHECKS = [
     ('Grocery: Ar0und paid per 4-pack', '=Groc_Paid_4pack', 9.93, USD, 2), ('Grocery: paid per can', '=Groc_Paid_Can', 2.48, USD, 2),
     ('Online channel costs per can', '=Online_Costs_Can', 1.94, USD, 2),
     ('Contribution, bars', '=Contrib_Bars', 1.90, USD, 2), ('Contribution, online', '=Contrib_Online', 0.77, USD, 2), ('Contribution, grocery', '=Contrib_Grocery', 1.40, USD, 2),
-    ('Average contribution', '=Avg_Contrib', 1.47, USD, 2), ('Fixed costs', '=Fixed_Total', 53489, USD0, 0),
-    ('Break-even (cans)', '=BE_Cans', 36388, NUM, 0), ('Break-even (cases)', '=BE_Cases', 3033, NUM, 0),
-    ('Year 1 profit', '=Profit', 58525, USD0, 0), ('Margin of safety', '=Safety', 0.52, PCT0, 2),
+    ('Average contribution', '=Avg_Contrib', 1.47, USD, 2), ('Fixed costs', '=Fixed_Total', 51261, USD0, 0),
+    ('Break-even (cans)', '=BE_Cans', 34872, NUM, 0), ('Break-even (cases)', '=BE_Cases', 2906, NUM, 0),
+    ('Year 1 profit', '=Profit', 60753, USD0, 0), ('Margin of safety', '=Safety', 0.54, PCT0, 2),
     ('Cans per bar per week', '=Wk_Bar', 28, NUM, 0), ('Online orders per week', '=Wk_Orders', 32, NUM, 0), ('Cans per store per week', '=Wk_Store', 26, NUM, 0),
     ('Ghia per can', '=Comp_Ghia_Can', 4.25, USD, 2), ('Mingle per can', '=Comp_Mingle_Can', 3.50, USD, 2),
     ('Ar0und per fl oz', '=Comp_Ours_Oz', 0.47, USD, 2), ("Lyre's per fl oz", '=Comp_Lyres_Oz', 0.48, USD, 2),
