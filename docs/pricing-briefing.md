@@ -456,6 +456,77 @@ Not an estimate. It's whatever is left of the $88,500 budget after the other lin
 
 *These what-if figures use the unrounded average contribution, so the base case is about 65,000 cans and $15,249 profit, slightly different from the page's 65,074 and $15,132.*
 
+## What our budget leaves out (added December 7, 2026)
+
+Every line in the $88,500 is a fair price for what it covers. But the budget is a lean launch: it leaves out costs a real drink company would pay. None of these are in the model, the page or the break-even. They're here so you can answer honestly if asked.
+
+Our cushion at the 76,200-can forecast is the **$15,132** profit. Each extra $1,000 of fixed cost adds about 735 cans to break-even ($1,000 ÷ $1.36).
+
+| Left out | Published figure | For us | Break-even cans it would add |
+|---|---|---|---|
+| Team pay | NY minimum wage $16.00 an hour (rest of state) | One full-time person: $33,280 | about 24,471 |
+| Grocery slotting fees | FTC average $69.20 per item per store; 2026 practitioner range $250–$1,000 | 3 items × 15 stores: $3,114 (FTC) to $11,250–$45,000 (2026 range) | about 2,290 (FTC) |
+| Can design | 99designs packaging contest $449–$1,699 | 3 cans: $1,347–$5,097 | about 990 (low end) |
+| Lab testing | Nutrition Facts Panel $150; a shelf-life study about $808 | 3 drinks: about $2,875 | about 2,114 |
+| Forming the company | NY LLC filing $200 plus $50 certificate of publication | $250 plus newspaper notices | about 184 |
+| Warehouse handling | Receiving about $10.50 a pallet; about $6 a pallet move | About 55 pallets: about $908 | about 667 |
+| Product recall insurance | No reliable published price found | Not priced | — |
+| Accountant and lawyer | Not priced | Not priced | — |
+
+### Team pay
+
+- **What's missing:** nobody on the team is paid in Year 1. The model assumes we work for free.
+- **Public benchmark:** the New York State Department of Labor lists the minimum wage at $16.00 an hour in the rest of the state and $17.00 in New York City, Long Island and Westchester. It says these rates stay the same on January 1, 2027.
+- **Our math:** one full-time person (40 hours × 52 weeks = 2,080 hours) at $16.00 is $33,280 a year, or $35,360 at $17.00. That's before payroll taxes.
+- **What it does:** that one wage alone is more than twice our $15,132 cushion. Year 1 would lose about $18,000.
+- **If asked:** "Yes, the budget assumes the founders aren't paid in Year 1. Even one full-time minimum-wage job in New York is about $33,000, which would put Year 1 at a loss. That's normal for a founder-run launch, and it's the first thing we'd add if we raised money."
+
+### Grocery slotting fees
+
+- **What they are:** a fee stores charge to put a new product on the shelf.
+- **Public benchmarks** (Eightx, "Slotting Fees: What They Cost and How to Model Them in 2026", June 9, 2026):
+  - The FTC's staff study found a combined average of $69.20 per item per store. Eightx calls it the most rigorous public data but says it's dated.
+  - Practitioner ranges for 2026 are $250 to $1,000 per item per store in conventional grocery, which Eightx credits to NielsenIQ (2022).
+- **Our math:** our 15 stores × 3 items (one 4-pack of each drink) is $3,114 at the FTC average, or $11,250 to $45,000 at the 2026 range. If the single cans need their own slots, double it.
+- **The catch:** our $50,000 launch promotion is also meant to pay for store promotions. Slotting would compete for that same money.
+- **If asked:** "Slotting isn't a separate line. At the FTC's average it's about $3,100 for our 15 stores. At today's practitioner rates it could be $11,000 or more, which would use up most of our cushion. It's one reason we lead with bars."
+
+### Can design
+
+- **Public benchmark:** 99designs lists packaging design contests at Bronze US$449, Silver US$749, Gold US$1,199 and Platinum US$1,699, with full copyright.
+- **Our math:** one contest per can is $1,347 to $5,097 for our 3 drinks.
+- **If asked:** "Our website line covers photos, not the can art. A design contest is about $450 to $1,700 a can."
+
+### Lab testing
+
+- **Nutrition Facts Panel:** the University of Tennessee's food science extension charges $150 per sample, built from the recipe and ingredients rather than a lab test. That's $450 for 3 drinks.
+- **Shelf life:** the University of Arizona's food testing lab gives a worked example for one sample, tested on days 0, 7 and 14. That's $435 for the tests plus $250 for analysis, $685, then an 18% university fee: about $808. Its example is a salsa, so a carbonated drink may need different tests.
+- **Our math:** $450 + 3 × $808 = about $2,875.
+- **Not counted:** test batches at the co-packer, which aren't published.
+
+### Forming the company
+
+- **Public benchmark:** the New York Department of State charges $200 to file Articles of Organization for an LLC. The law also requires publishing a notice in two newspapers within 120 days, then filing a Certificate of Publication for $50. If we don't, the LLC's authority to do business is suspended.
+- **Not counted:** the newspapers' charges. The state doesn't set them, so we don't have a published figure.
+
+### Warehouse handling
+
+- **Public benchmark:** the same Cart.com storage article (July 25, 2025) lists "hidden fees": about $10.50 a pallet for receiving and about $6 each time a pallet moves in or out.
+- **Our math:** 76,200 cans ÷ about 1,400 cans a pallet (from the freight section) is about 55 pallets. 55 × ($10.50 + $6) = about $908.
+- **Not counted:** pick-and-pack fees for each online order. That page doesn't publish one.
+
+### Product recall insurance
+
+- Our $563 insurance line is general liability, which pays for injuries, not for pulling product off shelves.
+- FLIP, an online food insurer, announced online recall coverage in September 2025, but its own pages disagree on the price. We found no reliable published premium, so we don't cite one.
+
+### Adding it up
+
+- **Without team pay,** at the low end: slotting at the FTC average ($3,114), design ($1,347), lab testing ($2,875), the LLC ($250) and handling ($908) come to about $8,500. Year 1 would still make about $6,600.
+- **But at 2026 slotting rates** ($11,250 low end instead of $3,114), the same list is about $16,600, and Year 1 loses about $1,500.
+- **With one full-time minimum-wage job,** the low-end total is about $41,800. Break-even would be about 95,800 cans, well above our 76,200 forecast, for a loss of about $26,600.
+- **The honest summary:** our break-even is a founders-unpaid, lean-launch number. It's realistic for what it includes, but it isn't a full company budget.
+
 ## Likely questions, with honest answers
 
 **"How did you pick $15.99?"**
@@ -476,6 +547,16 @@ Not an estimate. It's whatever is left of the $88,500 budget after the other lin
 **"Is 47% bars realistic?"**
 - It's ambitious. The Food Institute (January 26, 2024) says Athletic Brewing sells only about 10% on-premise, against a beer-category average of 41%.
 - Our whole strategy leads with bartenders, and the 90-day bar trial will tell us.
+
+**"Is $88,500 realistic?"**
+- For what it covers, yes: each line is a published price or checked against a benchmark.
+- But it's a lean launch with the founders unpaid. It leaves out pay, slotting fees, can design, lab testing and company setup. See "What our budget leaves out".
+
+**"Does your budget include salaries?"**
+- No. One full-time job at New York's $16.00 minimum wage is $33,280 a year, more than twice our $15,132 cushion. With it, Year 1 loses money.
+
+**"What about slotting fees?"**
+- They're not a separate line. The FTC's average, $69.20 per item per store, is about $3,100 for 3 items in our 15 stores. Today's practitioner range, $250–$1,000, would be $11,250 or more. Our $50,000 launch promotion would have to cover it.
 
 **"Why do bigger packs cost less per can?"**
 - It's a quantity discount: the 8-pack is about 3% off per can and the 12-pack about 4% off, so customers have a reason to buy more.
@@ -514,6 +595,7 @@ Not an estimate. It's whatever is left of the $88,500 budget after the other lin
 8. **Trade spend isn't modelled.** About 18% in the Eightx model. If it were subtracted on top, grocery would earn even less per can.
 9. **The forecast is our judgment.** 76,200 cans and the 47% bar share are projections, not data.
 10. **Our survey is a convenience sample** of 51, and the target group is 15 people.
+11. **The budget leaves out pay and other startup costs.** No salaries, slotting fees, can design, lab testing or company setup. One minimum-wage job alone would turn Year 1 into a loss. See "What our budget leaves out".
 
 ## Sources and when they were last checked
 
@@ -547,7 +629,7 @@ All rechecked on December 6, 2026 unless noted.
 | Nations Brewing, industry education | Shrink sleeve 2–2.5x printed cans; digital 3x+ | page |
 | Red Stag Fulfillment, freight delivery cost | LTL $0.20–$0.45 a pound; $120–$250 a pallet | July 22, 2026 |
 | 4OVER4, Roll Beverage Labels | 4 × 6 in. White BOPP: $4,212.19 for 25,000 after a $250 promotion ($4,462.19 without) | December 7, 2026 |
-| Cart.com, 3PL storage rates | About $22.50 a pallet a month (small account) | July 25, 2025 |
+| Cart.com, 3PL storage rates | About $22.50 a pallet a month (small account); about $10.50 a pallet receiving, about $6 a pallet move | July 25, 2025 |
 | WareMatch, Dayton NJ food-grade 3PL | From $22.00 a pallet a month | page |
 | USPTO, 2025 trademark fee changes | $350 per class; $100 and $200 surcharges | updated August 4, 2025 |
 | Shopify, Shopify themes | Paid themes $100–$500 | December 3, 2026 |
@@ -557,6 +639,12 @@ All rechecked on December 6, 2026 unless noted.
 | Entrepreneur, Athletic Brewing | 875 barrels in Year 1 | February 4, 2026 |
 | Ninth Planet Beverage Solutions, home page | Co-packer: Saratoga Springs, NY; 250 mL slim cans; small batches | December 7, 2026 |
 | Micropackers, home page | $0.50 a can plus $500 per flavor; standard-width cans only | December 7, 2026 |
+| NY State Department of Labor, minimum wage | $16.00 (rest of state), $17.00 (NYC, Long Island, Westchester); unchanged January 1, 2027 | page, December 7, 2026 |
+| Eightx, Slotting Fees: What They Cost and How to Model Them in 2026 | FTC $69.20 per item per store; $250–$1,000 (NielsenIQ 2022) | June 9, 2026 |
+| 99designs, product packaging design | Contests US$449–$1,699 | page, December 7, 2026 |
+| University of Tennessee, food science services | Nutrition Facts Panel $150 a sample | page, December 7, 2026 |
+| University of Arizona, shelf-life testing | Example: $685 plus an 18% fee for one sample | page, December 7, 2026 |
+| NY Department of State, forming an LLC; Certificate of Publication | $200 filing; $50 certificate; two newspapers within 120 days | page, December 7, 2026 |
 | BeverageDaily (NIQ) | $1 billion | April 17, 2026 |
 | Beverage Industry (Veylinx) | 71% at $20 | December 15, 2022 |
 | FoodNavigator (The New Consumer and Coefficient Capital) | 45% and 23% | August 17, 2023 |
