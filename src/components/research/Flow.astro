@@ -1,0 +1,31 @@
+---
+// A left-to-right flow of steps joined by arrows; a step with `branches`
+// fans out into side-by-side routes. Stacks top-to-bottom on a phone.
+// Step = { title, note?, tags?: string[], branches?: Step[] }
+const { caption, steps } = Astro.props;
+---
+<figure class="rs-flow">
+  {caption && <figcaption class="rs-chart__cap">{caption}</figcaption>}
+  <ol class="rs-flow__steps">
+    {steps.map((s) => (
+      <li class:list={['rs-flow__step', s.branches && 'rs-flow__step--fork']}>
+        <div class="rs-flow__box">
+          <p class="rs-flow__title">{s.title}</p>
+          {s.note && <p class="rs-flow__note">{s.note}</p>}
+          {s.tags && <p class="rs-flow__tags">{s.tags.map((t) => <span class="rs-chip">{t}</span>)}</p>}
+        </div>
+        {s.branches && (
+          <ul class="rs-flow__branches">
+            {s.branches.map((b) => (
+              <li class="rs-flow__box rs-flow__box--branch">
+                <p class="rs-flow__title">{b.title}</p>
+                {b.note && <p class="rs-flow__note">{b.note}</p>}
+                {b.tags && <p class="rs-flow__tags">{b.tags.map((t) => <span class="rs-chip">{t}</span>)}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ol>
+</figure>

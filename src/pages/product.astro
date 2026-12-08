@@ -3,6 +3,8 @@
 // (handoff of 6 Dec 2026); every claim links to the research page it comes from.
 import Base from '../layouts/Base.astro';
 import Pager from '../components/research/Pager.astro';
+import Cards from '../components/research/Cards.astro';
+import { brandingCards } from '../data/branding.js';
 import pricing from '../data/pricing.json';
 import { at } from '../lib/links.js';
 import '../styles/inner.css';
@@ -36,38 +38,60 @@ const barShare = pricing.channels.bars.sharePercent;
           <li><a href={`${base}/drinks/italy`}><strong>Italy: Italian Summer Spritz</strong></a> (Bright. Bubbly. Effortlessly Italian.)</li>
           <li><a href={`${base}/drinks/japan`}><strong>Japan: Japanese Yuzu Gin Fizz</strong></a> (Crisp. Citrusy. Wonderfully refined.)</li>
         </ul>
-        <p class="rs-p">Customer benefits: a real-cocktail experience without alcohol, authentic global flavors, no mixing required, and a story tied to the drink's country of origin. As our persona Carlos puts it, <a href={r('target-customers-and-personas')}>he doesn't want a mocktail; he wants an exciting drink that happens to be alcohol-free</a>.</p>
-        <p class="rs-p">Flavor profiles and origin stories are on each drink page.</p>
+        <details class="rs-fold rs-fold--why">
+          <summary>Why we decided this</summary>
+          <div class="rs-fold__body">
+            <p class="rs-p">Customer benefits: a real-cocktail experience without alcohol, authentic global flavors, no mixing required, and a story tied to the drink's country of origin. As our persona Carlos puts it, <a href={r('target-customers-and-personas')}>he doesn't want a mocktail; he wants an exciting drink that happens to be alcohol-free</a>.</p>
+            <p class="rs-p">Flavor profiles and origin stories are on each drink page.</p>
+          </div>
+        </details>
       </section>
 
       <section class="rs__section">
         <h2 class="rs-h2">Product name, logo, packaging and brand identity</h2>
-        <p class="rs-p">The brand name is Ar0und (a zero for the O). Tagline: "Sip the World." Hashtag: <a href={r('social-media-strategy')}>#SipTheWorld</a>.</p>
-        <p class="rs-p">The logo is "AR", a dot-matrix globe standing in for the O, then "UND". The same globe appears in the home-page 3D experience.</p>
-        <p class="rs-p">Packaging: each can carries the country name in bold, a dotted map of the country, a tile band and a landmark skyline, taken from the group's <a href={`${base}/research`}>can mock-ups</a>. Mexico is white with black art, Italy is cream with brick-red art, and Japan is brick-red with white art; <a href={r('social-media-strategy')}>the Japan poster</a> shows Mount Fuji and a torii gate.</p>
+        <p class="rs-p">Seven branding techniques, each chosen for a reason from our own research.</p>
+        <Cards label="Ar0und's branding techniques" items={brandingCards} />
         <figure class="rs-fig">
           <img src={`${base}/research/product-cans.jpg`} alt="Three Ar0und cans: Mexico (white with black art), Italy (cream with brick-red art) and Japan (brick red with white art), each with a dotted country map, tile band and skyline." width="1057" height="430" loading="lazy" decoding="async" />
           <figcaption class="rs-p">Mexico, Italy, Japan: Ar0und's three launch cans.</figcaption>
         </figure>
-        <p class="rs-p"><a class="text-link" href={`${base}/brand`}>Brand mark reference →</a></p>
+        <details class="rs-fold rs-fold--why">
+          <summary>Why we decided this</summary>
+          <div class="rs-fold__body">
+            <p class="rs-p">The brand name is Ar0und (a zero for the O). Tagline: "Sip the World." Hashtag: <a href={r('social-media-strategy')}>#SipTheWorld</a>.</p>
+            <p class="rs-p">The logo is "AR", a dot-matrix globe standing in for the O, then "UND". The same globe appears in the home-page 3D experience.</p>
+            <p class="rs-p">Packaging: each can carries the country name in bold, a dotted map of the country, a tile band and a landmark skyline, taken from the group's <a href={`${base}/research`}>can mock-ups</a>. Mexico is white with black art, Italy is cream with brick-red art, and Japan is brick-red with white art; <a href={r('social-media-strategy')}>the Japan poster</a> shows Mount Fuji and a torii gate.</p>
+            <p class="rs-p"><a class="text-link" href={`${base}/brand`}>Brand mark reference →</a></p>
+          </div>
+        </details>
       </section>
 
       <section class="rs__section">
         <h2 class="rs-h2">Differentiation and competitive positioning</h2>
-        <p class="rs-p">From Unit 1 <a href={r('competitive-strategy')}>competitive strategy</a> and <a href={r('our-brand')}>our brand</a>:</p>
-        <ul class="rs-list">
-          <li>Lyre's and Ritual are known for non-alcoholic spirits. Their few canned cocktails (Lyre's Amalfi Spritz; <a href="https://bevinfogroup.com/2026/05/19/ritual-zero-proof-rtd-canned-cocktails">Ritual's Margarita, G&amp;T and Spritz, launched in May 2026</a>) are Western classics; Ar0und is a full line built on drinks from Mexico, Italy and Japan.</li>
-          <li>Seedlip is a botanical spirit that still requires mixing; Ar0und needs no preparation.</li>
-          <li>BERO is non-alcoholic beer; Ar0und is classic cocktails from different cultures.</li>
-          <li>Core differentiator: strictly 0.0% ABV (<a href="https://lyres.com/help-center/our-products/">Lyre's is under 0.5%</a>, the federal line for "non-alcoholic", not 0.0%) plus recipes developed with bartenders from each drink's country of origin.</li>
-        </ul>
         <p class="rs-p">Positioning for the <a href={r('target-market-decision')}>Moderating Explorer</a> (21–34, drinks once a week or less, still goes out): authentic global canned cocktails that deliver a proper drink experience without alcohol.</p>
+        <details class="rs-fold rs-fold--why">
+          <summary>Why we decided this</summary>
+          <div class="rs-fold__body">
+            <p class="rs-p">From Unit 1 <a href={r('competitive-strategy')}>competitive strategy</a> and <a href={r('our-brand')}>our brand</a>:</p>
+            <ul class="rs-list">
+              <li>Lyre's and Ritual are known for non-alcoholic spirits. Their few canned cocktails (Lyre's Amalfi Spritz; <a href="https://bevinfogroup.com/2026/05/19/ritual-zero-proof-rtd-canned-cocktails">Ritual's Margarita, G&amp;T and Spritz, launched in May 2026</a>) are Western classics; Ar0und is a full line built on drinks from Mexico, Italy and Japan.</li>
+              <li>Seedlip is a botanical spirit that still requires mixing; Ar0und needs no preparation.</li>
+              <li>BERO is non-alcoholic beer; Ar0und is classic cocktails from different cultures.</li>
+              <li>Core differentiator: strictly 0.0% ABV (<a href="https://lyres.com/help-center/our-products/">Lyre's is under 0.5%</a>, the federal line for "non-alcoholic", not 0.0%) plus recipes developed with bartenders from each drink's country of origin.</li>
+            </ul>
+          </div>
+        </details>
       </section>
 
       <section class="rs__section">
         <h2 class="rs-h2">Product development and product life cycle</h2>
-        <p class="rs-p">Development approach: one-on-one collaboration with bartenders from the drink's home country. Partners are paid for the recipe, credited on the can, and receive a <a href={at(`${base}/bars`, `${pricing.bartenderRoyaltyPercent}% commission on every can`)}>{pricing.bartenderRoyaltyPercent}% commission</a> on every can sold in bars. This supports cultural responsibility (<a href={r('ethics-and-social-responsibility')}>Unit 1 Ethics page</a>) and cannot be easily copied.</p>
         <p class="rs-p">Life-cycle stage: introduction. Year 1 focus is building trial in bars and restaurants (<a href={`${r('pricing-strategy')}#a-projections`}>expected {barShare}% of cans</a>) while the online store supports repeat purchase. Future extensions (new countries, seasonal drops) remain open but are not claimed as current products.</p>
+        <details class="rs-fold rs-fold--why">
+          <summary>Why we decided this</summary>
+          <div class="rs-fold__body">
+            <p class="rs-p">Development approach: one-on-one collaboration with bartenders from the drink's home country. Partners are paid for the recipe, credited on the can, and receive a <a href={at(`${base}/bars`, `${pricing.bartenderRoyaltyPercent}% commission on every can`)}>{pricing.bartenderRoyaltyPercent}% commission</a> on every can sold in bars. This supports cultural responsibility (<a href={r('ethics-and-social-responsibility')}>Unit 1 Ethics page</a>) and cannot be easily copied.</p>
+          </div>
+        </details>
       </section>
 
       <section class="rs__section">

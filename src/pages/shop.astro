@@ -2,10 +2,20 @@
 import Base from '../layouts/Base.astro';
 import PackPicker from '../components/PackPicker.astro';
 import { drinks, starter, freeShippingFrom } from '../data/drinks.js';
+import BarChart from '../components/research/BarChart.astro';
+import pricing from '../data/pricing.json';
+import { onlineOrderBreakdown } from '../lib/pricing.js';
 import '../styles/inner.css';
+import '../styles/research.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const money = (cents) => '$' + (cents / 100).toFixed(2);
+const order = onlineOrderBreakdown(pricing);
+const orderRows = order.parts.map((p) => ({
+  label: p.label,
+  valueText: money(p.cents),
+  segments: [{ value: p.cents, tone: p.key === 'keeps' ? 'accent' : 'gray', title: `${p.label}: ${money(p.cents)}` }],
+}));
 // Each answer points at one drink. The words come from the three posters.
 const questions = [
   {
@@ -55,6 +65,12 @@ const questions = [
         <p class="badge badge--lg">One per customer · Ships free</p>
         <button type="button" class="cta" data-add={starter.sku}>Add to cart</button>
       </div>
+    </section>
+
+    <section class="sc-wrap sc-stack rs" id="where-it-goes" aria-labelledby="where-it-goes-title">
+      <h2 class="sc-display sc-display--lg" id="where-it-goes-title">Where your {money(order.totalCents)} goes</h2>
+      <BarChart caption="A 12-pack at our standard price, shipped free." rows={orderRows} max={order.totalCents} />
+      <p class="rs-p">What Ar0und keeps pays toward marketing, the warehouse, insurance and the online store, before any profit. The co-packer's filling fee isn't counted, because it isn't published. <a href={`${base}/research/pricing-strategy#a-online`}>Where these numbers come from</a>.</p>
     </section>
 
     <section class="sc-wrap quiz" aria-labelledby="quiz-title">

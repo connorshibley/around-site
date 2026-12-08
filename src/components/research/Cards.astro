@@ -1,0 +1,16 @@
+---
+// A grid of cards: a small term label, a heading, an optional "Why:" line
+// linked to where the reason comes from, and an optional chip.
+// Card = { term, what, why?, href?, tag? }
+const { items, label, min = '15rem' } = Astro.props;
+---
+<ul class="rs-cards" aria-label={label} style={`--card-min:${min}`}>
+  {items.map((c) => (
+    <li class="rs-card">
+      <p class="rs-card__term">{c.term}</p>
+      <p class="rs-card__what">{c.what}</p>
+      {c.why && <p class="rs-card__why"><span>Why:</span> {c.why}{c.href && <> <a href={c.href}>Source</a></>}</p>}
+      {c.tag && <p class="rs-flow__tags">{[].concat(c.tag).map((t) => <span class="rs-chip">{t}</span>)}</p>}
+    </li>
+  ))}
+</ul>

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import pricing from '../src/data/pricing.json';
-import { money, priceCents, withOverrides, parseOverrides, ladderRows, fill, ruleRows, weeklyForecast } from '../src/lib/pricing.js';
+import { money, priceCents, withOverrides, parseOverrides, ladderRows, fill, ruleRows, weeklyForecast, channelRows, onlineOrderBreakdown } from '../src/lib/pricing.js';
 
 describe('money', () => {
   it('shows cents as dollars', () => {
@@ -160,5 +160,23 @@ describe('breakEvenLines', () => {
   });
   it("earns each channel's paid-per-can, weighted by share (about $3.08)", () => {
     expect(Math.round(l.revenuePerCanCents)).toBe(308);
+  });
+});
+
+describe('onlineOrderBreakdown', () => {
+  const b = onlineOrderBreakdown(pricing);
+  it('splits the $45.99 12-pack exactly', () => {
+    expect(b.totalCents).toBe(4599);
+    expect(b.parts.map((p) => p.key)).toEqual(['shipping', 'box', 'cardFee', 'rewards', 'making', 'keeps']);
+    expect(b.parts.map((p) => p.cents)).toEqual([1818, 116, 163, 230, 1128, 1144]);
+    expect(b.parts.reduce((s, p) => s + p.cents, 0)).toBe(4599);
+  });
+  it('names what the unit cost covers, since it leaves out the filling fee', () => {
+    expect(b.parts.find((p) => p.key === 'making').label).toBe('Ingredients, cans and freight');
+  });
+  it('Ar0und keeps 12 × the online contribution, within a cent', () => {
+    const online = channelRows(pricing).find((c) => c.key === 'online');
+    const keeps = b.parts.find((p) => p.key === 'keeps').cents;
+    expect(Math.abs(keeps - 12 * online.contributionCents)).toBeLessThanOrEqual(1);
   });
 });

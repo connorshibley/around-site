@@ -136,6 +136,23 @@ export function channelRows(pricing, skus = pricing.skus) {
   });
 }
 
+// Where a shopper's online order goes, in whole cents; "Ar0und keeps" takes the rounding remainder.
+export function onlineOrderBreakdown(pricing, skus = pricing.skus) {
+  const c = pricing.channels.online;
+  const sku = skus[c.sku];
+  const total = sku.cents;
+  const rewardsBack = pricing.rewards.rewardCents / pricing.rewards.rewardPoints / (100 / pricing.rewards.pointsPerDollar);
+  const parts = [
+    { key: 'shipping', label: 'Shipping', cents: c.shippingCents },
+    { key: 'box', label: 'The box', cents: c.boxCents },
+    { key: 'cardFee', label: 'Card fee', cents: Math.round((total * c.cardPercent) / 100 + c.cardFixedCents) },
+    { key: 'rewards', label: 'Your rewards', cents: Math.round(total * rewardsBack) },
+    { key: 'making', label: 'Ingredients, cans and freight', cents: pricing.unitCostCents * sku.cans },
+  ];
+  parts.push({ key: 'keeps', label: 'Ar0und keeps', cents: total - parts.reduce((s, x) => s + x.cents, 0) });
+  return { totalCents: total, parts };
+}
+
 // Break-even (Ch. 13): fixed costs divided by the average contribution per can,
 // weighted by each channel's share of Year 1 cans.
 export function breakEven(pricing, skus = pricing.skus) {

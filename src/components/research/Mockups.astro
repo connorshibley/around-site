@@ -1,0 +1,62 @@
+---
+// Concept mockups of the promotional tactics. Built in HTML from real assets;
+// no invented counts, quotes or prices (prices come from pricing.json).
+import { drinks } from '../../data/drinks.js';
+import pricing from '../../data/pricing.json';
+import { fill } from '../../lib/pricing.js';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const f = (t) => fill(t, pricing);
+const [mx, it, jp] = drinks;
+---
+<ul class="rs-mocks" aria-label="Concept examples of our promotional tactics">
+  <li class="rs-mock">
+    <div class="rs-mock__phone">
+      <p class="rs-mock__bar"><strong>@ar0und_na</strong> <span>Sponsored</span></p>
+      <img src={`${base}/posters/${it.key}.jpg`} alt={`Paid ad: the Taste ${it.country} poster`} width="1206" height="1480" loading="lazy" decoding="async" />
+      <p class="rs-mock__cta">Ask your bartender for the {it.short}</p>
+    </div>
+    <p class="rs-mock__badge">Concept example</p>
+    <p class="rs-mock__cap"><strong>Paid Instagram ad</strong> (advertising, paid). Job: Attention.</p>
+  </li>
+  <li class="rs-mock">
+    <div class="rs-mock__phone rs-mock__phone--video">
+      <img class="rs-mock__can" src={`${base}/cans/${jp.key}.png`} alt={`The ${jp.country} can`} width="720" height="1130" loading="lazy" decoding="async" />
+      <p class="rs-mock__overlay">Our bartender pours the {jp.short} and tells where it's from. <strong>#SipTheWorld</strong></p>
+    </div>
+    <p class="rs-mock__badge">Concept example</p>
+    <p class="rs-mock__cap"><strong>Organic TikTok pour story</strong> (advertising, organic). Job: Interest.</p>
+  </li>
+  <li class="rs-mock">
+    <div class="rs-mock__card rs-mock__card--tent">
+      <p class="rs-mock__eyebrow">On the table</p>
+      <p class="rs-mock__head">A real cocktail from a real place. Zero proof.</p>
+      <p>Ask your bartender for an Ar0und.</p>
+      <p class="rs-mock__qr" aria-label="QR code placeholder">QR: serving tips (planned)</p>
+    </div>
+    <p class="rs-mock__badge">Concept example</p>
+    <p class="rs-mock__cap"><strong>In-bar table tent</strong> (personal selling support). Job: Desire to Action.</p>
+  </li>
+  <li class="rs-mock">
+    <div class="rs-mock__card">
+      <p class="rs-mock__eyebrow">For partner bars</p>
+      <p class="rs-mock__head">Try Ar0und for 90 days.</p>
+      <ul>
+        <li>Cases of {pricing.skus.barCase.cans} at {f('{{barCase}}')}</li>
+        <li>{f('{{barDiscountPercent}}')} off orders of {f('{{barDiscountMinCases}}')} or more cases</li>
+        <li>The bartender who created each drink earns {f('{{royalty}}')} on every can of it sold in bars</li>
+      </ul>
+    </div>
+    <p class="rs-mock__badge">Concept example</p>
+    <p class="rs-mock__cap"><strong>Partner-bar trial offer</strong> (sales promotion, trade). Job: Action for the bar.</p>
+  </li>
+  <li class="rs-mock">
+    <div class="rs-mock__card rs-mock__card--mail">
+      <p class="rs-mock__eyebrow">Subject: Three countries, one box</p>
+      <p class="rs-mock__head">Tried one at the bar? Try all three.</p>
+      <p>The World Tour starter pack: two of each drink for {f('{{starter}}')}. Ships free. One per customer.</p>
+      <p class="rs-mock__btn">Start the tour</p>
+    </div>
+    <p class="rs-mock__badge">Concept example</p>
+    <p class="rs-mock__cap"><strong>Starter-pack email</strong> (direct marketing + sales promotion). Job: Action.</p>
+  </li>
+</ul>

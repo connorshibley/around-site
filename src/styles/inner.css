@@ -169,6 +169,8 @@
 .starter__art img:nth-child(2) { translate: 0 -6%; z-index: 1; }
 .starter__price { font-size: var(--sc-t-xl); font-family: var(--sc-font-display); margin: var(--sc-4) 0; font-variant-numeric: tabular-nums; }
 
+#where-it-goes { margin-top: var(--sc-9); }
+#where-it-goes > .rs-chart { margin-top: var(--sc-5); }
 .quiz { margin-top: var(--sc-9); display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: var(--sc-8); align-items: start; }
 .quiz__form { display: grid; gap: var(--sc-6); }
 .quiz fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }

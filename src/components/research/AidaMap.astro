@@ -1,0 +1,29 @@
+---
+// Tactics × AIDA stages as a real table: ● main role, ○ supporting role.
+import { stages, tactics } from '../../data/campaign.js';
+const mark = { main: ['●', 'Main role'], support: ['○', 'Supporting role'] };
+---
+<div class="rs-aida">
+  <table class="rs-table rs-aida__table">
+    <caption class="visually-hidden">Which tactic does which job, by AIDA stage</caption>
+    <thead>
+      <tr><th scope="col">Tactic</th>{stages.map((s) => <th scope="col"><span class="rs-aida__full">{s}</span><span class="rs-aida__short" aria-hidden="true">{s[0]}</span></th>)}</tr>
+    </thead>
+    <tbody>
+      {tactics.map((t) => (
+        <tr>
+          <th scope="row">
+            <span class="rs-aida__name">{t.name}</span>
+            <span class="rs-flow__tags"><span class="rs-chip">{t.mix}</span><span class:list={['rs-chip', t.media === 'Paid' && 'rs-chip--paid']}>{t.media}</span></span>
+          </th>
+          {stages.map((s) => (
+            <td class="rs-aida__cell" data-label={s}>
+              {t.marks[s] ? <><span aria-hidden="true">{mark[t.marks[s]][0]}</span><span class="visually-hidden">{mark[t.marks[s]][1]}</span></> : <span class="visually-hidden">No role</span>}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="rs-p rs-aida__legend"><span aria-hidden="true">●</span> main role · <span aria-hidden="true">○</span> supporting role. <strong>Paid vs organic:</strong> paid ads buy reach, so their job is Attention; organic posts on our own accounts are free, so they build trust and Interest. Press and shared partner stories are earned media.</p>
+</div>

@@ -140,6 +140,7 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
           <li><strong>Promotional pricing:</strong> <a href={at(shop, `Free shipping on orders of ${money(pricing.freeShippingFromCents, { whole: true })} or more`)}>free shipping from {money(pricing.freeShippingFromCents, { whole: true })}</a> to grow order size, and the <a href={ours.starter}>World Tour trial pack at {money(skus.starter.cents)}</a>, one per customer.</li>
           <li><strong>Quantity discount:</strong> <a href={ours.barDiscount}>{pricing.barVolumeDiscount.percentOff}% off {pricing.barVolumeDiscount.minCases}+ bar cases</a>, offered to every bar alike so it is not price discrimination under the Robinson–Patman Act.</li>
           <li><strong>Loyalty:</strong> <a href={at(`${base}/rewards`, `${pricing.rewards.rewardPoints} points takes ${money(pricing.rewards.rewardCents)} off`)}>{pricing.rewards.rewardPoints} points take {money(pricing.rewards.rewardCents, { whole: true })} off</a>, about 5% back.</li>
+          <li><strong>Transparent pricing:</strong> shoppers can see <a href={`${base}/shop#where-it-goes`}>where their {money(skus['12pack'].cents)} 12-pack goes</a>.</li>
         </ul>
       </section>
 
