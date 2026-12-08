@@ -28,5 +28,5 @@ export const tactics = [
   row('World Tour starter pack + free shipping', 'Sales promotion', 'Owned', { Action: ['main', 'page'] }),
   row('Email + rewards club', 'Direct marketing', 'Owned', { Interest: ['support', 'reading'], Action: ['main', 'page'] }),
   row('Partnership stories', 'Public relations', 'Earned', { Attention: ['support', 'reading'], Interest: ['main', 'reading'] }),
-  row('The website', 'Owned media', 'Owned', { Attention: ['support', 'page'], Interest: ['main', 'page'], Action: ['support', 'page'] }),
+  row('The website', 'Direct marketing', 'Owned', { Attention: ['support', 'page'], Interest: ['main', 'page'], Action: ['support', 'page'] }),
 ];

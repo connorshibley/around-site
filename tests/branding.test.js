@@ -19,3 +19,12 @@ describe('planned features', () => {
     expect(brandingCards.find((c) => c.term === 'Packaging').why).toMatch(/planned/i);
   });
 });
+
+describe('brand mark and spelling', () => {
+  it('the brand mark reason comes from Our Brand', () => {
+    expect(brandingCards.find((c) => c.term === 'Brand mark').href).toMatch(/our-brand$/);
+  });
+  it('uses US spelling', () => {
+    for (const c of brandingCards) expect(c.term + c.what + c.why).not.toMatch(/colour/i);
+  });
+});

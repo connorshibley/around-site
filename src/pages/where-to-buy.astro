@@ -20,11 +20,11 @@ const g4 = pricing.skus.grocery4pack;
 const ps = r('pricing-strategy');
 const share = (k) => `${pricing.channels[k].sharePercent}% of Year 1 cans`;
 const channelSteps = [
-  { title: 'Co-packer', note: 'Ninth Planet, Saratoga Springs, NY' },
-  { title: '3PL warehouse', note: 'Stores the cans and ships them', branches: [
-    { title: 'Bars and restaurants', tags: ['Direct channel', 'Personal selling (push)', share('bars')] },
-    { title: 'Distributor → grocery stores', tags: ['Indirect channel', 'Marketing intermediary', share('grocery')] },
-    { title: 'Online store → you', tags: ['Direct to consumer', share('online')] },
+  { title: 'Co-packer', icon: 'factory', note: 'Ninth Planet, Saratoga Springs, NY' },
+  { title: '3PL warehouse', icon: 'boxes', note: 'Stores the cans and ships them', branches: [
+    { title: 'Bars and restaurants', icon: 'glass', tags: ['Direct channel', 'Personal selling (push)', share('bars')] },
+    { title: 'Distributor → grocery stores', icon: 'store', tags: ['Indirect channel', 'Marketing intermediary', share('grocery')] },
+    { title: 'Online store → you', icon: 'parcel', tags: ['Direct to consumer', share('online')] },
   ] },
 ];
 const rolloutSteps = [
@@ -52,7 +52,7 @@ const rolloutSteps = [
       <section class="rs__section">
         <h2 class="rs-h2">Distribution channels and marketing intermediaries</h2>
         <Flow caption="How a can reaches each buyer" steps={channelSteps} />
-        <details class="rs-fold rs-fold--why"><summary>Why we decided this</summary><div class="rs-fold__body">
+        <details class="rs-fold rs-fold--why"><summary>Why bars first, and our intermediaries</summary><div class="rs-fold__body">
         <p class="rs-p">Primary launch channel: on-premise (bars and restaurants). The <a href={r('consumer-decision-process')}>Unit 2 journey map</a> identified the pour itself as the highest-influence moment; <a href={at(md, 'Bartender Lift of +0.80')}>Unit 3 survey results showed a Bartender Lift of +0.80</a> in the target group.</p>
         <p class="rs-p">Secondary channels for repeat purchase: grocery (at suggested shelf prices) and the brand's own online store. <a href={at(md, '27% of our target go out less than once a month')}>27% of the target go out less than once a month</a>, so off-premise access remains necessary.</p>
         <p class="rs-p">Intermediaries: partner bars buy from us directly, starting with independent restaurants in the 90-day trial program. At 0.0% ABV, and where state rules allow, Ar0und can <a href={at(`${base}/map`, 'sell direct to bars without a distributor')}>sell direct to bars without a distributor</a>. Stores are supplied through a distributor, which keeps about <a href={`${ps}#grocery-waterfall`}>{pricing.channels.grocery.distributorMarginPercent}% of what the store pays</a>. No exclusive national distributor is assumed at launch.</p>
@@ -61,8 +61,14 @@ const rolloutSteps = [
 
       <section class="rs__section">
         <h2 class="rs-h2">Retail strategy and potential retail partners</h2>
-        <p class="rs-p">Coverage: selective at first, to protect the premium price, then intensive as the brand grows toward national and global reach. No retail partners are signed yet; these are the tiers we would approach.</p>
-        <details class="rs-fold rs-fold--why"><summary>Why we decided this</summary><div class="rs-fold__body">
+        <div class="rs-media">
+          <p class="rs-p">Coverage: selective at first, to protect the premium price, then intensive as the brand grows toward national and global reach. No retail partners are signed yet; these are the tiers we would approach.</p>
+          <figure class="rs-photo rs-photo--blur">
+            <img src={`${base}/photos/drinks-cooler.jpg`} alt="A store drinks cooler with glass doors, shelves of cans and bottles (brands blurred)." width="1200" height="800" loading="lazy" />
+            <figcaption>A store cooler like the ones Ar0und would share with other drinks. Stock photo: <a href="https://www.pexels.com/photo/colorful-beverage-display-in-refrigerated-shelves-29409114/">Pham Huynh Tuan Vy / Pexels</a>.</figcaption>
+          </figure>
+        </div>
+        <details class="rs-fold rs-fold--why"><summary>Potential retail partners and shelf placement</summary><div class="rs-fold__body">
         <ul class="rs-list">
           <li><strong>Launch:</strong> independent bottle shops, zero-proof shops and specialty grocers in New York, local and regional stores that already carry non-alcoholic drinks.</li>
           <li><strong>Growth:</strong> Whole Foods, and the non-alcoholic sections of liquor stores in larger chains where state rules allow (in New York, <a href={at(r('marketing-research-challenge'), 'bill S3836')}>bill S3836</a> would let licensed liquor stores sell them).</li>
@@ -75,8 +81,14 @@ const rolloutSteps = [
 
       <section class="rs__section">
         <h2 class="rs-h2">Direct-to-consumer opportunities</h2>
-        <p class="rs-p">Brand website store: the repeat-purchase and trial channel, not the primary launch channel. Packs of 4, 8 and 12 plus the limited World Tour starter pack are available. <a href={at(`${base}/shop`, f('Free shipping on orders of {{freeShipping}} or more'))}>Free shipping starts at {f('{{freeShipping}}')}</a>. The store also supports the <a href={`${base}/rewards`}>rewards program</a> (demo only).</p>
-        <details class="rs-fold rs-fold--why"><summary>Why we decided this</summary><div class="rs-fold__body">
+        <div class="rs-media">
+          <p class="rs-p">Brand website store: the repeat-purchase and trial channel, not the primary launch channel. Packs of 4, 8 and 12 plus the limited World Tour starter pack are available. <a href={at(`${base}/shop`, f('Free shipping on orders of {{freeShipping}} or more'))}>Free shipping starts at {f('{{freeShipping}}')}</a>. The store also supports the <a href={`${base}/rewards`}>rewards program</a> (demo only).</p>
+          <figure class="rs-photo">
+            <img src={`${base}/photos/parcel-doorstep.jpg`} alt="Cardboard parcels left on a front doorstep." width="1200" height="800" loading="lazy" />
+            <figcaption>How an online order arrives: shipped to the door. Stock photo: <a href="https://www.pexels.com/photo/packages-at-the-doorway-7363199/">RDNE Stock project / Pexels</a>.</figcaption>
+          </figure>
+        </div>
+        <details class="rs-fold rs-fold--why"><summary>Subscription and the online tradeoff</summary><div class="rs-fold__body">
         <p class="rs-p">Subscription: a repeat-delivery option once first-year reorders show how often customers rebuy. No subscription price is set yet.</p>
         <p class="rs-p">Tradeoff: after paying for <a href={`${ps}#a-online`}>shipping, the box, card fees and rewards</a>, online earns less per can than grocery: <a href={`${ps}#avg-contribution`}>{money(Math.round(ch.online.contributionCents))} against {money(Math.round(ch.grocery.contributionCents))}</a>. Shipping a 12-pack is the biggest cost, and the customer waits for delivery instead of picking it up at the shelf.</p>
         </div></details>
@@ -86,7 +98,17 @@ const rolloutSteps = [
       <section class="rs__section">
         <h2 class="rs-h2">Supply chain, inventory and fulfillment</h2>
         <p class="rs-p">Production: a contract canning facility (co-packer), so we don't have to invest in equipment.</p>
-        <details class="rs-fold rs-fold--why"><summary>Why we decided this</summary><div class="rs-fold__body">
+        <div class="rs-photos">
+          <figure class="rs-photo">
+            <img src={`${base}/photos/canning-line.jpg`} alt="Plain aluminum cans moving along a filling line in a factory." width="1200" height="800" loading="lazy" />
+            <figcaption>A canning line like our co-packer&#39;s. Stock photo: <a href="https://www.pexels.com/photo/aluminum-cans-in-the-production-line-5532671/">cottonbro studio / Pexels</a>.</figcaption>
+          </figure>
+          <figure class="rs-photo">
+            <img src={`${base}/photos/warehouse.jpg`} alt="A warehouse with cardboard boxes stacked on pallets." width="1200" height="800" loading="lazy" />
+            <figcaption>A third-party warehouse, where cans are stored and shipped. Stock photo: <a href="https://www.pexels.com/photo/industrial-warehouse-with-stacked-cardboard-boxes-34221998/">Freek Wolsink / Pexels</a>.</figcaption>
+          </figure>
+        </div>
+        <details class="rs-fold rs-fold--why"><summary>Co-packer, ingredients, warehouse and inventory</summary><div class="rs-fold__body">
         <p class="rs-p">Our pick is <a href="https://www.ninthplanetbev.com/">Ninth Planet Beverage Solutions</a> in Saratoga Springs, New York: it fills 250 mL slim cans, handles carbonated drinks, blends batches as small as a few cans and serves Northeastern distribution centers, so the cans start in the state we launch in. They publish no price, so our unit cost leaves their filling fee out. Unit cost is <a href={`${ps}#unit-cost`}>{money(pricing.unitCostCents)} a can</a> (ingredients, can and lid, label, carrier, freight).</p>
         <p class="rs-p">Ingredients: sources vary by drink; suppliers come from each flavor's home region. The <a href={r('ethics-and-social-responsibility')}>Ethics page</a> commits to direct trade relationships and recycled materials.</p>
         <p class="rs-p">Warehousing and fulfillment: a third-party logistics provider (3PL) stores the cans, ships online orders and ships to distributors; we budget <a href={`${ps}#a-fixed`}>$500 a month for the warehouse</a> as a fixed cost (our estimate). Partner bars get case delivery at <a href={at(`${base}/bars#case-pricing`, f('{{barCase}}'))}><span data-price="barCase">{f('{{barCase}}')}</span> for {pricing.skus.barCase.cans} cans, with {f('{{barDiscountPercent}}')} off orders of {f('{{barDiscountMinCases}}')} or more cases</a>.</p>

@@ -24,6 +24,7 @@ const be = breakEven(pricing);
 const cans = (n) => n.toLocaleString('en-US');
 const wk = weeklyForecast(pricing);
 const fc = pricing.projections.forecast;
+const posterH = { mexico: 1480, italy: 1468, japan: 1174 }; // real pixel heights; all are 1206 wide
 const share = (k) => `${pricing.channels[k].sharePercent}%`;
 const imcSteps = [
   { title: 'Paid ads + organic posts', note: 'Instagram and TikTok: the posters and the pour stories', tags: ['Engagement rate', 'Social clicks'] },
@@ -53,9 +54,9 @@ const check = at(r('pricing-strategy'), 'As a reality check');
       <section class="rs__section" id="aida">
         <h2 class="rs-h2">AIDA: from first look to first order</h2>
         <p class="rs-p">Every tactic below is chosen for a stage of AIDA, the path our target customer takes before ordering.</p>
-        <Cards label="The four AIDA stages" min="12rem" items={stages.map((s) => ({ term: s, what: aidaGoals[s], tag: tactics.filter((t) => t.marks[s] === 'main').map((t) => t.name) }))} />
+        <Cards label="The four AIDA stages" min="12rem" items={stages.map((s, i) => ({ term: `${i + 1}. ${s}`, what: aidaGoals[s], tag: tactics.filter((t) => t.marks[s] === 'main').map((t) => t.name) }))} />
         <details class="rs-fold rs-fold--why">
-          <summary>Why we decided this</summary>
+          <summary>The four stages in detail</summary>
           <div class="rs-fold__body">
             <p class="rs-p">Connected to the <a href={r('consumer-decision-process')}>Unit 2 consumer decision process and journey map</a> for Carlos and the Moderating Explorers:</p>
             <ul class="rs-list">
@@ -79,18 +80,35 @@ const check = at(r('pricing-strategy'), 'As a reality check');
         <Flow caption="Traffic, then trial, then conversion" steps={imcSteps} />
       </section>
 
+      <section class="rs__section">
+        <h2 class="rs-h2">Promotional objectives and central message</h2>
+        <div class="rs-media">
+          <p class="rs-p"><strong>Primary objective:</strong> drive trial of Ar0und through partner bartenders in bars and restaurants among <a href={r('target-market-decision')}>Moderating Explorers</a> (adults 21–34 who drink once a week or less and still go out).</p>
+          <figure class="rs-photo">
+            <img src={`${base}/research/social-media-strategy-1.webp`} alt="Four friends laughing together at a bar table." width="404" height="303" loading="lazy" />
+            <figcaption>The moment we aim for: friends out at a bar. Photo from our <a href={r('social-media-strategy')}>Unit 1 social media strategy</a>.</figcaption>
+          </figure>
+        </div>
+        <details class="rs-fold rs-fold--why">
+          <summary>Secondary objectives and central message</summary>
+          <div class="rs-fold__body">
+            <p class="rs-p"><strong>Secondary objectives:</strong> build brand awareness and #SipTheWorld content; generate repeat purchase through the online store and grocery; collect feedback for future flavors.</p>
+            <p class="rs-p"><strong>Central message:</strong> "A real cocktail from a real place. Zero proof." Supporting line: "Sip the World." The appeal is authenticity and taste first, alcohol-free second, matching the persona (<a href={r('target-customers-and-personas')}>"He doesn't want a mocktail. He wants an exciting drink that happens to be alcohol-free."</a>) and the <a href={md}>Unit 3 finding</a> that global recipes matter more than "not too sweet."</p>
+          </div>
+        </details>
+      </section>
+
       <section class="rs__section" id="assets">
         <h2 class="rs-h2">Promotional campaign assets</h2>
         <p class="rs-p">Five concept examples show the tactics the way a customer or a bar owner would meet them. Each is labeled with its tactic and its AIDA job.</p>
         <Mockups />
         <p class="rs-p">Two original assets share one brand identity, one message ("A real cocktail from a real place. Zero proof.") and one call to action: <strong>ask your bartender for an Ar0und</strong>, the on-premise trial that is our primary objective.</p>
-        
 
         <h3 class="rs-h3">Asset 1: "Taste" campaign posters (advertising)</h3>
         <div class="posters">
           {drinks.map((d) => (
             <figure class="poster">
-              <img src={`${base}/posters/${d.key}.jpg`} alt={`Campaign poster: Taste ${d.country}. The ${d.name} can beside the drink poured over ice.`} width="1206" height="1480" loading="lazy" decoding="async" />
+              <img src={`${base}/posters/${d.key}.jpg`} alt={`Campaign poster: Taste ${d.country}. The ${d.name} can beside the drink poured over ice.`} width="1206" height={posterH[d.key]} loading="lazy" decoding="async" />
               <a class="poster__cta" href={`${base}/drinks/${d.key}`}>Ask your bartender for the {d.short}</a>
             </figure>
           ))}
@@ -102,23 +120,12 @@ const check = at(r('pricing-strategy'), 'As a reality check');
         <p class="rs-p">Other assets already on the site (can renders, the home-page experience, the <a href={`${base}/brand`}>brand mark</a>) can be reused for consistency.</p>
       </section>
 
-      <section class="rs__section">
-        <h2 class="rs-h2">Promotional objectives and central message</h2>
-        <p class="rs-p"><strong>Primary objective:</strong> drive trial of Ar0und through partner bartenders in bars and restaurants among <a href={r('target-market-decision')}>Moderating Explorers</a> (adults 21–34 who drink once a week or less and still go out).</p>
-        <details class="rs-fold rs-fold--why">
-          <summary>Why we decided this</summary>
-          <div class="rs-fold__body">
-            <p class="rs-p"><strong>Secondary objectives:</strong> build brand awareness and #SipTheWorld content; generate repeat purchase through the online store and grocery; collect feedback for future flavors.</p>
-            <p class="rs-p"><strong>Central message:</strong> "A real cocktail from a real place. Zero proof." Supporting line: "Sip the World." The appeal is authenticity and taste first, alcohol-free second, matching the persona (<a href={r('target-customers-and-personas')}>"He doesn't want a mocktail. He wants an exciting drink that happens to be alcohol-free."</a>) and the <a href={md}>Unit 3 finding</a> that global recipes matter more than "not too sweet."</p>
-          </div>
-        </details>
-      </section>
 
       <section class="rs__section">
         <h2 class="rs-h2">The promotional mix</h2>
         <p class="rs-p">All five elements are covered. Personal selling (the bartender program) and sales promotion (trial incentives) lead, supported by advertising, direct marketing and public relations.</p>
         <details class="rs-fold rs-fold--why">
-          <summary>Why we decided this</summary>
+          <summary>All five elements in detail</summary>
           <div class="rs-fold__body">
             <ul class="rs-list">
               <li><strong>Advertising:</strong> targeted digital ads and creator content on <a href={r('social-media-strategy')}>Instagram (@ar0und_na) and TikTok</a> that show the pour and the country story. Not the lead channel; it amplifies bartender and customer content. Consistent visual identity (brick, cream, dark canvas, Fraunces and Montserrat type).</li>
@@ -148,7 +155,7 @@ const check = at(r('pricing-strategy'), 'As a reality check');
           </tbody>
         </table>
         <details class="rs-fold rs-fold--why">
-          <summary>Why we decided this</summary>
+          <summary>How we will evaluate it</summary>
           <div class="rs-fold__body">
             <p class="rs-p">Evaluation: compare actual trial and reorder numbers against the <a href={`${r('pricing-strategy')}#a-projections`}>Year 1 forecast ({cans(pricing.projections.year1Cans)} cans)</a> and the <a href={`${r('pricing-strategy')}#break-even-point`}>break-even point ({cans(be.units)} cans)</a>. A survey or simple in-bar feedback can track whether the authenticity message is landing.</p>
           </div>

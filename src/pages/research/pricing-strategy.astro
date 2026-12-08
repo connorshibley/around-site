@@ -106,7 +106,7 @@ const perCanRows = [...competitors].sort((a, b) => b.cents - a.cents).map((c) =>
           <tbody>
             {productRows.map((r) => (
               <tr>
-                <td data-label="Product">{r.name}</td>
+                <td data-label="Product">{r.name}<span class="rs-cansrow" aria-hidden="true">{Array.from({ length: r.cans }, () => <span class="rs-can"></span>)}</span></td>
                 <td data-label="Channel">{r.channel}</td>
                 <td data-label="Who pays it">{r.channel.startsWith('Grocery') ? 'A shopper, at the store (our suggested shelf price)' : r.channel.startsWith('Bar') ? 'The bar, direct to us' : 'A shopper, on our site'}</td>
                 <td data-label="Price"><a href={ours[r.key]}>{money(r.cents)}</a></td>

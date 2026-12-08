@@ -41,7 +41,7 @@ const [mx, it, jp] = drinks;
       <p class="rs-mock__eyebrow">For partner bars</p>
       <p class="rs-mock__head">Try Ar0und for 90 days.</p>
       <ul>
-        <li>Cases of {pricing.skus.barCase.cans} at {f('{{barCase}}')}</li>
+        <li>Cases of {pricing.skus.barCase.cans} at <span data-price="barCase">{f('{{barCase}}')}</span></li>
         <li>{f('{{barDiscountPercent}}')} off orders of {f('{{barDiscountMinCases}}')} or more cases</li>
         <li>The bartender who created each drink earns {f('{{royalty}}')} on every can of it sold in bars</li>
       </ul>
@@ -53,7 +53,7 @@ const [mx, it, jp] = drinks;
     <div class="rs-mock__card rs-mock__card--mail">
       <p class="rs-mock__eyebrow">Subject: Three countries, one box</p>
       <p class="rs-mock__head">Tried one at the bar? Try all three.</p>
-      <p>The World Tour starter pack: two of each drink for {f('{{starter}}')}. Ships free. One per customer.</p>
+      <p>The World Tour starter pack: two of each drink for <span data-price="starter">{f('{{starter}}')}</span>. Ships free. One per customer.</p>
       <p class="rs-mock__btn">Start the tour</p>
     </div>
     <p class="rs-mock__badge">Concept example</p>

@@ -148,7 +148,7 @@
 .rs-flow__steps { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--sc-5); align-items: stretch; }
 .rs-flow__step { position: relative; flex: 1 1 0; min-width: 0; display: grid; gap: var(--sc-3); align-content: start; }
 .rs-flow__step--fork { flex: 3 1 0; }
-.rs-flow__step + .rs-flow__step::before { content: "→"; position: absolute; left: calc(-1 * var(--sc-5)); width: var(--sc-5); top: 1.4rem; text-align: center; color: var(--sc-accent); font-weight: 700; }
+.rs-flow__step + .rs-flow__step::before { content: "→" / ""; position: absolute; left: calc(-1 * var(--sc-5)); width: var(--sc-5); top: 1.4rem; text-align: center; color: var(--sc-accent); font-weight: 700; }
 .rs-flow__box { background: var(--sc-surface); border-radius: var(--sc-r-md); box-shadow: var(--sc-e2), var(--sc-edge); padding: var(--sc-3) var(--sc-4); display: grid; gap: var(--sc-2); align-content: start; }
 .rs-flow__step:last-child > .rs-flow__box:only-child { border: 1px solid var(--sc-accent); }
 .rs-flow__branches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--sc-3); }
@@ -158,7 +158,7 @@
 .rs-flow__tags { margin: 0; display: flex; flex-wrap: wrap; gap: var(--sc-1); }
 @media (max-width: 760px) {
   .rs-flow__steps { flex-direction: column; gap: var(--sc-6); }
-  .rs-flow__step + .rs-flow__step::before { content: "↓"; left: 0; right: 0; width: auto; top: calc(-1 * var(--sc-6)); height: var(--sc-6); line-height: var(--sc-6); }
+  .rs-flow__step + .rs-flow__step::before { content: "↓" / ""; left: 0; right: 0; width: auto; top: calc(-1 * var(--sc-6)); height: var(--sc-6); line-height: var(--sc-6); }
 }
 .rs-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min, 15rem)), 1fr)); gap: var(--sc-4); }
 .rs-card { background: var(--sc-surface); border-radius: var(--sc-r-md); box-shadow: var(--sc-e2), var(--sc-edge); padding: var(--sc-4); display: grid; gap: var(--sc-2); align-content: start; }
@@ -206,3 +206,32 @@
 .rs-mock__cap { margin: 0; font-size: var(--sc-t-sm); line-height: 1.45; }
 .rs-card .rs-chip, .rs-flow__box .rs-chip { white-space: normal; }
 .rs-card { min-width: 0; }
+/* Card pictures: our own art, decorative (the card text says what it shows). */
+.rs-card__art { height: 7.5rem; border-radius: var(--sc-r-sm, 0.5rem); background: var(--sc-canvas); display: flex; justify-content: center; align-items: center; overflow: hidden; padding: var(--sc-2); }
+.rs-card__art img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+.rs-card__art--row img + img { margin-left: -0.6rem; }
+.rs-card__art .rs-card__img--top { width: 100%; max-width: none; object-fit: cover; object-position: top; }
+.rs-card__art:has(.rs-card__img--top) { padding: 0; }
+.rs-card__swatches { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sc-2); font-size: var(--sc-t-sm); }
+.rs-card__swatches li { display: flex; align-items: center; gap: var(--sc-2); }
+.rs-card__swatch { width: 1.6rem; height: 1.6rem; border-radius: 50%; box-shadow: 0 0 0 1px var(--sc-hairline-strong); flex: none; }
+.rs-card__swatches code { color: var(--sc-ink-soft); font-size: 0.9em; }
+/* A paragraph with a photo beside it (stacked on phones). */
+.rs-media { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--sc-5); align-items: start; max-width: 60rem; }
+.rs-photo { margin: 0; }
+.rs-photo img { display: block; width: 100%; height: auto; border-radius: var(--sc-r-md); }
+.rs-photo figcaption { margin-top: var(--sc-2); font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+@media (max-width: 640px) { .rs-media { grid-template-columns: 1fr; } }
+/* AIDA stages read left to right: 4 across, 2 × 2, then 1. */
+#aida .rs-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) { #aida .rs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { #aida .rs-cards { grid-template-columns: 1fr; } }
+/* Pack size at a glance: one small can shape per can in the pack. */
+.rs-cansrow { display: flex; flex-wrap: wrap; gap: 3px; margin-top: var(--sc-1); max-width: 4.2rem; }
+.rs-can { width: 7px; height: 14px; border-radius: 2px 2px 1px 1px; background: var(--sc-accent); opacity: 0.85; }
+.rs-flow__icon { width: 2rem; height: 2rem; fill: none; stroke: var(--sc-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: var(--sc-2); display: block; }
+.rs-table td[data-label="Price"] { white-space: nowrap; }
+.rs-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sc-4); max-width: 60rem; }
+@media (max-width: 640px) { .rs-photos { grid-template-columns: 1fr; } }
+/* Third-party brands in this stock photo are blurred so none can be read. */
+.rs-photo--blur img { filter: blur(4px); clip-path: inset(0 round var(--sc-r-md)); }

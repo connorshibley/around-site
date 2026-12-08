@@ -1,8 +1,16 @@
 ---
 // A left-to-right flow of steps joined by arrows; a step with `branches`
 // fans out into side-by-side routes. Stacks top-to-bottom on a phone.
-// Step = { title, note?, tags?: string[], branches?: Step[] }
+// Step = { title, note?, tags?: string[], icon?: keyof icons, branches?: Step[] }
+// Icons are decorative line drawings; the title says the same thing in words.
 const { caption, steps } = Astro.props;
+const icons = {
+  factory: 'M3 21V11l5 3v-3l5 3V5h3V3h3v18zM3 21h18M7 17h2M12 17h2M17 17h1',
+  boxes: 'M4 12h7v8H4zM13 12h7v8h-7zM8.5 4h7v8h-7zM7.5 12v3M16.5 12v3M12 4v3',
+  glass: 'M5 4h14l-7 8zM12 12v8M8 20h8M15 4l3-2',
+  store: 'M3 9l2-5h14l2 5zM3 9c0 1.7 2 2.5 3 1 1 1.5 3 1.5 4 0 1 1.5 3 1.5 4 0 1 1.5 3 1.5 4 0 1 1.5 3 .7 3-1M5 11v9h14v-9M10 20v-5h4v5',
+  parcel: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M7.5 5l9 4',
+};
 ---
 <figure class="rs-flow">
   {caption && <figcaption class="rs-chart__cap">{caption}</figcaption>}
@@ -10,6 +18,7 @@ const { caption, steps } = Astro.props;
     {steps.map((s) => (
       <li class:list={['rs-flow__step', s.branches && 'rs-flow__step--fork']}>
         <div class="rs-flow__box">
+          {s.icon && <svg class="rs-flow__icon" viewBox="0 0 24 24" aria-hidden="true"><path d={icons[s.icon]} /></svg>}
           <p class="rs-flow__title">{s.title}</p>
           {s.note && <p class="rs-flow__note">{s.note}</p>}
           {s.tags && <p class="rs-flow__tags">{s.tags.map((t) => <span class="rs-chip">{t}</span>)}</p>}
@@ -18,6 +27,7 @@ const { caption, steps } = Astro.props;
           <ul class="rs-flow__branches">
             {s.branches.map((b) => (
               <li class="rs-flow__box rs-flow__box--branch">
+                {b.icon && <svg class="rs-flow__icon" viewBox="0 0 24 24" aria-hidden="true"><path d={icons[b.icon]} /></svg>}
                 <p class="rs-flow__title">{b.title}</p>
                 {b.note && <p class="rs-flow__note">{b.note}</p>}
                 {b.tags && <p class="rs-flow__tags">{b.tags.map((t) => <span class="rs-chip">{t}</span>)}</p>}

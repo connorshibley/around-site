@@ -35,3 +35,10 @@ describe('media labels', () => {
     expect(tactics.find((t) => t.name === 'Partnership stories').media).toBe('Earned');
   });
 });
+
+describe('promotion mix', () => {
+  it('every row names one of the five promotion-mix elements', () => {
+    const mix = ['Advertising', 'Personal selling', 'Sales promotion', 'Direct marketing', 'Public relations'];
+    for (const t of tactics) expect(mix).toContain(t.mix);
+  });
+});
