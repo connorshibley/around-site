@@ -14,7 +14,16 @@ export function getStaticPaths() {
   return order.filter((slug) => !research.pages[slug].custom).map((slug) => ({ params: { slug }, props: { page: research.pages[slug] } }));
 }
 // Prices on research pages are written as {{tokens}} and filled from pricing.json.
-const page = JSON.parse(fill(JSON.stringify(Astro.props.page), pricing));
+const filled = JSON.parse(fill(JSON.stringify(Astro.props.page), pricing));
+// Some pages open with h3 headings; show those (up to the first h2) as h2 so headings don't skip a level.
+let seenH2 = false;
+const lift = (blocks) => blocks.map((b) => {
+  if (b.t === 'h2') seenH2 = true;
+  if (b.t === 'h3' && !seenH2) return { ...b, t: 'h2' };
+  if (b.cols) return { ...b, cols: b.cols.map((c) => ({ ...c, blocks: lift(c.blocks) })) };
+  return b.blocks ? { ...b, blocks: lift(b.blocks) } : b;
+});
+const page = { ...filled, sections: filled.sections.map(lift) };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base title={`${page.title}. Ar0und research.`} description={`${page.title}: part of the MGMT 210 class research behind Ar0und (${page.unit}).`}>
@@ -23,7 +32,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <nav class="rs__crumbs" aria-label="Breadcrumb">
         <a href={`${base}/research`}>Research</a>
         <span aria-hidden="true">/</span>
-        <span>{page.unit}</span>
+        <a href={`${base}/research#${page.unit.toLowerCase().replace(' ', '-')}`}>{page.unit}</a>
       </nav>
       <h1 class="sc-display rs__title">{page.title}</h1>
       {page.sections.map((s) => (

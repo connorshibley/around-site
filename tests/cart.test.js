@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { addItem, setQty, cartLines, totals, parseCart, formatMoney, shipsFree } from '../src/lib/cart.js';
+import { addItem, setQty, cartLines, totals, parseCart, formatMoney, shipsFree, shippingLabel } from '../src/lib/cart.js';
 import { recommend } from '../src/lib/quiz.js';
 
 const catalog = {
@@ -118,5 +118,16 @@ describe('shipsFree', () => {
   });
   it('is not free for an empty cart', () => {
     expect(shipsFree({}, shop, 4000)).toBe(false);
+  });
+});
+
+describe('shippingLabel', () => {
+  const cat = { a: { cents: 1599, cans: 4 }, s: { cents: 2199, cans: 6, shipsFree: true } };
+  it('says free once the order qualifies', () => {
+    expect(shippingLabel({ a: 3 }, cat, 4000)).toBe('Free');
+    expect(shippingLabel({ s: 1 }, cat, 4000)).toBe('Free');
+  });
+  it('says the demo charges nothing, and how far free shipping is', () => {
+    expect(shippingLabel({ a: 1 }, cat, 4000)).toBe('$0 in this demo (free from $40: add $24.01)');
   });
 });

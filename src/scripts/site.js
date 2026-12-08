@@ -1,6 +1,6 @@
 // Runs on every page: the cart (kept in this browser only), the cart count in
 // the bar, "Add to cart" buttons, and the motion switch in the footer.
-import { addItem, setQty, parseCart, totals, cartLines, formatMoney, shipsFree } from '../lib/cart.js';
+import { addItem, setQty, parseCart, totals, cartLines, formatMoney, shippingLabel } from '../lib/cart.js';
 import { buildCatalog, freeShippingFrom } from '../data/drinks.js';
 import pricing from '../data/pricing.json';
 import { priceCents, withOverrides, parseOverrides } from '../lib/pricing.js';
@@ -55,13 +55,7 @@ export const cart = {
   clear: () => writeCart({}),
   lines: () => cartLines(readCart(), catalog),
   totals: () => totals(readCart(), catalog),
-  // What the order summary says on the shipping line. Under the threshold no
-  // shipping price was set, so nothing is added; it says how far to go instead.
-  shipping: () => {
-    const c = readCart();
-    if (shipsFree(c, catalog, freeShippingFrom)) return 'Free';
-    return `Free from $${freeShippingFrom / 100}. Add ${formatMoney(freeShippingFrom - totals(c, catalog).subtotalCents)} more.`;
-  },
+  shipping: () => shippingLabel(readCart(), catalog, freeShippingFrom),
 };
 export { formatMoney };
 
@@ -154,3 +148,14 @@ addEventListener('storage', (e) => {
     document.dispatchEvent(new CustomEvent('around:cart', { detail: memory }));
   }
 });
+
+// ---- links into folded sections -------------------------------------------------
+// A link to an anchor inside a closed <details> opens it first, so the target shows.
+function openTarget() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const el = id ? document.getElementById(id) : null;
+  const fold = el?.closest('details:not([open])');
+  if (fold) { fold.open = true; el.scrollIntoView(); }
+}
+openTarget();
+addEventListener('hashchange', openTarget);

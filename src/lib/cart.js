@@ -46,6 +46,14 @@ export function shipsFree(cart, catalog, fromCents) {
   return t.packs > 0 && (t.subtotalCents >= fromCents || Object.keys(cart).some((sku) => catalog[sku] && catalog[sku].shipsFree));
 }
 
+// The order summary's shipping line. Under the threshold no shipping price is
+// set, so the demo adds nothing and says how far free shipping is.
+export function shippingLabel(cart, catalog, fromCents) {
+  if (shipsFree(cart, catalog, fromCents)) return 'Free';
+  const gap = fromCents - totals(cart, catalog).subtotalCents;
+  return `$0 in this demo (free from $${fromCents / 100}: add ${formatMoney(gap)})`;
+}
+
 // Whatever is in the browser's storage is untrusted: keep only well-formed lines.
 export function parseCart(text) {
   let data;

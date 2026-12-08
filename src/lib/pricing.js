@@ -146,8 +146,8 @@ export function onlineOrderBreakdown(pricing, skus = pricing.skus) {
     { key: 'shipping', label: 'Shipping', cents: c.shippingCents },
     { key: 'box', label: 'The box', cents: c.boxCents },
     { key: 'cardFee', label: 'Card fee', cents: Math.round((total * c.cardPercent) / 100 + c.cardFixedCents) },
-    { key: 'rewards', label: 'Your rewards', cents: Math.round(total * rewardsBack) },
-    { key: 'making', label: 'Ingredients, cans and freight', cents: pricing.unitCostCents * sku.cans },
+    { key: 'rewards', label: 'Rewards points (5% back)', cents: Math.round(total * rewardsBack) },
+    { key: 'making', label: 'Ingredients, cans, labels and freight', cents: pricing.unitCostCents * sku.cans },
   ];
   parts.push({ key: 'keeps', label: 'Ar0und keeps', cents: total - parts.reduce((s, x) => s + x.cents, 0) });
   return { totalCents: total, parts };

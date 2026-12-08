@@ -19,12 +19,14 @@ const ch = Object.fromEntries(channelRows(pricing).map((c) => [c.key, c]));
 const g4 = pricing.skus.grocery4pack;
 const ps = r('pricing-strategy');
 const share = (k) => `${pricing.channels[k].sharePercent}% of Year 1 cans`;
+const paid = (k) => `Paid ${money(Math.round(ch[k].revenueCents))} a can`;
+const left = (k) => `${money(Math.round(ch[k].contributionCents))} a can left after costs`;
 const channelSteps = [
   { title: 'Co-packer', icon: 'factory', note: 'Ninth Planet, Saratoga Springs, NY' },
-  { title: '3PL warehouse', icon: 'boxes', note: 'Stores the cans and ships them', branches: [
-    { title: 'Bars and restaurants', icon: 'glass', tags: ['Direct channel', 'Personal selling (push)', share('bars')] },
-    { title: 'Distributor → grocery stores', icon: 'store', tags: ['Indirect channel', 'Marketing intermediary', share('grocery')] },
-    { title: 'Online store → you', icon: 'parcel', tags: ['Direct to consumer', share('online')] },
+  { title: 'Warehouse (3PL)', icon: 'boxes', note: 'A third-party logistics company stores the cans and ships them', branches: [
+    { title: 'Bars and restaurants', icon: 'glass', tags: ['Direct channel', 'Push: we sell to the bar, the bar sells to you', share('bars'), paid('bars'), left('bars')] },
+    { title: 'Distributor → grocery stores', icon: 'store', tags: ['Indirect channel', 'Intermediary: a distributor in the middle', share('grocery'), paid('grocery'), left('grocery')] },
+    { title: 'Online store → you', icon: 'parcel', tags: ['Direct to consumer', share('online'), paid('online'), left('online')] },
   ] },
 ];
 const rolloutSteps = [
@@ -42,7 +44,7 @@ const rolloutSteps = [
       <nav class="rs__crumbs" aria-label="Breadcrumb">
         <a href={`${base}/research`}>Research</a>
         <span aria-hidden="true">/</span>
-        <span>Unit 4</span>
+        <a href={`${base}/research#unit-4`}>Unit 4</a>
       </nav>
       <h1 class="sc-display rs__title">Where to Buy</h1>
       <section class="rs__section">
@@ -53,7 +55,7 @@ const rolloutSteps = [
         <h2 class="rs-h2">Distribution channels and marketing intermediaries</h2>
         <Flow caption="How a can reaches each buyer" steps={channelSteps} />
         <details class="rs-fold rs-fold--why"><summary>Why bars first, and our intermediaries</summary><div class="rs-fold__body">
-        <p class="rs-p">Primary launch channel: on-premise (bars and restaurants). The <a href={r('consumer-decision-process')}>Unit 2 journey map</a> identified the pour itself as the highest-influence moment; <a href={at(md, 'Bartender Lift of +0.80')}>Unit 3 survey results showed a Bartender Lift of +0.80</a> in the target group.</p>
+        <p class="rs-p">Primary launch channel: on-premise (bars and restaurants). The <a href={r('consumer-decision-process')}>Unit 2 journey map</a> identified the pour itself as the highest-influence moment; <a href={at(md, 'Bartender Lift of +0.80')}>Unit 3 survey results showed a Bartender Lift of +0.80</a> in the target group: likelihood to order was 2.47 out of 5 when a bartender recommends it, against 1.67 on a store shelf.</p>
         <p class="rs-p">Secondary channels for repeat purchase: grocery (at suggested shelf prices) and the brand's own online store. <a href={at(md, '27% of our target go out less than once a month')}>27% of the target go out less than once a month</a>, so off-premise access remains necessary.</p>
         <p class="rs-p">Intermediaries: partner bars buy from us directly, starting with independent restaurants in the 90-day trial program. At 0.0% ABV, and where state rules allow, Ar0und can <a href={at(`${base}/map`, 'sell direct to bars without a distributor')}>sell direct to bars without a distributor</a>. Stores are supplied through a distributor, which keeps about <a href={`${ps}#grocery-waterfall`}>{pricing.channels.grocery.distributorMarginPercent}% of what the store pays</a>. No exclusive national distributor is assumed at launch.</p>
         </div></details>
@@ -62,7 +64,7 @@ const rolloutSteps = [
       <section class="rs__section">
         <h2 class="rs-h2">Retail strategy and potential retail partners</h2>
         <div class="rs-media">
-          <p class="rs-p">Coverage: selective at first, to protect the premium price, then intensive as the brand grows toward national and global reach. No retail partners are signed yet; these are the tiers we would approach.</p>
+          <p class="rs-p">Coverage: selective at first, to protect our price (level with Lyre's, below Ghia), then intensive as the brand grows toward national and global reach. No retail partners are signed yet; these are the tiers we would approach.</p>
           <figure class="rs-photo rs-photo--blur">
             <img src={`${base}/photos/drinks-cooler.jpg`} alt="A store drinks cooler with glass doors, shelves of cans and bottles (brands blurred)." width="1200" height="800" loading="lazy" />
             <figcaption>A store cooler like the ones Ar0und would share with other drinks. Stock photo: <a href="https://www.pexels.com/photo/colorful-beverage-display-in-refrigerated-shelves-29409114/">Pham Huynh Tuan Vy / Pexels</a>.</figcaption>
@@ -75,7 +77,7 @@ const rolloutSteps = [
           <li><strong>Scale:</strong> Target and national grocery, plus airport and travel retail.</li>
         </ul>
         <p class="rs-p">Merchandising: Ar0und sits in the non-alcoholic or "better-for-you" cooler and also beside the spirits and mixers, where a shopper planning a cocktail will see it. Suggested shelf prices: <a href={at(ps, f('{{grocerySingle}}'))}>single can <span data-price="grocerySingle">{f('{{grocerySingle}}')}</span>, 4-pack <span data-price="grocery4pack">{f('{{grocery4pack}}')}</span></a>. Next to other non-alcoholic cocktails and seltzers, it stands out with authentic global recipes and 0.0% ABV.</p>
-        <p class="rs-p">Pricing link: the shelf price has to cover both the store's margin and the distributor's. On a {money(g4.cents)} 4-pack, Ar0und is paid <a href={`${ps}#grocery-waterfall`}>{money(Math.round(ch.grocery.revenueCents * g4.cans))}</a> after both, which is why grocery earns the least per can of our three channels.</p>
+        <p class="rs-p">Pricing link: the shelf price has to cover both the store's margin and the distributor's. On a {money(g4.cents)} 4-pack, Ar0und is paid <a href={`${ps}#grocery-waterfall`}>{money(Math.round(ch.grocery.revenueCents * g4.cans))}</a> after both, so grocery pays Ar0und the least per can of our three channels. After each channel's own costs, though, online leaves the least: shipping, the box and card fees come out of every order.</p>
         </div></details>
       </section>
 
@@ -118,7 +120,7 @@ const rolloutSteps = [
 
       <section class="rs__section">
         <h2 class="rs-h2">Rollout phases</h2>
-        <Flow caption="Three phases, in order" steps={rolloutSteps} />
+        <Flow caption="Three phases, in order. No dates yet: the 90-day bar trial decides when we move to the next phase." steps={rolloutSteps} />
       </section>
 
       <section class="rs__section">

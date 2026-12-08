@@ -44,7 +44,7 @@ const check = at(r('pricing-strategy'), 'As a reality check');
       <nav class="rs__crumbs" aria-label="Breadcrumb">
         <a href={`${base}/research`}>Research</a>
         <span aria-hidden="true">/</span>
-        <span>Unit 4</span>
+        <a href={`${base}/research#unit-4`}>Unit 4</a>
       </nav>
       <h1 class="sc-display rs__title">Campaign</h1>
       <section class="rs__section">
@@ -53,7 +53,7 @@ const check = at(r('pricing-strategy'), 'As a reality check');
 
       <section class="rs__section" id="aida">
         <h2 class="rs-h2">AIDA: from first look to first order</h2>
-        <p class="rs-p">Every tactic below is chosen for a stage of AIDA, the path our target customer takes before ordering.</p>
+        <p class="rs-p">Every tactic below is chosen for a stage of AIDA, the path our target customer takes before ordering. Each card lists only the tactics with the main role at that stage; the table further down also shows supporting roles.</p>
         <Cards label="The four AIDA stages" min="12rem" items={stages.map((s, i) => ({ term: `${i + 1}. ${s}`, what: aidaGoals[s], tag: tactics.filter((t) => t.marks[s] === 'main').map((t) => t.name) }))} />
         <details class="rs-fold rs-fold--why">
           <summary>The four stages in detail</summary>
@@ -76,8 +76,8 @@ const check = at(r('pricing-strategy'), 'As a reality check');
 
       <section class="rs__section" id="imc-flow">
         <h2 class="rs-h2">How the pieces work together</h2>
-        <p class="rs-p">The website is one piece of the mix. Ads and posts drive people to a partner bar, the bartender turns that into a first taste, and the site and the rewards turn it into a second purchase. The tags are the KPIs that track each step.</p>
-        <Flow caption="Traffic, then trial, then conversion" steps={imcSteps} />
+        <p class="rs-p">The website is one piece of the mix. Ads and posts drive people to a partner bar, the bartender turns that into a first taste, and the site and the rewards turn it into a second purchase. The tags under each step are its KPIs (key performance indicators): what we measure there.</p>
+        <Flow caption="From ad to bar to website to rebuy" steps={imcSteps} />
       </section>
 
       <section class="rs__section">
@@ -144,13 +144,13 @@ const check = at(r('pricing-strategy'), 'As a reality check');
         <table class="rs-table rs-table--stack">
           <thead><tr><th scope="col">KPI</th><th scope="col">Year 1 target</th><th scope="col">Where the target comes from</th></tr></thead>
           <tbody>
-            <tr><td data-label="KPI">Partner bars signed</td><td data-label="Year 1 target">{fc.exampleBars}</td><td data-label="Where the target comes from">The number of bars in the <a href={check}>forecast check</a></td></tr>
+            <tr><td data-label="KPI">Partner bars signed</td><td data-label="Year 1 target">{fc.exampleBars}</td><td data-label="Where the target comes from">An illustrative planning figure (our decision), the number of bars in the <a href={check}>forecast check</a>; the 90-day trial will replace it</td></tr>
             <tr><td data-label="KPI">On-premise orders (trial and reorders)</td><td data-label="Year 1 target">About {wk.perBarWeek} cans a week per bar (2 to 3 cases)</td><td data-label="Where the target comes from">Bars' {share('bars')} of {cans(pricing.projections.year1Cans)} cans, over {fc.exampleBars} bars (<a href={check}>forecast check</a>)</td></tr>
-            <tr><td data-label="KPI">Bartender Lift</td><td data-label="Year 1 target">+0.80 or higher</td><td data-label="Where the target comes from"><a href={at(md, 'Bartender Lift of +0.80')}>Unit 3 survey baseline</a> (2.47 vs 1.67 out of 5); measured again after the trial</td></tr>
+            <tr><td data-label="KPI">Bartender Lift <span class="rs-gloss">(likelihood to order when a bartender recommends it, minus on a store shelf)</span></td><td data-label="Year 1 target">+0.80 or higher</td><td data-label="Where the target comes from"><a href={at(md, 'Bartender Lift of +0.80')}>Unit 3 survey baseline</a> (2.47 vs 1.67 out of 5); measured again after the trial</td></tr>
             <tr><td data-label="KPI">Online orders (from social clicks and store visits)</td><td data-label="Year 1 target">About {wk.ordersWeek} orders a week</td><td data-label="Where the target comes from">Online's {share('online')} of the forecast, shipped as 12-packs (<a href={check}>forecast check</a>)</td></tr>
-            <tr><td data-label="KPI">Grocery sell-through</td><td data-label="Year 1 target">About {wk.perStoreWeek} cans a week in each of {fc.exampleStores} stores</td><td data-label="Where the target comes from">Grocery's {share('grocery')} of the forecast (<a href={check}>forecast check</a>)</td></tr>
+            <tr><td data-label="KPI">Grocery sell-through <span class="rs-gloss">(cans that leave the shelf in a customer's basket)</span></td><td data-label="Year 1 target">About {wk.perStoreWeek} cans a week in each of {fc.exampleStores} stores</td><td data-label="Where the target comes from">Grocery's {share('grocery')} of the forecast (<a href={check}>forecast check</a>)</td></tr>
             <tr><td data-label="KPI">Total cans sold</td><td data-label="Year 1 target">{cans(be.units)} to break even; {cans(pricing.projections.year1Cans)} forecast</td><td data-label="Where the target comes from"><a href={`${r('pricing-strategy')}#break-even-point`}>Break-even analysis</a></td></tr>
-            <tr><td data-label="KPI">Engagement rate per post, #SipTheWorld mentions, social clicks, store conversion rate</td><td data-label="Year 1 target">Baseline in the first 30 days, then a growth goal</td><td data-label="Where the target comes from">No history yet</td></tr>
+            <tr><td data-label="KPI">Engagement rate per post <span class="rs-gloss">(the share of people who see a post and like, comment on or share it)</span>, #SipTheWorld mentions, social clicks, store conversion rate</td><td data-label="Year 1 target">Baseline in the first 30 days, then a growth goal</td><td data-label="Where the target comes from">No history yet</td></tr>
             <tr><td data-label="KPI">Repeat-purchase rate, rewards redemptions, bar reorder rate after the trial</td><td data-label="Year 1 target">Baseline during the 90-day trial</td><td data-label="Where the target comes from">No history yet</td></tr>
           </tbody>
         </table>

@@ -11,6 +11,9 @@ const {
   cta = true, // hide the "Shop the cans" button on pages that are already the shop
 } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const here = Astro.url.pathname.replace(/\/$/, '');
+// The link for this page, or for its section (every /research/... page is under Research, except Pricing, which has its own link).
+const current = (href) => (here === href || (href === `${base}/research` && here.startsWith(`${base}/research/`) && here !== `${base}/research/pricing-strategy`) ? 'page' : undefined);
 const links = [
   { href: `${base}/product`, label: 'Product' },
   { href: `${base}/research/pricing-strategy`, label: 'Pricing' },
@@ -45,11 +48,12 @@ const links = [
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <div class="sc-grain" aria-hidden="true"></div>
+    <p class="demo-strip">Class concept for MGMT 210 · nothing here is for sale</p>
     <header class={`bar ${home ? '' : 'bar--solid'}`}>
       <a class="bar__mark" href={`${base}/`}><Wordmark /></a>
       <nav class="bar__nav" aria-label="Main">
         <div class="bar__links">
-          {links.map((l) => <a class="bar__link" href={l.href}>{l.label}</a>)}
+          {links.map((l) => <a class="bar__link" href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
         </div>
         <a class="bar__link bar__cart" href={`${base}/cart`} data-cart-link aria-label="Cart, 0 packs">
           Cart <span class="bar__count" data-cart-count aria-hidden="true">0</span>
@@ -59,7 +63,7 @@ const links = [
         <details class="bar__menu" data-menu>
           <summary class="bar__link">Menu</summary>
           <div class="bar__sheet">
-            {links.map((l) => <a href={l.href}>{l.label}</a>)}
+            {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
           </div>
         </details>
       </nav>

@@ -20,7 +20,9 @@
   --sc-font-mono: "Montserrat Variable", system-ui, sans-serif;
 
   --sc-shadow-color: 14 45% 3%;
-  --ar-bar-h: 4.25rem;
+  /* --ar-bar-h is everything fixed at the top: the class-concept strip plus the bar. */
+  --ar-strip-h: 1.75rem;
+  --ar-bar-h: calc(4.25rem + var(--ar-strip-h));
 }
 
 html { background: var(--sc-canvas); }
@@ -65,9 +67,9 @@ body { min-height: 100vh; }
 /* Site bar: wordmark and the one action. */
 .bar {
   position: fixed;
-  inset: 0 0 auto 0;
+  inset: var(--ar-strip-h) 0 auto 0;
   z-index: var(--sc-z-chrome);
-  height: var(--ar-bar-h);
+  height: calc(var(--ar-bar-h) - var(--ar-strip-h));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -107,6 +109,7 @@ body { min-height: 100vh; }
   white-space: nowrap;
 }
 .bar__link:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.bar__link[aria-current="page"], .bar__sheet a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .bar__links { display: flex; align-items: center; gap: var(--sc-5); }
 /* The folded menu is for phones; wide screens show the links in the bar. */
 .bar__menu { display: none; position: relative; }
@@ -214,3 +217,6 @@ body { min-height: 100vh; }
 li:target, tr:target { background: color-mix(in oklab, var(--sc-accent) 22%, transparent); }
 figure:target img { outline: 3px solid var(--sc-accent); outline-offset: 4px; }
 ::target-text { background: var(--sc-accent); color: var(--sc-accent-ink); }
+
+/* Every page says up front that this is a class concept. */
+.demo-strip { position: fixed; inset: 0 0 auto 0; z-index: var(--sc-z-chrome); height: var(--ar-strip-h); margin: 0; display: flex; align-items: center; justify-content: center; padding-inline: var(--sc-gutter); background: var(--ar-brick-deep); color: var(--sc-ink); font-size: var(--sc-t-xs); font-weight: 600; letter-spacing: 0.01em; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

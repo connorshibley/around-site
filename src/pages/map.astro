@@ -44,7 +44,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <div class="atlas__pick">
         <div class="atlas__stops" role="group" aria-label="Choose a country" data-stops hidden>
           {drinks.map((d) => (
-            <button type="button" class="atlas__stop" data-stop={d.key} aria-pressed="false">{d.country}</button>
+            <button type="button" class="atlas__stop" id={d.key} data-stop={d.key} aria-pressed="false">{d.country}</button>
           ))}
         </div>
 

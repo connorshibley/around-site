@@ -38,6 +38,7 @@ const questions = [
       <h1 class="sc-display">Shop the cans.</h1>
       <p class="shop__facts">Every can is 250 ml (8.45 fl oz). Free shipping on orders of ${freeShippingFrom / 100} or more.</p>
       <p class="sc-lede">Three drinks, three places. Take four, eight or twelve of one, or start with two of each.</p>
+      <p><a class="text-link" href="#quiz-title">Not sure which drink? Take the three-question quiz</a></p>
     </section>
 
     <section class="sc-wrap shop__grid" id="drinks" aria-label="The drinks">
@@ -69,6 +70,7 @@ const questions = [
 
     <section class="sc-wrap sc-stack rs" id="where-it-goes" aria-labelledby="where-it-goes-title">
       <h2 class="sc-display sc-display--lg" id="where-it-goes-title">Where your {money(order.totalCents)} goes</h2>
+      <p class="rs-p">Ar0und pays the shipping, the box and the card fee out of your {money(order.totalCents)}.</p>
       <BarChart caption="A 12-pack at our standard price, shipped free." rows={orderRows} max={order.totalCents} />
       <p class="rs-p">What Ar0und keeps pays toward marketing, the warehouse, insurance and the online store, before any profit. The co-packer's filling fee isn't counted, because it isn't published. <a href={`${base}/research/pricing-strategy#a-online`}>Where these numbers come from</a>.</p>
     </section>

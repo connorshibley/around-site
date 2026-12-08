@@ -172,7 +172,8 @@ describe('onlineOrderBreakdown', () => {
     expect(b.parts.reduce((s, p) => s + p.cents, 0)).toBe(4599);
   });
   it('names what the unit cost covers, since it leaves out the filling fee', () => {
-    expect(b.parts.find((p) => p.key === 'making').label).toBe('Ingredients, cans and freight');
+    expect(b.parts.find((p) => p.key === 'making').label).toBe('Ingredients, cans, labels and freight');
+    expect(b.parts.find((p) => p.key === 'rewards').label).toBe('Rewards points (5% back)');
   });
   it('Ar0und keeps 12 × the online contribution, within a cent', () => {
     const online = channelRows(pricing).find((c) => c.key === 'online');

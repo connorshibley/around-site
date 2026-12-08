@@ -11,13 +11,16 @@ const prev = order[i - 1];
 const next = order[i + 1];
 const href = (s) => `${base}${research.pages[s].path ?? `/research/${s}`}`;
 const title = (s) => research.pages[s].title;
+const unitOf = (s) => research.units.find((u) => u.pages.includes(s)).title;
+// Say so when the next or previous page is in another unit.
+const label = (s, word) => (unitOf(s) === unitOf(slug) ? word : `${word}: ${unitOf(s)}`);
 ---
 <nav class="rs__pager" aria-label="More research pages">
   {prev ? (
-    <a class="rs__pager-link" href={href(prev)}><span>Previous</span>{title(prev)}</a>
+    <a class="rs__pager-link" href={href(prev)}><span>{label(prev, 'Previous')}</span>{title(prev)}</a>
   ) : <span></span>}
   {next ? (
-    <a class="rs__pager-link rs__pager-link--next" href={href(next)}><span>Next</span>{title(next)}</a>
+    <a class="rs__pager-link rs__pager-link--next" href={href(next)}><span>{label(next, 'Next')}</span>{title(next)}</a>
   ) : (
     <a class="rs__pager-link rs__pager-link--next" href={`${base}/research`}><span>Back to</span>All research</a>
   )}

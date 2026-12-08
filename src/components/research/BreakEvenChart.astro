@@ -22,7 +22,7 @@ const sizes = [
 const desc = `Revenue rises ${money(Math.round(l.revenuePerCanCents))} a can from zero; total cost starts at ${money(l.fixedCents, { whole: true })} of fixed costs and rises ${money(Math.round(l.variablePerCanCents))} a can. They cross at ${n(l.units)} cans. At the ${n(l.forecast)}-can forecast, ${loss ? `cost exceeds revenue by ${profit}` : `revenue exceeds cost by ${profit}`}.`;
 ---
 <figure class="rs-chart" id="break-even-chart">
-  <figcaption class="rs-chart__cap">Break-even chart, Year 1</figcaption>
+  <figcaption class="rs-chart__cap">Break-even chart, Year 1: where the revenue line crosses the total-cost line, at {n(l.units)} cans, Ar0und stops losing money</figcaption>
   <ul class="rs-chart__legend">
     <li><span class="rs-chart__key rs-chart__key--line rs-chart__key--accent" aria-hidden="true"></span>Total revenue</li>
     <li><span class="rs-chart__key rs-chart__key--line rs-chart__key--ink" aria-hidden="true"></span>Total cost</li>

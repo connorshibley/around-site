@@ -47,6 +47,7 @@
 .rs-table tr:last-child :is(th, td) { border-bottom: 0; }
 .rs-table thead th { background: var(--ar-brick-deep); font-weight: 650; }
 .rs-table--keyed th { width: 32%; background: var(--ar-brick-deep); font-weight: 650; }
+.rs-gloss { display: block; font-size: var(--sc-t-sm); font-weight: 400; color: var(--sc-ink-soft); }
 
 .rs-fold { border-top: 1px solid var(--sc-hairline-strong); }
 .rs-fold summary { cursor: pointer; padding-block: var(--sc-4); font-family: var(--sc-font-display); font-size: var(--sc-t-xl); font-weight: 480; line-height: 1.15; list-style-position: outside; margin-left: 1.1em; }
@@ -189,7 +190,7 @@
 .rs-mock__phone img { width: 100%; flex: 1; min-height: 0; object-fit: cover; display: block; }
 .rs-mock__bar { margin: 0; padding: 0.5rem 0.7rem; font-size: var(--sc-t-xs); display: flex; justify-content: space-between; color: #f4ede0; }
 .rs-mock__bar span { color: #b9a99b; }
-.rs-mock__cta { margin: 0; padding: 0.6rem 0.7rem; background: var(--sc-accent); color: #fff; font-size: var(--sc-t-xs); font-weight: 650; }
+.rs-mock__cta { margin: 0; padding: 0.6rem 0.7rem; background: var(--sc-accent); color: var(--sc-canvas); font-size: var(--sc-t-xs); font-weight: 650; }
 .rs-mock__phone--video { background: linear-gradient(160deg, #5a2a20, #0d0908); }
 .rs-mock__phone--video .rs-mock__can { object-fit: contain; padding: 12% 18% 0; }
 .rs-mock__overlay { margin: 0; padding: 0.8rem; font-size: var(--sc-t-xs); line-height: 1.4; color: #f4ede0; background: linear-gradient(transparent, rgba(0,0,0,.7)); }
@@ -235,3 +236,7 @@
 @media (max-width: 640px) { .rs-photos { grid-template-columns: 1fr; } }
 /* Third-party brands in this stock photo are blurred so none can be read. */
 .rs-photo--blur img { filter: blur(4px); clip-path: inset(0 round var(--sc-r-md)); }
+.rs-toc { margin: 0 0 var(--sc-7); max-width: 46rem; }
+.rs-toc__title { margin: 0 0 var(--sc-2); font-weight: 650; }
+.rs-toc ul { display: flex; flex-wrap: wrap; gap: var(--sc-2) var(--sc-4); margin: 0; padding: 0; list-style: none; font-size: var(--sc-t-sm); }
+.rs-toc a { display: inline-block; padding-block: 0.25rem; }

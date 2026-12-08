@@ -38,9 +38,13 @@ const framed = research.home.mockups.map((m) => {
         <p class="rs__team">By the Shiblettes: {names}.</p>
       </header>
 
+      <nav class="rs-toc" aria-label="Jump to a unit">
+        <ul>{research.units.map((u) => <li><a href={`#${u.title.toLowerCase().replace(' ', '-')}`}>{u.title}</a></li>)}</ul>
+      </nav>
+
       <div class="rs__units">
         {research.units.map((u) => (
-          <section class="rs__unit">
+          <section class="rs__unit" id={u.title.toLowerCase().replace(' ', '-')}>
             <h2 class="sc-display sc-display--md">{u.title}</h2>
             <p class="rs__unit-about">{about[u.title]}</p>
             <ol class="rs__toc" start={n + 1}>
@@ -54,7 +58,7 @@ const framed = research.home.mockups.map((m) => {
       </div>
 
       <section class="rs__mock">
-        <h2 class="sc-display sc-display--md">The can mock-ups</h2>
+        <h2 class="sc-display sc-display--md">Our early can mock-ups</h2>
         <div class="rs__mock-row">
           {framed.map((m) => (
             <div class="rs__mock-card">
